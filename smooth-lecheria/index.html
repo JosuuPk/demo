@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smooth Lechería · Café, comida y smoothies en la Av. Principal</title>
+  <meta name="description" content="Menú de Smooth Lechería con precios en dólares y bolívares a tasa BCV. Cafés, smoothies, jugos naturales y plato del día en el C.C. La Cascada, Av. Principal de Lechería. Pide por WhatsApp.">
+  <!-- Demo: no indexar hasta que el local apruebe -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2A1810">
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:title" content="Smooth Lechería">
+  <meta property="og:description" content="Cafés, smoothies y plato del día en la Av. Principal de Lechería. Mira el menú y pide por WhatsApp.">
+  <meta property="og:image" content="img/platos.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Smooth Lechería",
+    "image": "img/platos.webp",
+    "telephone": "+58 424-8688117",
+    "servesCuisine": ["Café", "Smoothies", "Jugos naturales", "Comida"],
+    "priceRange": "$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Principal de Lechería, C.C. La Cascada",
+      "addressLocality": "Lechería",
+      "addressRegion": "Anzoátegui",
+      "addressCountry": "VE"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "08:00",
+      "closes": "20:00"
+    }],
+    "sameAs": ["https://www.instagram.com/smooth_lecheria/"]
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-ribbon" role="note">Propuesta de demostración. No es el sitio oficial de Smooth Lechería.</div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Smooth Lechería, inicio">
+      <img src="img/logo.webp" alt="" width="44" height="44">
+      <span>Smooth <small>Lechería</small></span>
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#menu">Menú</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" data-wa="header" href="#" rel="noopener">Escríbenos</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="status" id="estado" aria-live="polite">Lunes a sábado, 8:00 am a 8:00 pm</p>
+        <h1>Café, comida y smoothies en la Av. Principal de Lechería</h1>
+        <p class="lede">Mira el menú con precios en dólares y en bolívares a la tasa BCV de hoy. Arma tu pedido aquí y envíalo por WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">Ver el menú</a>
+          <a class="btn btn-ghost" data-maps="hero" href="https://www.google.com/maps/search/?api=1&query=Smooth+Lecher%C3%ADa+C.C.+La+Cascada" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <p class="tasa" id="tasa">Consultando la tasa BCV…</p>
+      </div>
+      <div class="hero-photos" aria-hidden="true">
+        <img class="ph ph-main" src="img/platos.webp" alt="" width="500" height="292">
+        <img class="ph ph-a" src="img/cafe.webp" alt="" width="170" height="216">
+        <img class="ph ph-b" src="img/coctel.webp" alt="" width="162" height="216">
+        <img class="ph ph-c" src="img/muffin.webp" alt="" width="168" height="182">
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title">Menú</h2>
+        <label class="search">
+          <span class="sr-only">Buscar en el menú</span>
+          <input id="buscar" type="search" placeholder="Busca un café, jugo o smoothie" autocomplete="off">
+        </label>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Categorías del menú"></div>
+      <div id="menu-list" class="menu-list"></div>
+      <p class="menu-empty" id="menu-empty" hidden>No encontramos eso en el menú. Prueba con otra palabra o escríbenos por WhatsApp.</p>
+      <p class="menu-note">Los precios en bolívares se calculan con la tasa oficial del BCV del día y pueden variar al momento de pagar. Los productos sin precio se confirman en el local.</p>
+    </section>
+
+    <section class="eventos" id="eventos" aria-labelledby="eventos-title">
+      <div>
+        <h2 id="eventos-title">Celebra con nosotros</h2>
+        <p>Fiestas privadas, eventos corporativos y cenas de empresa. Cuéntanos la fecha y cuántas personas son, y te respondemos con opciones.</p>
+      </div>
+      <a class="btn btn-primary" data-wa="eventos" data-msg="Hola Smooth, quiero reservar para un evento. Fecha: ___ Personas: ___" href="#">Reservar un evento</a>
+    </section>
+
+    <section class="visit" id="visitanos" aria-labelledby="visit-title">
+      <div class="visit-info">
+        <h2 id="visit-title">Visítanos</h2>
+        <dl>
+          <dt>Dirección</dt>
+          <dd>Av. Principal de Lechería, C.C. La Cascada, Lechería, Anzoátegui</dd>
+          <dt>Horario</dt>
+          <dd>Lunes a sábado, 8:00 am a 8:00 pm</dd>
+          <dt>WhatsApp y llamadas</dt>
+          <dd><a href="tel:+584248688117" data-track="call_click">0424-8688117</a></dd>
+          <dt>Instagram</dt>
+          <dd><a href="https://www.instagram.com/smooth_lecheria/" target="_blank" rel="noopener" data-track="instagram_click">@smooth_lecheria</a></dd>
+        </dl>
+        <a class="btn btn-ghost" data-maps="visitanos" href="https://www.google.com/maps/search/?api=1&query=Smooth+Lecher%C3%ADa+C.C.+La+Cascada" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <iframe class="map" title="Mapa de Smooth Lechería" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=C.C.+La+Cascada,+Av.+Principal+de+Lecher%C3%ADa&output=embed"></iframe>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Smooth Lechería · Av. Principal de Lechería, C.C. La Cascada</p>
+    <p class="credit">Demo diseñado para Smooth Lechería con fines de presentación. Fotos e información tomadas de su Instagram.</p>
+  </footer>
+
+  <div class="order" id="order" hidden>
+    <button class="order-toggle" id="order-toggle" aria-expanded="false" aria-controls="order-panel">
+      <span id="order-count">0 productos</span>
+      <span id="order-total"></span>
+    </button>
+    <div class="order-panel" id="order-panel" hidden>
+      <ul id="order-items"></ul>
+      <a class="btn btn-wa btn-block" id="order-send" data-wa="pedido" href="#">Enviar pedido por WhatsApp</a>
+      <button class="link-btn" id="order-clear" type="button">Vaciar pedido</button>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
