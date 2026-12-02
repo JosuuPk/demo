@@ -280,3 +280,22 @@ window.SMOOTH_MENU = [
     ]
   }
 ];
+
+/* Portadas de cada categoría (fotos reales de su Instagram) e ilustraciones donde no hay foto */
+(function () {
+  var portadas = {
+    cafes: { img: "img/cover-cafes.webp" },
+    desayunos: { img: "img/cover-desayunos.webp" },
+    almuerzos: { img: "img/cover-almuerzos.webp" },
+    promos: { img: "img/cover-promos.webp", alt: "Plato del día: pollo frito, ensalada y arepitas" },
+    entradas: { ilus: "entradas" },
+    bebidas: { ilus: "bebidas" },
+    postres: { img: "img/cover-postres.webp" },
+    bar: { img: "img/coctel.webp" }
+  };
+  var orden = ["cafes", "desayunos", "almuerzos", "promos", "entradas", "bebidas", "postres", "bar"];
+  window.SMOOTH_MENU.forEach(function (c) { c.portada = portadas[c.id] || {}; });
+  window.SMOOTH_MENU.sort(function (a, b) { return orden.indexOf(a.id) - orden.indexOf(b.id); });
+  var postres = window.SMOOTH_MENU.filter(function (c) { return c.id === "postres"; })[0];
+  postres.grupos.forEach(function (g) { if (g.titulo === "Muffins") g.img = "img/muffins.webp"; });
+})();

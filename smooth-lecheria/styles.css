@@ -149,7 +149,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; letter-s
 }
 .chip[aria-selected="true"] { background: var(--c); color: var(--espresso); }
 
-.cat { border-top: 6px solid var(--c); padding-top: 6px; margin-bottom: 26px; }
+.cat { margin-bottom: 26px; }
 .cat-title { font-size: 22px; margin: 10px 0 2px; }
 .cat ul { list-style: none; margin: 0; padding: 0; }
 .item {
@@ -243,3 +243,158 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; letter-s
   border-bottom: 2px solid var(--c);
 }
 .grupo-nota { margin: 6px 0 0; font-size: 14px; color: #7a5d4c; }
+
+/* =========================================================
+   Catálogo por portadas + carta por categoría
+   ========================================================= */
+body.no-scroll { overflow: hidden; }
+
+.covers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 6px;
+}
+@media (min-width: 760px) { .covers { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+.cover {
+  display: flex; flex-direction: column;
+  padding: 0; border: 0; background: none; text-align: left;
+  color: var(--espresso); cursor: pointer;
+  font: inherit;
+}
+.cover-img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 18px;
+  background: var(--tostado);
+  transition: transform .25s ease;
+}
+.cover:hover .cover-img { transform: scale(1.02); }
+.cover-text {
+  display: block;
+  margin-top: 10px; padding-left: 10px;
+  border-left: 4px solid var(--c);
+}
+.cover-text strong { display: block; font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.1; }
+.cover-text small { display: block; font-size: 13px; color: #7a5d4c; margin-top: 2px; }
+
+/* Ilustraciones para categorías sin foto */
+.ilus { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 8%; padding: 12%; }
+.ilus i { display: block; height: 11%; border-radius: 999px; }
+.ilus-bebidas { background: #2E1A12; }
+.ilus-bebidas i:nth-child(1) { background: #E0313F; width: 92%; }
+.ilus-bebidas i:nth-child(2) { background: #F28C28; width: 78%; margin-left: 14%; }
+.ilus-bebidas i:nth-child(3) { background: #F4B23E; width: 86%; }
+.ilus-bebidas i:nth-child(4) { background: #79B84A; width: 70%; margin-left: 22%; }
+.ilus-bebidas i:nth-child(5) { background: #8E5BA8; width: 80%; margin-left: 6%; }
+.ilus-entradas { background: #F2D2A9; flex-direction: row; flex-wrap: wrap; align-content: center; gap: 10px; }
+.ilus-entradas i { height: auto; aspect-ratio: 3 / 1; width: 70%; background: #D9A35F; box-shadow: inset 0 -6px 0 #B9803F; transform: rotate(-12deg); }
+.ilus-entradas i:nth-child(even) { margin-left: 26%; background: #E8B872; }
+
+/* Resultados de búsqueda */
+.res-cat h3 { font-size: 22px; margin: 22px 0 4px; padding-bottom: 6px; border-bottom: 3px solid var(--c); }
+.filas { list-style: none; margin: 0; padding: 0; }
+
+/* Hoja de la carta */
+.carta {
+  position: fixed; inset: 0; z-index: 35;
+  background: rgba(20, 10, 5, .6);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.carta[hidden] { display: none; }
+.carta-sheet {
+  position: relative;
+  width: 100%; height: 100%;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--leche); color: var(--espresso);
+}
+@media (min-width: 760px) {
+  .carta { align-items: center; padding: 24px; }
+  .carta-sheet { max-width: 760px; height: min(92vh, 980px); border-radius: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carta-sheet { animation: sube .32s cubic-bezier(.2,.8,.2,1); }
+}
+@keyframes sube { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.carta-hero {
+  position: relative;
+  height: clamp(200px, 34vh, 320px);
+  display: flex; align-items: flex-end;
+  padding: 20px;
+  color: #fff;
+}
+.carta-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.carta-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(30,15,8,.85), rgba(30,15,8,0) 60%);
+}
+.carta-hero h3 { position: relative; z-index: 1; font-size: clamp(38px, 9vw, 56px); font-weight: 800; }
+.carta-close {
+  position: absolute; z-index: 2; top: 14px; right: 14px;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: rgba(247,237,226,.95); color: var(--espresso);
+  font: 400 28px/1 var(--body); cursor: pointer;
+}
+
+.carta-tabs {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 12px 16px;
+  background: var(--leche);
+  border-bottom: 1px solid #e6d7c8;
+  scrollbar-width: none;
+}
+.carta-tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; min-height: 40px; padding: 0 16px;
+  border-radius: 999px; border: 2px solid var(--c);
+  background: transparent; color: var(--espresso);
+  font: 600 15px var(--body); cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--c); }
+
+.carta-body { padding: 8px 20px 40px; }
+body.con-pedido .carta-body { padding-bottom: 110px; }
+.grupo-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; margin: 12px 0 4px; }
+
+.fichas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ficha {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 46px; padding: 0 6px 0 16px;
+  border-radius: 999px; border: 2px solid var(--c);
+  background: #fff; color: var(--espresso);
+  font: 600 16px var(--body); cursor: pointer;
+}
+.ficha b {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--leche); font-size: 17px;
+}
+.ficha.has { background: var(--c); }
+.ficha.has b { background: var(--espresso); color: var(--leche); font-size: 14px; }
+
+.siguiente {
+  display: block; width: 100%; margin-top: 26px;
+  min-height: 52px; border-radius: 16px;
+  border: 2px dashed var(--c); background: transparent; color: var(--espresso);
+  font: 600 16px var(--body); cursor: pointer;
+}
+
+.order { z-index: 40; }
+
+/* Firma Shaply */
+.shaply {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 18px; padding: 10px 18px 10px 10px;
+  border: 1px solid var(--grano); border-radius: 999px;
+  text-decoration: none; text-align: left; color: var(--leche);
+}
+.shaply:hover { border-color: var(--leche-2); }
+.shaply-mark {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  background: var(--leche); color: var(--espresso);
+  font: 800 20px var(--display);
+}
+.shaply small { display: block; font-size: 12px; color: var(--leche-2); }
+.ficha.add { width: auto; height: auto; border-radius: 999px; font-size: 16px; }
+.ficha.add.has { color: var(--espresso); font-size: 16px; }

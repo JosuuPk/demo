@@ -91,8 +91,8 @@
           <input id="buscar" type="search" placeholder="Busca un plato, café o postre" autocomplete="off">
         </label>
       </div>
-      <div class="chips" id="chips" role="tablist" aria-label="Categorías del menú"></div>
-      <div id="menu-list" class="menu-list"></div>
+      <div class="covers" id="covers"></div>
+      <div id="resultados" class="resultados" hidden></div>
       <p class="menu-empty" id="menu-empty" hidden>No encontramos eso en el menú. Prueba con otra palabra o escríbenos por WhatsApp.</p>
       <p class="menu-note">Los precios en bolívares se calculan con la tasa oficial del BCV del día y pueden variar al momento de pagar. Los productos sin precio publicado se confirman en el local o por WhatsApp.</p>
     </section>
@@ -126,9 +126,24 @@
   </main>
 
   <footer class="footer">
-    <p>Smooth Lechería · Av. Principal de Lechería, C.C. La Cascada</p>
-    <p class="credit">Demo diseñado para Smooth Lechería con fines de presentación. Fotos e información tomadas de su Instagram.</p>
+    <p>Smooth Lechería, Av. Principal de Lechería, C.C. La Cascada</p>
+    <p class="credit">Demo preparado para Smooth Lechería con fines de presentación. Fotos e información tomadas de su Instagram.</p>
+    <a class="shaply" href="https://wa.me/584166081051?text=Hola%20Shaply%2C%20vi%20el%20demo%20de%20Smooth%20Lecher%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio" target="_blank" rel="noopener" data-track="shaply_click">
+      <span class="shaply-mark" aria-hidden="true">S</span>
+      <span>Diseñado por <strong>Shaply</strong><small>¿Quieres una página así para tu negocio? Escríbenos</small></span>
+    </a>
   </footer>
+
+  <div class="carta" id="carta" role="dialog" aria-modal="true" aria-labelledby="carta-title" hidden>
+    <div class="carta-sheet">
+      <div class="carta-hero" id="carta-hero">
+        <button class="carta-close" id="carta-close" type="button" aria-label="Cerrar y volver al menú">×</button>
+        <h3 id="carta-title"></h3>
+      </div>
+      <div class="carta-tabs" id="carta-tabs" role="tablist" aria-label="Secciones"></div>
+      <div class="carta-body" id="carta-body"></div>
+    </div>
+  </div>
 
   <div class="order" id="order" hidden>
     <button class="order-toggle" id="order-toggle" aria-expanded="false" aria-controls="order-panel">
