@@ -48,7 +48,7 @@
   </script>
 </head>
 <body>
-  <div class="demo-ribbon" role="note">Propuesta de demostración. No es el sitio oficial de Smooth Lechería.</div>
+  <div class="demo-ribbon" role="note">Propuesta de demostración. No es el sitio oficial de Smooth Lechería.<span class="demo-switch">Ver versión: <a href="./" aria-current="page">Pedidos</a> <a href="local.html">Visitas y reservas</a></span></div>
 
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="Smooth Lechería, inicio">
@@ -128,7 +128,7 @@
   <footer class="footer">
     <p>Smooth Lechería, Av. Principal de Lechería, C.C. La Cascada</p>
     <p class="credit">Demo preparado para Smooth Lechería con fines de presentación. Fotos e información tomadas de su Instagram.</p>
-    <a class="shaply" href="https://wa.me/584166081051?text=Hola%20Shaply%2C%20vi%20el%20demo%20de%20Smooth%20Lecher%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio" target="_blank" rel="noopener" data-track="shaply_click">
+    <a class="shaply" href="https://wa.me/584121881538?text=Hola%20Shaply%2C%20vi%20el%20demo%20de%20Smooth%20Lecher%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio" target="_blank" rel="noopener" data-track="shaply_click">
       <span class="shaply-mark" aria-hidden="true">S</span>
       <span>Diseñado por <strong>Shaply</strong><small>¿Quieres una página así para tu negocio? Escríbenos</small></span>
     </a>
@@ -152,6 +152,11 @@
     </button>
     <div class="order-panel" id="order-panel" hidden>
       <ul id="order-items"></ul>
+      <fieldset class="opcion" id="order-opcion">
+        <legend>¿Cómo lo quieres?</legend>
+        <label><input type="radio" name="entrega" value="retirar" checked> Para retirar</label>
+        <label><input type="radio" name="entrega" value="comer allá"> Para comer allá</label>
+      </fieldset>
       <a class="btn btn-wa btn-block" id="order-send" data-wa="pedido" href="#">Enviar pedido por WhatsApp</a>
       <button class="link-btn" id="order-clear" type="button">Vaciar pedido</button>
     </div>

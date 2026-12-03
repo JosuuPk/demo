@@ -398,3 +398,48 @@ body.con-pedido .carta-body { padding-bottom: 110px; }
 .shaply small { display: block; font-size: 12px; color: var(--leche-2); }
 .ficha.add { width: auto; height: auto; border-radius: 999px; font-size: 16px; }
 .ficha.add.has { color: var(--espresso); font-size: 16px; }
+
+/* Opciones del pedido */
+.opcion { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.opcion legend { font-size: 14px; color: var(--leche-2); margin-bottom: 8px; padding: 0; }
+.opcion label {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--grano); cursor: pointer; font-size: 15px;
+}
+.opcion label:has(input:checked) { background: var(--tostado); border-color: var(--mango); }
+.opcion input { accent-color: var(--mango); margin: 0; }
+.form-nota { font-size: 13px; color: var(--leche-2); margin: 10px 0 0; }
+
+/* Reserva de mesa */
+.reservar {
+  display: grid; gap: 28px;
+  max-width: 1100px; margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) var(--pad);
+}
+@media (min-width: 900px) { .reservar { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+.reservar h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; }
+.reservar-intro p { color: var(--leche-2); max-width: 44ch; margin: 12px 0 0; }
+.reserva-form {
+  display: grid; gap: 16px;
+  background: var(--tostado); padding: 22px; border-radius: var(--radius-lg);
+}
+.reserva-form label { display: grid; gap: 6px; font-size: 14px; color: var(--leche-2); }
+.reserva-form input, .reserva-form select {
+  min-height: 48px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--grano); background: var(--espresso); color: var(--leche);
+  font: 500 16px var(--body); color-scheme: dark;
+}
+.fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.personas { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--leche-2); }
+.stepper { display: flex; align-items: center; gap: 14px; }
+.stepper button {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--grano); background: var(--espresso); color: var(--leche);
+  font-size: 22px; cursor: pointer;
+}
+.stepper output { font: 800 24px var(--display); color: var(--leche); min-width: 2ch; text-align: center; }
+.reserva-form .form-nota { color: var(--mango); margin: 0; }
+.demo-switch { display: inline-flex; gap: 6px; margin-left: 10px; flex-wrap: wrap; }
+.demo-switch a { padding: 1px 10px; border-radius: 999px; border: 1px solid var(--espresso); text-decoration: none; }
+.demo-switch a[aria-current="page"] { background: var(--espresso); color: var(--mango); }

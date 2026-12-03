@@ -42,6 +42,8 @@
   }
   function norm(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function $(id) { return document.getElementById(id); }
+  // "pedido" = pedidos para retirar o comer allá; "local" = reservas y aviso de llegada
+  var MODO = document.body.dataset.modo || "pedido";
 
   // ---------- Estado abierto / cerrado ----------
   function horaVenezuela() {
@@ -285,10 +287,15 @@
         '<span class="qty"><button data-dec="' + k + '" aria-label="Quitar uno de ' + it.n + '">−</button>' +
         '<button data-inc="' + k + '" aria-label="Agregar otro ' + it.n + '">+</button></span></li>';
     }).join("");
-    var msg = "Hola Smooth, quiero hacer este pedido:\n" + keys.map(function (k) {
+    var lineas = keys.map(function (k) {
       var it = pedido[k];
       return "• " + it.qty + " × " + it.n + (it.usd != null ? " (" + usd(it.usd) + ")" : "");
-    }).join("\n") + (total ? "\nTotal aprox.: " + usd(total) : "") + "\n\n¿Es para retirar o para comer allá?";
+    }).join("\n") + (total ? "\nTotal aprox.: " + usd(total) : "");
+    var marcado = document.querySelector('#order-opcion input:checked');
+    var opcion = marcado ? marcado.value : "";
+    var msg = MODO === "local"
+      ? "Hola Smooth, voy en camino al local y me gustaría que me tengan listo:\n" + lineas + "\n\nLlego en aprox. " + opcion + "."
+      : "Hola Smooth, quiero hacer este pedido:\n" + lineas + "\n\nEs para " + opcion + ".";
     $("order-send").href = waLink(msg);
     store("smooth_pedido", pedido);
   }
@@ -336,6 +343,46 @@
     pintarPedido();
     refrescar();
   });
+
+  var opcionEl = $("order-opcion");
+  if (opcionEl) opcionEl.addEventListener("change", pintarPedido);
+
+  // ---------- Reserva de mesa (versión "local") ----------
+  var form = $("reserva-form");
+  if (form) {
+    var personas = 2, salida = $("personas");
+    var dia = form.elements.dia;
+    var hoyVe = horaVenezuela();
+    var iso = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    dia.min = iso(hoyVe);
+    dia.value = iso(hoyVe);
+    form.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-step]");
+      if (!b) return;
+      personas = Math.min(30, Math.max(1, personas + Number(b.dataset.step)));
+      salida.textContent = personas;
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nota = $("reserva-nota");
+      var fecha = new Date(dia.value + "T12:00:00");
+      if (fecha.getDay() === 0) {
+        nota.hidden = false;
+        nota.textContent = "Los domingos Smooth está cerrado. Elige otro día.";
+        return;
+      }
+      nota.hidden = true;
+      var f = fecha.toLocaleDateString("es-VE", { weekday: "long", day: "numeric", month: "long" });
+      var msg = "Hola Smooth, quiero reservar una mesa.\n" +
+        "Nombre: " + form.elements.nombre.value.trim() + "\n" +
+        "Día: " + f + "\n" +
+        "Hora: " + form.elements.hora.value + "\n" +
+        "Personas: " + personas +
+        (form.elements.motivo.value ? "\nMotivo: " + form.elements.motivo.value : "");
+      track("reserva_enviada", { personas: personas });
+      window.open(waLink(msg), "_blank", "noopener");
+    });
+  }
 
   // ---------- Enlaces de WhatsApp, mapas y llamadas ----------
   document.querySelectorAll("[data-wa]").forEach(function (a) {
