@@ -98,11 +98,19 @@
         <h2 id="carta-title">Del Egeo a tu mesa</h2>
         <div class="seccion-switch" role="tablist" aria-label="Cocina o bar" id="secciones"></div>
       </div>
-      <label class="search">
-        <span class="sr-only">Buscar en la carta</span>
-        <input id="buscar" type="search" placeholder="Busca un plato, cóctel o vino" autocomplete="off">
-      </label>
-      <nav class="indice" id="indice" aria-label="Índice de la carta"></nav>
+      <div class="carta-cuerpo">
+      <div class="carta-lado">
+        <figure class="carta-visual" aria-hidden="true">
+          <img id="carta-visual-img" src="img/ia-entradas.webp" alt="" width="720" height="900">
+          <figcaption id="carta-visual-nota">Imagen ilustrativa</figcaption>
+        </figure>
+        <label class="search">
+          <span class="sr-only">Buscar en la carta</span>
+          <input id="buscar" type="search" placeholder="Busca un plato, cóctel o vino" autocomplete="off">
+        </label>
+        <nav class="indice" id="indice" aria-label="Índice de la carta"></nav>
+      </div>
+      <div class="carta-main">
       <div class="libro" id="libro">
         <div class="paginas" id="paginas" tabindex="0" aria-label="Páginas de la carta. Desliza a los lados para pasar de página."></div>
         <div class="libro-nav">
@@ -114,6 +122,8 @@
       </div>
       <div id="resultados" class="resultados" hidden></div>
       <p class="carta-empty" id="carta-empty" hidden>No encontramos eso en la carta. Prueba con otra palabra.</p>
+      </div>
+      </div>
       <p class="carta-note">Precios en dólares según la carta de octubre de 2026. El monto en bolívares se calcula con la tasa oficial del BCV del día y puede variar al momento de pagar.</p>
     </section>
 

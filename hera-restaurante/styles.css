@@ -418,3 +418,60 @@ details[open].it-d .it-n span::after { transform: translateY(0) rotate(-135deg);
   .mesa.bump { animation: none; }
 }
 .indice[hidden], .libro[hidden] { display: none; }
+
+/* ---------- Carta: estructura (en el celular estos contenedores no cambian nada) ---------- */
+.carta-lado, .carta-main { display: contents; }
+.carta-visual { display: none; }
+
+/* ---------- Computadora: panel lateral con imagen e índice, libro a la derecha ---------- */
+@media (min-width: 1180px) {
+  .carta { max-width: 1200px; }
+  .carta-cuerpo {
+    display: grid; grid-template-columns: 300px 1fr; gap: 36px;
+    align-items: start; margin-top: 6px;
+  }
+  .carta-lado { display: block; position: sticky; top: 88px; }
+  .carta-main { display: block; min-width: 0; }
+  .carta-visual {
+    display: block; position: relative; margin: 0 0 16px;
+    height: 250px; border-radius: 999px 999px 18px 18px / 150px 150px 18px 18px; overflow: hidden;
+    border: 1px solid var(--linea);
+    box-shadow: 0 24px 50px -30px rgba(31, 27, 22, .5);
+  }
+  .carta-visual img { width: 100%; height: 100%; object-fit: cover; transition: opacity .18s ease; }
+  .carta-visual img.cambiando { opacity: 0; }
+  .carta-visual figcaption {
+    position: absolute; left: 12px; bottom: 12px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(25, 21, 16, .6); color: var(--marfil);
+    font-size: 11.5px; letter-spacing: .04em;
+  }
+  .carta-visual figcaption[hidden] { display: none; }
+
+  .indice {
+    position: static; flex-wrap: wrap; gap: 6px; overflow: visible;
+    margin: 16px 0 0; padding: 0; background: none; border: 0;
+  }
+  .ind-cat {
+    flex: 0 0 100%; margin: 14px 0 2px; padding: 0; border: 0;
+  }
+  .ind-cat:first-child { margin-top: 0; }
+  .ind { min-height: 34px; padding: 0 12px; border-color: var(--linea); font-size: 14px; background: var(--papel); }
+  .ind[aria-current="true"] { border-color: var(--tinta); }
+
+  .libro { margin-top: 0; }
+  .res-grupo:first-child { margin-top: 0; }
+}
+
+/* ---------- Computadora: reservas sobre el patrón de Hera ---------- */
+@media (min-width: 900px) {
+  .reservar-intro {
+    position: relative; isolation: isolate;
+    padding: 36px; border-radius: 24px; overflow: hidden;
+    border: 1px solid var(--linea);
+  }
+  .reservar-intro::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(rgba(244, 239, 230, .55), rgba(244, 239, 230, .55)), url("img/patron.webp") center / cover;
+  }
+}

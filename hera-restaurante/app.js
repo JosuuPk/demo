@@ -210,6 +210,21 @@
       if (on && centrarIndice) indiceEl.scrollTo({ left: b.offsetLeft - indiceEl.offsetWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
     });
     ajustarAlto();
+    pintarVisual();
+  }
+  // Imagen grande de la categoría activa (solo se ve en computadora)
+  var visualImg = $("carta-visual-img"), visualNota = $("carta-visual-nota");
+  function pintarVisual() {
+    var p = paginasDe(secActiva)[paginaActiva];
+    if (!p || !p.c.img) return;
+    if (visualImg.getAttribute("src") !== p.c.img) {
+      visualImg.classList.add("cambiando");
+      setTimeout(function () {
+        visualImg.src = p.c.img;
+        visualImg.classList.remove("cambiando");
+      }, 180);
+    }
+    visualNota.hidden = !p.c.ia;
   }
   function irAPagina(i) {
     paginasEl.scrollTo({ left: i * anchoPagina(), behavior: "smooth" });

@@ -1,4 +1,5 @@
-/* Menú de Hera Restaurante (cartas en PDF de octubre de 2026, enlazadas en su Linktree).
+/* img con ia: true = imagen ilustrativa generada con IA (cambiar por fotos reales del local antes de publicar).
+   Menú de Hera Restaurante (cartas en PDF de octubre de 2026, enlazadas en su Linktree).
    Formato: secciones > categorías > grupos > items {n, usd, desc, perfil, tag}
    usd: precio en dólares. Si un precio cambia, se edita solo aquí. */
 window.HERA_MENU = [
@@ -6,7 +7,7 @@ window.HERA_MENU = [
     id: "cocina", nombre: "Cocina",
     categorias: [
       {
-        id: "entradas", nombre: "Entradas", img: null, emblema: "olivo",
+        id: "entradas", nombre: "Entradas", img: "img/ia-entradas.webp", ia: true, emblema: "olivo",
         grupos: [
           { titulo: "Para compartir", items: [
             { n: "Sopa de mariscos", usd: 12, desc: "Frutos del mar salteados, bañados en su caldo." },
@@ -107,7 +108,7 @@ window.HERA_MENU = [
     id: "bar", nombre: "Bar",
     categorias: [
       {
-        id: "cocteles", nombre: "Coctelería", emblema: "copa",
+        id: "cocteles", nombre: "Coctelería", img: "img/ia-cocteleria.webp", ia: true, emblema: "copa",
         nota: "Cada cóctel lleva el nombre de una figura de la mitología griega.",
         grupos: [
           { titulo: "Cócteles de autor", items: [
@@ -132,7 +133,7 @@ window.HERA_MENU = [
         ]
       },
       {
-        id: "vinos", nombre: "Vinos", emblema: "racimo",
+        id: "vinos", nombre: "Vinos", img: "img/ia-vinos.webp", ia: true, emblema: "racimo",
         grupos: [
           { titulo: "Por copa", items: [
             { n: "Costa Sauvignon Blanc", usd: 6 },
@@ -162,7 +163,7 @@ window.HERA_MENU = [
         ]
       },
       {
-        id: "licores", nombre: "Tragos y botellas", emblema: "anfora",
+        id: "licores", nombre: "Tragos y botellas", img: "img/ia-tragos.webp", ia: true, emblema: "anfora",
         grupos: [
           { titulo: "Tragos", items: [
             { n: "Ron Santa Teresa 1796", usd: 8 },
@@ -203,7 +204,7 @@ window.HERA_MENU = [
         ]
       },
       {
-        id: "bebidas", nombre: "Cervezas y bebidas", emblema: "jarra",
+        id: "bebidas", nombre: "Cervezas y bebidas", img: "img/ia-bebidas.webp", ia: true, emblema: "jarra",
         grupos: [
           { titulo: "Cervezas", items: [
             { n: "Polar Pilsen", usd: 1.5 },
