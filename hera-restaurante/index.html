@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hera Restaurante · Cocina mediterránea y coctelería en Lechería</title>
+  <meta name="description" content="Carta de Hera Restaurante con precios en dólares y bolívares a tasa BCV. Cocina mediterránea, coctelería de autor, karaoke y celebraciones en la Marina Américo Vespucio, Lechería. Reserva tu mesa por WhatsApp.">
+  <!-- Demo: no indexar hasta que el local apruebe -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="icon" href="img/icon.png" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:title" content="Hera Restaurante, Lechería">
+  <meta property="og:description" content="Cocina mediterránea, coctelería de autor y noches para cantar. Mira la carta y reserva tu mesa.">
+  <meta property="og:image" content="img/cordero.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Hera Restaurante",
+    "image": "img/cordero.webp",
+    "servesCuisine": ["Mediterránea", "Mariscos", "Coctelería"],
+    "priceRange": "$$",
+    "acceptsReservations": true,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Marina Américo Vespucio",
+      "addressLocality": "Lechería",
+      "addressRegion": "Anzoátegui",
+      "postalCode": "6016",
+      "addressCountry": "VE"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "15:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:30", "closes": "02:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:30", "closes": "21:30" }
+    ],
+    "sameAs": ["https://www.instagram.com/hera_restaurante/"]
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-ribbon" role="note">Propuesta de demostración. No es el sitio oficial de Hera Restaurante.</div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Hera Restaurante, inicio">
+      <img src="img/logo.png" alt="Hera" width="98" height="29">
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#carta">Carta</a>
+      <a href="#celebra">Celebraciones</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn-dark btn-sm" href="#reservar">Reservar</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="status" id="estado" aria-live="polite">Abrimos todos los días</p>
+        <h1>Cocina mediterránea, coctelería de autor y <em>noches para cantar</em> en Lechería</h1>
+        <p class="lede">Mira la carta completa con precios en dólares y en bolívares a la tasa BCV de hoy, y reserva tu mesa en un minuto por WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#reservar">Reservar mesa</a>
+          <a class="btn btn-line" href="#carta">Ver la carta</a>
+        </div>
+        <p class="tasa" id="tasa">Consultando la tasa BCV…</p>
+      </div>
+      <div class="hero-art">
+        <div class="arco">
+          <img src="img/cordero.webp" alt="Rack de cordero de Hera con puré de papa" width="418" height="451">
+        </div>
+        <figure class="hero-mini">
+          <img src="img/salon.webp" alt="Salón de Hera con nichos iluminados" width="193" height="263">
+        </figure>
+        <p class="hero-sello" aria-hidden="true">Lechería · Marina Américo Vespucio</p>
+      </div>
+    </section>
+
+    <ul class="rasgos" aria-label="Lo que debes saber">
+      <li><b>Pet friendly</b><span>Tu perro es bienvenido</span></li>
+      <li><b>Estacionamiento</b><span>Gratis y con espacio</span></li>
+      <li><b>Ideal con niños</b><span>Plan de familia</span></li>
+      <li><b>Pagos</b><span>Tarjetas y pago con el celular</span></li>
+    </ul>
+
+    <section class="carta" id="carta" aria-labelledby="carta-title">
+      <div class="carta-head">
+        <p class="kicker">La carta</p>
+        <h2 id="carta-title">Del Egeo a tu mesa</h2>
+        <div class="seccion-switch" role="tablist" aria-label="Cocina o bar" id="secciones"></div>
+      </div>
+      <label class="search">
+        <span class="sr-only">Buscar en la carta</span>
+        <input id="buscar" type="search" placeholder="Busca un plato, cóctel o vino" autocomplete="off">
+      </label>
+      <div class="cats" id="cats" role="tablist" aria-label="Categorías"></div>
+      <div class="cat-body" id="cat-body"></div>
+      <div id="resultados" class="resultados" hidden></div>
+      <p class="carta-empty" id="carta-empty" hidden>No encontramos eso en la carta. Prueba con otra palabra.</p>
+      <p class="carta-note">Precios en dólares según la carta de octubre de 2026. El monto en bolívares se calcula con la tasa oficial del BCV del día y puede variar al momento de pagar.</p>
+    </section>
+
+    <section class="celebra" id="celebra" aria-labelledby="celebra-title">
+      <div class="celebra-text">
+        <p class="kicker">Celebraciones y karaoke</p>
+        <h2 id="celebra-title">Aquí los cumpleaños se cantan</h2>
+        <p>Banda de cumpleañero, micrófono dorado y toda la mesa cantando. Celebra tu cumpleaños, aniversario o la reunión del equipo en Hera, y pregúntanos por las próximas noches de karaoke.</p>
+        <div class="hero-actions">
+          <a class="btn btn-oro" href="#reservar" data-motivo="Cumpleaños">Reservar mi celebración</a>
+          <a class="btn btn-line-claro" data-wa="eventos" data-msg="Hola Hera, quiero información sobre las próximas noches de karaoke y eventos." href="#">Próximos eventos</a>
+        </div>
+      </div>
+      <div class="mosaico" aria-hidden="true">
+        <img src="img/karaoke-1.webp" alt="" loading="lazy" width="248" height="298">
+        <img src="img/karaoke-3.webp" alt="" loading="lazy" width="248" height="298">
+        <img src="img/karaoke-5.webp" alt="" loading="lazy" width="248" height="229">
+        <img src="img/karaoke-6.webp" alt="" loading="lazy" width="248" height="229">
+      </div>
+    </section>
+
+    <section class="reservar" id="reservar" aria-labelledby="reservar-title">
+      <div class="reservar-intro">
+        <p class="kicker">Reservas</p>
+        <h2 id="reservar-title">Reserva tu mesa</h2>
+        <p>Completa los datos y se abre WhatsApp con el mensaje listo para enviar. Te confirmamos la mesa por ahí mismo.</p>
+        <dl class="horario-mini">
+          <dt>Lunes a jueves</dt><dd>3:00 pm a 11:00 pm</dd>
+          <dt>Viernes y sábado</dt><dd>12:30 pm a 2:00 am</dd>
+          <dt>Domingo</dt><dd>12:30 pm a 9:30 pm</dd>
+        </dl>
+      </div>
+      <form class="reserva-form" id="reserva-form" novalidate>
+        <label>Nombre
+          <input name="nombre" type="text" autocomplete="name" required placeholder="¿A nombre de quién?">
+        </label>
+        <div class="fila-2">
+          <label>Día
+            <input name="dia" type="date" required>
+          </label>
+          <label>Hora
+            <select name="hora" id="hora"></select>
+          </label>
+        </div>
+        <div class="personas">
+          <span id="personas-label">Personas</span>
+          <div class="stepper" role="group" aria-labelledby="personas-label">
+            <button type="button" data-step="-1" aria-label="Una persona menos">−</button>
+            <output id="personas" aria-live="polite">2</output>
+            <button type="button" data-step="1" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+        <fieldset class="motivos">
+          <legend>¿Es una ocasión especial?</legend>
+          <label><input type="radio" name="motivo" value="" checked><span>Solo a comer</span></label>
+          <label><input type="radio" name="motivo" value="Cumpleaños"><span>Cumpleaños</span></label>
+          <label><input type="radio" name="motivo" value="Aniversario"><span>Aniversario</span></label>
+          <label><input type="radio" name="motivo" value="Karaoke"><span>Karaoke</span></label>
+          <label><input type="radio" name="motivo" value="Reunión de trabajo"><span>Trabajo</span></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="mascota"> Voy con mi perro</label>
+        <p class="seleccion-aviso" id="seleccion-aviso" hidden></p>
+        <p class="form-nota" id="reserva-nota" role="alert" hidden></p>
+        <button class="btn btn-dark btn-block" type="submit">Enviar reserva por WhatsApp</button>
+      </form>
+    </section>
+
+    <section class="visit" id="visitanos" aria-labelledby="visit-title">
+      <div class="visit-info">
+        <p class="kicker">Visítanos</p>
+        <h2 id="visit-title">Frente al agua, en la Marina</h2>
+        <dl>
+          <dt>Dirección</dt>
+          <dd>Marina Américo Vespucio, Lechería, Anzoátegui</dd>
+          <dt>Horario</dt>
+          <dd>Lunes a jueves de 3:00 pm a 11:00 pm. Viernes y sábado de 12:30 pm a 2:00 am. Domingo de 12:30 pm a 9:30 pm.</dd>
+          <dt>Instagram</dt>
+          <dd><a href="https://www.instagram.com/hera_restaurante/" target="_blank" rel="noopener" data-track="instagram_click">@hera_restaurante</a></dd>
+        </dl>
+        <a class="btn btn-line" data-maps="visitanos" href="https://www.google.com/maps/search/?api=1&query=682M%2B7WG+Lecher%C3%ADa" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <iframe class="map" title="Mapa de Hera Restaurante" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=682M%2B7WG+Lecher%C3%ADa,+Anzo%C3%A1tegui&output=embed"></iframe>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="img/logo.png" alt="Hera" width="82" height="24">
+    <p>Donde la gastronomía se convierte en experiencia.</p>
+    <p class="credit">Demo preparado para Hera Restaurante con fines de presentación. Carta e información tomadas de su Instagram y sus menús publicados.</p>
+    <a class="shaply" href="https://wa.me/584121881538?text=Hola%20Shaply%2C%20vi%20el%20demo%20de%20Hera%20Restaurante%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio" target="_blank" rel="noopener" data-track="shaply_click">
+      <span class="shaply-mark" aria-hidden="true">S</span>
+      <span>Diseñado por <strong>Shaply</strong><small>¿Quieres una página así para tu negocio? Escríbenos</small></span>
+    </a>
+  </footer>
+
+  <div class="mesa" id="mesa" hidden>
+    <button class="mesa-toggle" id="mesa-toggle" aria-expanded="false" aria-controls="mesa-panel">
+      <span id="mesa-count">Tu selección</span>
+      <span id="mesa-total"></span>
+    </button>
+    <div class="mesa-panel" id="mesa-panel" hidden>
+      <p class="mesa-ayuda">Tu selección se agrega al mensaje de la reserva, para que la cocina sepa qué quieren pedir.</p>
+      <ul id="mesa-items"></ul>
+      <a class="btn btn-dark btn-block" href="#reservar" id="mesa-reservar">Reservar con esta selección</a>
+      <button class="link-btn" id="mesa-clear" type="button">Vaciar selección</button>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
