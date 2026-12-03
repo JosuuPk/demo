@@ -102,8 +102,16 @@
         <span class="sr-only">Buscar en la carta</span>
         <input id="buscar" type="search" placeholder="Busca un plato, cóctel o vino" autocomplete="off">
       </label>
-      <div class="cats" id="cats" role="tablist" aria-label="Categorías"></div>
-      <div class="cat-body" id="cat-body"></div>
+      <nav class="indice" id="indice" aria-label="Índice de la carta"></nav>
+      <div class="libro" id="libro">
+        <div class="paginas" id="paginas" tabindex="0" aria-label="Páginas de la carta. Desliza a los lados para pasar de página."></div>
+        <div class="libro-nav">
+          <button class="pasar" id="prev" type="button" aria-label="Página anterior">←</button>
+          <p class="pagina-num" id="pagina-num" aria-live="polite"></p>
+          <button class="pasar" id="next" type="button" aria-label="Página siguiente">→</button>
+        </div>
+        <button class="siguiente" id="ver-bar" type="button">Ver la carta de bar</button>
+      </div>
       <div id="resultados" class="resultados" hidden></div>
       <p class="carta-empty" id="carta-empty" hidden>No encontramos eso en la carta. Prueba con otra palabra.</p>
       <p class="carta-note">Precios en dólares según la carta de octubre de 2026. El monto en bolívares se calcula con la tasa oficial del BCV del día y puede variar al momento de pagar.</p>

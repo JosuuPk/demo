@@ -3,9 +3,7 @@
 
   // ---------- Configuración ----------
   var CONFIG = {
-    // PENDIENTE: número de WhatsApp de Hera (formato 58412XXXXXXX).
-    // Vacío = WhatsApp abre el mensaje listo y deja elegir el contacto.
-    whatsapp: "",
+    whatsapp: "584248785965",
     // ID de Google Analytics 4 (G-XXXXXXX). Vacío = sin analítica (demo).
     ga4: "",
     tasaUrl: "https://ve.dolarapi.com/v1/dolares/oficial",
@@ -135,94 +133,135 @@
   Object.keys(sel).forEach(function (k) { if (!itemPorKey(k)) delete sel[k]; });
   function qty(key) { return sel[key] ? sel[key].qty : 0; }
 
-  // ---------- Piezas de HTML ----------
-  function precioHTML(it) {
-    return '<span class="price"><span class="price-usd">' + usd(it.usd) + "</span>" +
-      (tasa ? '<span class="price-bs">' + bs(it.usd * tasa) + "</span>" : "") + "</span>";
+  // ---------- Carta en páginas ----------
+  // Cada grupo del menú es una "página" que se pasa de lado, como una carta física.
+  // Las filas muestran nombre y precio; la descripción se abre al tocar.
+  var secActiva = "cocina", paginaActiva = 0;
+  var secEl = $("secciones"), indiceEl = $("indice"), paginasEl = $("paginas"), libroEl = $("libro");
+  var numEl = $("pagina-num"), prevBtn = $("prev"), nextBtn = $("next");
+
+  function paginasDe(secId) {
+    var out = [];
+    seccion(secId).categorias.forEach(function (c) {
+      c.grupos.forEach(function (g, gi) { out.push({ c: c, g: g, gi: gi }); });
+    });
+    return out;
   }
   function filaHTML(it, key) {
     var q = qty(key);
-    return '<li class="item' + (it.img ? " con-foto" : "") + '">' +
-      (it.img ? '<img class="item-foto" src="' + it.img + '" alt="" loading="lazy">' : "") +
-      '<div class="item-main"><div class="item-top"><span class="item-name">' + esc(it.n) + "</span>" +
-      '<span class="leader" aria-hidden="true"></span>' + precioHTML(it) + "</div>" +
-      (it.perfil ? '<p class="perfil">' + esc(it.perfil) + "</p>" : "") +
-      (it.desc ? '<p class="item-desc">' + esc(it.desc) + "</p>" : "") +
-      (it.tag ? '<em class="tag">' + esc(it.tag) + "</em>" : "") + "</div>" +
+    var precio = '<span class="it-p"><b>' + usd(it.usd) + "</b>" + (tasa ? "<small>" + bs(it.usd * tasa) + "</small>" : "") + "</span>";
+    var nombre = '<span class="it-n"><span>' + esc(it.n) + "</span>" +
+      (it.perfil ? "<i>" + esc(it.perfil) + "</i>" : "") + "</span>";
+    var cuerpo = it.desc
+      ? '<details class="it-d"><summary>' + nombre + '<span class="leader" aria-hidden="true"></span>' + precio + "</summary>" +
+        '<div class="it-mas">' + (it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : "") +
+        "<p>" + esc(it.desc) + "</p>" + (it.tag ? '<em class="tag">' + esc(it.tag) + "</em>" : "") + "</div></details>"
+      : '<div class="it-d it-sola">' + nombre + '<span class="leader" aria-hidden="true"></span>' + precio + "</div>";
+    return '<li class="it">' + cuerpo +
       '<button class="add' + (q ? " has" : "") + '" data-key="' + esc(key) + '" aria-label="Agregar ' + esc(it.n) + ' a mi selección">' + (q || "+") + "</button></li>";
   }
-
-  // ---------- Carta ----------
-  var secActiva = "cocina", catActiva = "entradas";
-  var secEl = $("secciones"), catsEl = $("cats"), bodyEl = $("cat-body");
-
+  function paginaHTML(p, i, total) {
+    var con = p.g.items.some(function (it) { return it.desc; });
+    var sufijo = p.c.nombre === p.g.titulo ? "" : '<p class="pag-cat">' + p.c.nombre + "</p>";
+    return '<article class="pagina" data-i="' + i + '" aria-label="' + esc(p.c.nombre + ", " + p.g.titulo) + '">' +
+      '<header class="pag-head">' +
+      (p.c.img ? '<img class="pag-img" src="' + p.c.img + '" alt="" loading="lazy">' : emblema(p.c.emblema, "pag-emb")) +
+      "<div>" + sufijo + "<h3>" + p.g.titulo + "</h3>" +
+      "<p class=\"pag-meta\">" + p.g.items.length + " opciones" + (con ? " · toca un plato para ver qué lleva" : "") + "</p></div></header>" +
+      (p.c.nota && p.gi === 0 ? '<p class="pag-nota">' + p.c.nota + "</p>" : "") +
+      (p.g.nota ? '<p class="pag-nota">' + p.g.nota + "</p>" : "") +
+      '<ul class="filas">' + p.g.items.map(function (it) { return filaHTML(it, p.c.id + "|" + p.gi + "|" + it.n); }).join("") + "</ul>" +
+      '<footer class="pag-pie">' + (i + 1) + " / " + total + "</footer></article>";
+  }
   function pintarSecciones() {
     secEl.innerHTML = MENU.map(function (s) {
       return '<button role="tab" data-sec="' + s.id + '" aria-selected="' + (s.id === secActiva) + '">' + s.nombre + "</button>";
     }).join("");
   }
-  function pintarCats() {
-    var s = seccion(secActiva);
-    catsEl.innerHTML = s.categorias.map(function (c) {
-      return '<button role="tab" class="cat" data-cat="' + c.id + '" aria-selected="' + (c.id === catActiva) + '">' +
-        emblema(c.emblema, "cat-emb") + "<span>" + c.nombre + "</span></button>";
+  function pintarLibro() {
+    var pags = paginasDe(secActiva);
+    indiceEl.innerHTML = pags.map(function (p, i) {
+      var nuevaCat = i === 0 || pags[i - 1].c !== p.c;
+      return (nuevaCat ? '<span class="ind-cat">' + emblema(p.c.emblema, "ind-emb") + p.c.nombre + "</span>" : "") +
+        '<button class="ind" data-ir="' + i + '">' + p.g.titulo + "</button>";
     }).join("");
+    paginasEl.innerHTML = pags.map(function (p, i) { return paginaHTML(p, i, pags.length); }).join("");
+    marcar(paginaActiva, false);
   }
-  function pintarCategoria() {
-    var c = categoria(catActiva), s = seccion(secActiva);
-    if (!c) return;
-    var html = '<header class="cat-head' + (c.img ? " con-img" : "") + '">' +
-      (c.img ? '<img src="' + c.img + '" alt="" loading="lazy">' : emblema(c.emblema, "cat-head-emb")) +
-      '<div><h3>' + c.nombre + "</h3>" +
-      (c.nota ? "<p>" + c.nota + "</p>" : "<p>" + c.grupos.map(function (g) { return g.titulo; }).join(" · ") + "</p>") +
-      "</div></header>";
-    c.grupos.forEach(function (g, gi) {
-      html += '<section class="grupo"><h4>' + g.titulo + (g.nota ? " <small>" + g.nota + "</small>" : "") + "</h4>" +
-        '<ul class="filas">' + g.items.map(function (it) { return filaHTML(it, c.id + "|" + gi + "|" + it.n); }).join("") + "</ul></section>";
+  function anchoPagina() {
+    var p = paginasEl.querySelector(".pagina");
+    return p ? p.offsetWidth + parseFloat(getComputedStyle(paginasEl).columnGap || 0) : 1;
+  }
+  function visibles() { return window.matchMedia("(min-width: 900px)").matches ? 2 : 1; }
+  function ajustarAlto() {
+    var pags = paginasEl.querySelectorAll(".pagina"), h = 0;
+    for (var k = paginaActiva; k < Math.min(pags.length, paginaActiva + visibles()); k++) h = Math.max(h, pags[k].offsetHeight);
+    if (h) paginasEl.style.height = h + "px";
+  }
+  function marcar(i, centrarIndice) {
+    var total = paginasEl.children.length;
+    paginaActiva = Math.max(0, Math.min(i, total - 1));
+    numEl.textContent = "Página " + (paginaActiva + 1) + " de " + total;
+    prevBtn.disabled = paginaActiva === 0;
+    nextBtn.disabled = paginaActiva >= total - visibles();
+    indiceEl.querySelectorAll(".ind").forEach(function (b) {
+      var on = Number(b.dataset.ir) === paginaActiva;
+      b.setAttribute("aria-current", on ? "true" : "false");
+      if (on && centrarIndice) indiceEl.scrollTo({ left: b.offsetLeft - indiceEl.offsetWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
     });
-    // Siguiente categoría para no volver arriba
-    var i = s.categorias.indexOf(c);
-    var sig = s.categorias[i + 1];
-    var otra = MENU.filter(function (x) { return x.id !== secActiva; })[0];
-    if (sig) html += '<button class="siguiente" data-ir="' + sig.id + '">Seguir con ' + sig.nombre + " →</button>";
-    else if (otra) html += '<button class="siguiente" data-ir-sec="' + otra.id + '">Ver la carta de ' + otra.nombre.toLowerCase() + " →</button>";
-    bodyEl.innerHTML = html;
+    ajustarAlto();
   }
-  function irA(catId, scroll) {
-    catActiva = catId;
-    pintarCats(); pintarCategoria();
-    var activo = catsEl.querySelector('[aria-selected="true"]');
-    if (activo) activo.scrollIntoView({ inline: "center", block: "nearest" });
-    if (scroll) catsEl.scrollIntoView({ block: "start", behavior: "smooth" });
-    track("menu_categoria", { categoria: catId });
+  function irAPagina(i) {
+    paginasEl.scrollTo({ left: i * anchoPagina(), behavior: "smooth" });
+    marcar(i, true);
+    var p = paginasDe(secActiva)[i];
+    if (p) track("menu_categoria", { categoria: p.c.id + " / " + p.g.titulo });
   }
-  function irASeccion(secId, scroll) {
-    secActiva = secId;
-    pintarSecciones();
-    irA(seccion(secId).categorias[0].id, scroll);
-  }
+  var tScroll;
+  paginasEl.addEventListener("scroll", function () {
+    clearTimeout(tScroll);
+    tScroll = setTimeout(function () {
+      var i = Math.round(paginasEl.scrollLeft / anchoPagina());
+      if (i !== paginaActiva) marcar(i, true);
+    }, 80);
+  }, { passive: true });
+  paginasEl.addEventListener("toggle", function (e) {
+    if (e.target.tagName === "DETAILS") {
+      ajustarAlto();
+      if (e.target.open) track("menu_detalle", { producto: e.target.querySelector(".it-n span").textContent });
+    }
+  }, true);
+  window.addEventListener("resize", function () { marcar(paginaActiva, false); });
+  prevBtn.addEventListener("click", function () { irAPagina(paginaActiva - 1); });
+  nextBtn.addEventListener("click", function () { irAPagina(paginaActiva + 1); });
+  indiceEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ir]");
+    if (b) irAPagina(Number(b.dataset.ir));
+  });
   secEl.addEventListener("click", function (e) {
     var b = e.target.closest("[data-sec]");
-    if (b && b.dataset.sec !== secActiva) irASeccion(b.dataset.sec, false);
+    if (!b || b.dataset.sec === secActiva) return;
+    secActiva = b.dataset.sec; paginaActiva = 0;
+    pintarSecciones(); pintarLibro();
+    paginasEl.scrollTo({ left: 0 });
+    indiceEl.scrollTo({ left: 0 });
   });
-  catsEl.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-cat]");
-    if (b) irA(b.dataset.cat, false);
-  });
-  bodyEl.addEventListener("click", function (e) {
-    var b = e.target.closest(".siguiente");
-    if (!b) return;
-    if (b.dataset.ir) irA(b.dataset.ir, true);
-    if (b.dataset.irSec) irASeccion(b.dataset.irSec, true);
+  $("ver-bar").addEventListener("click", function () {
+    var otra = MENU.filter(function (x) { return x.id !== secActiva; })[0];
+    secActiva = otra.id; paginaActiva = 0;
+    pintarSecciones(); pintarLibro();
+    paginasEl.scrollTo({ left: 0 }); indiceEl.scrollTo({ left: 0 });
+    this.textContent = "Ver la carta de " + MENU.filter(function (x) { return x.id !== secActiva; })[0].nombre.toLowerCase();
+    $("carta").scrollIntoView({ block: "start" });
   });
 
   // ---------- Buscador ----------
   var buscar = $("buscar"), resultados = $("resultados"), vacio = $("carta-empty"), tBuscar;
   function pintarResultados() {
     var q = norm(buscar.value.trim());
-    catsEl.hidden = bodyEl.hidden = !!q;
+    libroEl.hidden = indiceEl.hidden = !!q;
     resultados.hidden = !q;
-    if (!q) { vacio.hidden = true; return; }
+    if (!q) { vacio.hidden = true; ajustarAlto(); return; }
     var html = "", n = 0;
     MENU.forEach(function (s) {
       s.categorias.forEach(function (c) {
@@ -235,7 +274,7 @@
             filas += filaHTML(it, c.id + "|" + gi + "|" + it.n);
           });
         });
-        if (filas) html += '<section class="grupo"><h4>' + c.nombre + '</h4><ul class="filas">' + filas + "</ul></section>";
+        if (filas) html += '<section class="res-grupo"><h4>' + c.nombre + '</h4><ul class="filas">' + filas + "</ul></section>";
       });
     });
     resultados.innerHTML = html;
@@ -280,7 +319,17 @@
     store("hera_seleccion", sel);
   }
   function refrescar() {
-    if (buscar.value.trim()) pintarResultados(); else pintarCategoria();
+    document.querySelectorAll(".add[data-key]").forEach(function (b) {
+      var q = qty(b.dataset.key);
+      b.classList.toggle("has", q > 0);
+      b.textContent = q || "+";
+    });
+  }
+  function repintarTodo() {
+    var i = paginaActiva;
+    pintarLibro();
+    paginasEl.scrollTo({ left: i * anchoPagina() });
+    if (buscar.value.trim()) pintarResultados();
   }
   function cambiar(key, delta) {
     var it = itemPorKey(key);
@@ -409,9 +458,8 @@
   pintarEstado();
   setInterval(pintarEstado, 60000);
   pintarSecciones();
-  pintarCats();
-  pintarCategoria();
+  pintarLibro();
   pintarHoras();
   pintarMesa();
-  cargarTasa().then(function () { pintarMesa(); refrescar(); });
+  cargarTasa().then(function () { pintarMesa(); if (tasa) repintarTodo(); });
 })();
