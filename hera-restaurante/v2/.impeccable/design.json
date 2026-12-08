@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-08T22:07:35.854162Z",
+ "title": "Design System: Hera Restaurante · v2",
+ "extensions": {
+  "colorMeta": {
+   "ambar": {
+    "role": "primary",
+    "displayName": "Ámbar de lámpara"
+   },
+   "dorado": {
+    "role": "secondary",
+    "displayName": "Dorado de laurel"
+   },
+   "teal": {
+    "role": "tertiary",
+    "displayName": "Teal de cojín"
+   },
+   "mostaza": {
+    "role": "tertiary",
+    "displayName": "Mostaza de cojín"
+   },
+   "noche": {
+    "role": "neutral",
+    "displayName": "Noche"
+   },
+   "yeso": {
+    "role": "neutral",
+    "displayName": "Yeso"
+   },
+   "marfil": {
+    "role": "neutral",
+    "displayName": "Marfil"
+   },
+   "nogal": {
+    "role": "neutral",
+    "displayName": "Nogal"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Italiana",
+    "purpose": "Titulares h1/h2."
+   },
+   "banda": {
+    "displayName": "Banda",
+    "purpose": "Solo el texto de la banda de satén."
+   }
+  },
+  "shadows": [
+   {
+    "name": "sombra",
+    "value": "0 10px 30px -12px rgba(0,0,0,.55)",
+    "purpose": "Fotos y barra de mesa."
+   },
+   {
+    "name": "banda",
+    "value": "0 18px 30px -14px rgba(0,0,0,.7), inset 0 3px 0 -1px rgba(184,137,60,.45), inset 0 -3px 0 -1px rgba(184,137,60,.45)",
+    "purpose": "Hace leer la banda como tela con bisel dorado."
+   }
+  ],
+  "motion": [
+   {
+    "name": "brillo",
+    "value": "1.1s cubic-bezier(.16,1,.3,1)",
+    "purpose": "Brillo único que cruza la banda al cambiar su texto."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "tablet",
+    "value": "700px"
+   },
+   {
+    "name": "desktop",
+    "value": "1000px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Botón WhatsApp",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "Única acción principal.",
+   "html": "<button class=\"ds-enviar\">Enviar reserva por WhatsApp</button>",
+   "css": ".ds-enviar{min-height:52px;padding:0 22px;border:0;border-radius:999px;background:#E8A54B;color:#1C1410;font:600 16px 'Hanken Grotesk',sans-serif;box-shadow:0 10px 24px -12px rgba(232,165,75,.8);cursor:pointer;transition:background .2s}.ds-enviar:hover{background:#F2BC6E}.ds-enviar:focus-visible{outline:2px solid #E8A54B;outline-offset:3px}"
+  },
+  {
+   "name": "Chip de ocasión",
+   "kind": "chip",
+   "refersTo": "chip",
+   "description": "Elige la ocasión; reescribe la banda.",
+   "html": "<span class=\"ds-chip\">Una cena</span> <span class=\"ds-chip ds-on\">Cumpleaños</span>",
+   "css": ".ds-chip{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(243,235,221,.2);color:#F3EBDD;background:#1C1410;font:500 14px 'Hanken Grotesk',sans-serif}.ds-chip.ds-on{background:#E8A54B;color:#1C1410;border-color:#E8A54B}"
+  },
+  {
+   "name": "Campo",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "Campo sobre noche.",
+   "html": "<input class=\"ds-input\" placeholder=\"Tu nombre\">",
+   "css": ".ds-input{height:48px;padding:0 14px;background:#261B15;border:1px solid #4A3A2C;border-radius:10px;color:#F3EBDD;font:16px 'Hanken Grotesk',sans-serif}.ds-input:focus{border-color:#E8A54B;outline:none;box-shadow:0 0 0 3px rgba(232,165,75,.2)}"
+  },
+  {
+   "name": "La banda",
+   "kind": "custom",
+   "description": "Tira de satén marfil con laureles; firma del sistema.",
+   "html": "<div class=\"ds-banda\"><p>Feliz cumpleaños</p></div>",
+   "css": ".ds-banda{transform:rotate(-5deg);padding:12px 15%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 22%,rgba(120,90,50,.12) 50%,rgba(255,255,255,.35) 64%,rgba(120,90,50,.18)),#F3EBDD;border-top:2px solid #B8893C;border-bottom:2px solid #B8893C}.ds-banda p{margin:0;text-align:center;font:400 36px 'Italiana',serif;letter-spacing:.06em;text-transform:uppercase;color:#8A6022}"
+  }
+ ],
+ "narrative": {
+  "northStar": "La banda de celebración",
+  "overview": "Hera de noche: yeso cálido, nichos iluminados, lámparas de ratán y la marina al fondo. La página se lee como una mesa reservada para una ocasión, y la banda de satén marfil con laureles dorados es el objeto que la cuenta.",
+  "keyCharacteristics": [
+   "La reserva vive en la primera pantalla; WhatsApp es la única acción.",
+   "Una sola pieza de movimiento propia: el brillo de la banda.",
+   "Display Italiana solo en titulares y en la banda; todo lo demás en Hanken Grotesk."
+  ],
+  "rules": [
+   {
+    "name": "The Cushion Rule",
+    "body": "Teal y mostaza aparecen una vez cada uno, nunca como fondo.",
+    "section": "colors"
+   },
+   {
+    "name": "The No-Kicker Rule",
+    "body": "Ningún titular lleva etiqueta en mayúsculas encima; las mayúsculas pequeñas solo nombran campos.",
+    "section": "typography"
+   }
+  ],
+  "dos": [
+   "Usar solo fotos del local real, sin caras de clientes.",
+   "Dejar que la banda sea el único momento animado.",
+   "Mantener el botón de WhatsApp dentro del primer viewport en móvil."
+  ],
+  "donts": [
+   "Usar teal ni mostaza como fondos ni repetirlos.",
+   "Poner Italiana en párrafos, botones ni etiquetas.",
+   "Inventar reseñas, cifras ni capacidad del salón."
+  ]
+ }
+}
