@@ -204,6 +204,17 @@ h1, h2, h3 { font-weight: 800; line-height: 1.02; letter-spacing: -.025em; margi
 .cats button[aria-pressed="true"] { background: var(--negro); color: var(--mesa); font-weight: 700; }
 .lista { background: var(--mesa); border-radius: var(--r); padding: 4px 16px 10px; margin-top: 6px; box-shadow: var(--sombra); }
 .grupo h3 { font-size: 20px; padding-top: 18px; }
+.sub {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin: 8px -16px 0; padding: 6px 16px 12px; border-bottom: 1.5px solid var(--gris);
+}
+.sub::-webkit-scrollbar { display: none; }
+.sub button {
+  flex: none; padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  border: 1.5px solid var(--gris); background: var(--mesa); color: var(--negro); font: 500 14px var(--letra);
+}
+.sub button[aria-pressed="true"] { background: var(--ladrillo); border-color: var(--ladrillo); color: var(--mesa); font-weight: 700; }
+.lista { min-height: 40vh; }
 .items { list-style: none; margin: 4px 0 0; padding: 0; }
 .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px dashed var(--gris); }
 .item:last-child { border-bottom: 0; }
@@ -258,8 +269,10 @@ h1, h2, h3 { font-weight: 800; line-height: 1.02; letter-spacing: -.025em; margi
   .menu-cabeza { grid-column: 1; }
   .cats { grid-column: 1; grid-row: 2; position: sticky; top: 72px; flex-direction: column; align-items: stretch; overflow: visible; margin: 14px 0 0; padding: 0; }
   .cats button { text-align: left; }
-  .lista { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; columns: 2; column-gap: 40px; padding: 8px 28px 20px; }
-  .grupo { break-inside: avoid; }
+  .lista { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; padding: 8px 28px 20px; min-height: 0; }
+  .sub { margin: 8px -28px 0; padding: 6px 28px 14px; flex-wrap: wrap; }
+  .items { columns: 2; column-gap: 40px; }
+  .item { break-inside: avoid; }
   .menu-nota { grid-column: 1; grid-row: 3; }
   .visita { grid-template-columns: 1fr 1.3fr; align-items: center; column-gap: 64px; padding-top: 88px; padding-bottom: 88px; }
   .mapa { height: 420px; }

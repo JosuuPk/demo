@@ -244,13 +244,24 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; m
   border-bottom: 2px solid transparent; margin-bottom: -1px;
 }
 .carta-switch button[aria-selected="true"] { color: var(--marfil); border-color: var(--teal); }
-.carta-cats {
-  position: sticky; top: 52px; z-index: 5;
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
-  margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter);
+.carta-nav {
+  position: sticky; top: var(--alto-barra, 60px); z-index: 5;
+  margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter) 10px;
   background: var(--noche);
+  box-shadow: 0 12px 16px -14px rgba(0, 0, 0, .8);
 }
-.carta-cats::-webkit-scrollbar { display: none; }
+.carta-cats, .carta-sub { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.carta-cats::-webkit-scrollbar, .carta-sub::-webkit-scrollbar { display: none; }
+.carta-sub { gap: 18px; margin-top: 10px; border-bottom: 1px solid rgba(243, 235, 221, .1); }
+.carta-sub[hidden] { display: none; }
+.carta-sub button {
+  flex: none; background: none; border: 0; cursor: pointer;
+  padding: 6px 0 9px; margin-bottom: -1px; border-bottom: 2px solid transparent;
+  color: var(--marfil-2); font: 500 14px var(--texto); white-space: nowrap;
+}
+.carta-sub button[aria-pressed="true"] { color: var(--ambar-2); border-color: var(--ambar); }
+.sub-n { font-size: 11px; color: #A8957C; margin-left: 2px; }
+.carta-lista { scroll-margin-top: calc(var(--alto-barra, 60px) + 120px); min-height: 40vh; }
 .carta-cats button {
   flex: none; padding: 8px 14px; border-radius: 999px; cursor: pointer;
   background: var(--noche-2); border: 1px solid #3E3026; color: var(--marfil-2); font-size: 14px;
@@ -369,8 +380,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; m
   .noche h2, .noche-intro, .rasgos { grid-column: 1; }
   .galeria { grid-column: 2; grid-row: 1 / span 4; }
   .carta { display: grid; grid-template-columns: 1fr; }
-  .carta-lista { columns: 2; column-gap: 56px; }
-  .grupo { break-inside: avoid; }
+  .carta-lista .items { columns: 2; column-gap: 56px; }
+  .item { break-inside: avoid; }
+  .carta-lista { min-height: 0; }
   .celebra { grid-template-columns: 1fr 1.2fr; align-items: center; column-gap: 64px; }
   .visita { grid-template-columns: 1fr 1.3fr; align-items: center; column-gap: 64px; }
   .mapa { height: 420px; }

@@ -231,9 +231,16 @@
     if (n == null) return '<span class="item-p sin">En el local</span>';
     return '<span class="item-p">' + usd(n) + (tasa ? "<small>" + bs(n * tasa) + "</small>" : "") + "</span>";
   }
+  var grupoActual = 0;
   function pintarLista() {
     var c = MENU.filter(function (x) { return x.id === catActual; })[0]; if (!c) return;
-    $("lista").innerHTML = c.grupos.map(function (g) {
+    if (grupoActual >= c.grupos.length) grupoActual = 0;
+    var varios = c.grupos.length > 1;
+    var sub = varios ? '<div class="sub" aria-label="Tipo en ' + esc(c.nombre) + '">' + c.grupos.map(function (g, gi) {
+      return '<button type="button" aria-pressed="' + (gi === grupoActual) + '" data-grupo="' + gi + '">' + esc(g.titulo || c.nombre) + "</button>";
+    }).join("") + "</div>" : "";
+    $("lista").innerHTML = sub + c.grupos.map(function (g, gi) {
+      if (varios && gi !== grupoActual) return "";
       return '<div class="grupo"><h3>' + esc(g.titulo || c.nombre) + '</h3><ul class="items">' +
         g.items.map(function (it) {
           return '<li class="item"><span class="item-n">' + esc(it.n) + "</span>" + precio(it.usd) +
@@ -243,9 +250,23 @@
   }
   $("cats").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-cat]"); if (!b) return;
-    catActual = b.dataset.cat; pintarCats(); pintarLista();
+    catActual = b.dataset.cat; grupoActual = 0; pintarCats(); pintarLista(); alInicioDeLista();
     track("menu_categoria", { categoria: catActual });
   });
+  $("lista").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-grupo]"); if (!b) return;
+    grupoActual = +b.dataset.grupo; pintarLista(); alInicioDeLista();
+    var cont = $("lista").querySelector(".sub"), on = cont && cont.querySelector('[aria-pressed="true"]');
+    if (on) cont.scrollLeft = on.offsetLeft - cont.offsetLeft - (cont.clientWidth - on.offsetWidth) / 2;
+    track("menu_grupo", { categoria: catActual, grupo: grupoActual });
+  });
+  function alInicioDeLista() {
+    var l = $("lista"), tope = (document.querySelector(".tira") || {}).offsetHeight || 0;
+    var cats = $("cats"); if (getComputedStyle(cats).position === "sticky" && innerWidth < 1000) tope += cats.offsetHeight;
+    if (l.getBoundingClientRect().top < tope) {
+      scrollTo({ top: scrollY + l.getBoundingClientRect().top - tope - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  }
 
   // ---------- Enlaces ----------
   document.querySelectorAll("[data-wa]").forEach(function (a) {

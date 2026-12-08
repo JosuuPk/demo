@@ -205,11 +205,40 @@
       return '<button type="button" aria-pressed="' + (c.id === catActual) + '" data-cat="' + c.id + '">' + esc(c.nombre) + "</button>";
     }).join("");
   }
+  var grupoActual = 0;
+  function medirBarra() {
+    var b = document.querySelector(".barra");
+    if (b) document.documentElement.style.setProperty("--alto-barra", b.offsetHeight + "px");
+  }
+  medirBarra(); window.addEventListener("resize", medirBarra);
+  function pintarSub() {
+    var s = seccion(); if (!s) return;
+    var c = s.categorias.filter(function (x) { return x.id === catActual; })[0];
+    var sub = $("subcats");
+    if (!c || c.grupos.length < 2) { sub.innerHTML = ""; sub.hidden = true; grupoActual = 0; return; }
+    if (grupoActual >= c.grupos.length) grupoActual = 0;
+    sub.hidden = false;
+    sub.innerHTML = c.grupos.map(function (g, gi) {
+      return '<button type="button" aria-pressed="' + (gi === grupoActual) + '" data-grupo="' + gi + '">' + esc(g.titulo || c.nombre) +
+        ' <span class="sub-n">' + g.items.length + "</span></button>";
+    }).join("");
+  }
+  function centrarChip(cont) {
+    var b = cont.querySelector('[aria-pressed="true"]'); if (!b) return;
+    cont.scrollLeft = b.offsetLeft - (cont.clientWidth - b.offsetWidth) / 2;
+  }
+  function alInicioDeLista() {
+    var l = $("lista"), nav = document.querySelector(".carta-nav"), barra = document.querySelector(".barra");
+    var tope = (barra ? barra.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
+    var top = l.getBoundingClientRect().top;
+    if (top < tope) scrollTo({ top: scrollY + top - tope - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   function pintarLista() {
     var s = seccion(); if (!s) return;
     var c = s.categorias.filter(function (x) { return x.id === catActual; })[0];
     var html = (c.nota ? '<p class="grupo-nota">' + esc(c.nota) + "</p>" : "");
     html += c.grupos.map(function (g, gi) {
+      if (c.grupos.length > 1 && gi !== grupoActual) return "";
       return '<div class="grupo"><h3>' + esc(g.titulo || c.nombre) + "</h3>" +
         (g.nota ? '<p class="grupo-nota">' + esc(g.nota) + "</p>" : "") +
         '<ul class="items">' + g.items.map(function (it) {
@@ -224,17 +253,23 @@
     }).join("");
     $("lista").innerHTML = html;
   }
-  function pintarCarta() { pintarSecciones(); pintarCats(); pintarLista(); }
+  function pintarCarta() { pintarSecciones(); pintarCats(); pintarSub(); pintarLista(); }
 
   $("secciones").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-sec]"); if (!b) return;
-    secActual = b.dataset.sec; catActual = null; pintarCarta();
+    secActual = b.dataset.sec; catActual = null; grupoActual = 0; pintarCarta(); alInicioDeLista();
     track("menu_categoria", { seccion: secActual });
   });
   $("cats").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-cat]"); if (!b) return;
-    catActual = b.dataset.cat; pintarCats(); pintarLista();
+    catActual = b.dataset.cat; grupoActual = 0; pintarCats(); pintarSub(); pintarLista(); alInicioDeLista();
     track("menu_categoria", { categoria: catActual });
+  });
+  $("subcats").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-grupo]"); if (!b) return;
+    grupoActual = +b.dataset.grupo; pintarSub(); pintarLista(); alInicioDeLista();
+    centrarChip($("subcats"));
+    track("menu_grupo", { categoria: catActual, grupo: grupoActual });
   });
   $("lista").addEventListener("click", function (e) {
     var b = e.target.closest(".add"); if (!b) return;

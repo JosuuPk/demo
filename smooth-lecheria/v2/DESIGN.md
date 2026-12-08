@@ -132,6 +132,9 @@ El tipo de evento va en píldoras mesa-2 y el elegido en negro. "Solo a comer" c
 ### Inputs / Fields
 Campos blancos con borde gris de 1.5px; al enfocar, borde negro con un halo manzana. El stepper de personas tiene un input numérico editable de 1 a 80.
 
+### Navegación del menú
+Categorías en píldoras blancas (fijas en móvil, columna fija en escritorio). Dentro de la tarjeta del menú, los subgrupos van en píldoras con la elegida en ladrillo, y se muestra un subgrupo a la vez.
+
 ### Navigation
 Barra negra sticky con el logo circular, tres anclas y el botón redondo manzana de WhatsApp.
 

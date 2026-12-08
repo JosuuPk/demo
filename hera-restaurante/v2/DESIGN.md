@@ -147,6 +147,9 @@ Ocasiones en píldoras con borde marfil al 20%; la seleccionada es ámbar. En m�
 ### Inputs / Fields
 Campos en noche-2 con borde #4A3A2C; al enfocar, borde ámbar con un halo de 3px. El stepper de personas es una píldora con botones circulares de 36px.
 
+### Navegación de la carta
+Tres niveles: Cocina/Bar (pestañas Italiana), categorías en píldoras y subgrupos subrayados en ámbar con su número de platos. Categorías y subgrupos quedan fijos bajo la barra, y se ve un subgrupo a la vez para no perder un plato al subir y bajar.
+
 ### Navigation
 Barra noche con el logo y tres anclas (Carta, Celebraciones, Visítanos).
 
