@@ -7,7 +7,7 @@
 
   // 1. Pantalla de carga: se quita sola al terminar su animación CSS (o a los 3 s, pase lo que pase).
   var carga = document.getElementById("carga");
-  function quitarCarga() { if (carga && carga.parentNode) carga.parentNode.removeChild(carga); }
+  function quitarCarga() { if (carga && carga.parentNode) carga.parentNode.removeChild(carga); if (window.soltarCarga) soltarCarga(); }
   if (carga) {
     carga.addEventListener("animationend", function (e) { if (e.target === carga) quitarCarga(); });
     setTimeout(quitarCarga, 3000);
@@ -40,6 +40,11 @@
   var esEscritorio = matchMedia("(min-width: 1000px) and (pointer: fine)").matches;
   if (esEscritorio && window.Lenis && ST) {
     var lenis = new Lenis({ lerp: 0.11 });
+    if (raiz.classList.contains("cargando") && window.soltarCarga) {
+      lenis.stop();
+      var soltar = window.soltarCarga;
+      window.soltarCarga = function () { soltar(); lenis.start(); };
+    }
     lenis.on("scroll", ST.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);

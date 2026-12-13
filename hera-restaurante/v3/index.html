@@ -26,6 +26,22 @@
       } catch (e) {}
     })(document);
   </script>
+  <style>html.cargando, html.cargando body { overflow: hidden; }</style>
+  <script>
+    /* Mientras se ve la pantalla de carga, la página no se mueve: arranca arriba y se suelta al terminar. */
+    (function (d) {
+      if (!d.classList.contains("js") || d.classList.contains("sin-carga")) return;
+      d.classList.add("cargando");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      function no(e) { if (d.classList.contains("cargando")) e.preventDefault(); }
+      addEventListener("wheel", no, { passive: false });
+      addEventListener("touchmove", no, { passive: false });
+      addEventListener("keydown", function (e) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) no(e); });
+      window.soltarCarga = function () { d.classList.remove("cargando"); };
+      setTimeout(function () { window.soltarCarga(); }, 3500);
+    })(document.documentElement);
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
