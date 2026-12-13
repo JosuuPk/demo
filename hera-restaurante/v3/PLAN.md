@@ -7,7 +7,7 @@
 - **Movimiento de apoyo:**
   - escritorio: parallax de las tres ventanas, la galería "Una noche" fija avanzando de lado y la banda de cumpleaños que cruza las fotos;
   - teléfono: scroll nativo y deslizar.
-- **Acción:** el formulario de reserva está en el primer pantallazo del escritorio. En el teléfono, el botón "Reservar" va en la barra y "Reservar mesa" queda fijo abajo cuando el formulario ya pasó.
+- **Acción:** el formulario de reserva está en el primer pantallazo del escritorio. En el teléfono, el botón "Reservar" va siempre visible en la barra de arriba.
 - **SEO:**
   - h1 "Cocina mediterránea frente al agua, en Lechería";
   - title con restaurante + karaoke + Lechería;

@@ -17,9 +17,19 @@
   // 2. Botón fijo "Arma tu evento" (teléfono): aparece cuando el formulario quedó atrás.
   var fijo = document.getElementById("fijo-evento"), form = document.getElementById("plan");
   if (fijo && form && "IntersectionObserver" in window) {
+    // Se esconde donde ya hay botones propios, para no taparlos.
+    var paso = false, tapando = {};
+    var pintar = function () {
+      var alguna = Object.keys(tapando).some(function (k) { return tapando[k]; });
+      fijo.classList.toggle("ver", paso && !alguna);
+    };
     new IntersectionObserver(function (en) {
-      fijo.classList.toggle("ver", !en[0].isIntersecting && en[0].boundingClientRect.top < 0);
+      paso = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; pintar();
     }).observe(form);
+    var vigia = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { tapando[e.target.id] = e.isIntersecting; }); pintar();
+    }, { rootMargin: "-82% 0px 0px 0px" });
+    ["antojos", "menu", "visitanos", "pie"].forEach(function (id) { var el = document.getElementById(id); if (el) vigia.observe(el); });
   }
 
   // 3. Antojos: un plato a la vez; el fondo de la sección toma su color.

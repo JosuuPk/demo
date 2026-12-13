@@ -17,10 +17,19 @@
   // 2. Botón fijo "Reservar mesa" en el teléfono: aparece cuando el formulario ya no se ve.
   var fijo = document.getElementById("fijo-reservar"), form = document.getElementById("reserva");
   if (fijo && form && "IntersectionObserver" in window) {
+    // Se esconde donde ya hay botones propios, para no taparlos.
+    var paso = false, tapando = {};
+    var pintar = function () {
+      var alguna = Object.keys(tapando).some(function (k) { return tapando[k]; });
+      fijo.classList.toggle("ver", paso && !alguna);
+    };
     new IntersectionObserver(function (en) {
-      var e = en[0];
-      fijo.classList.toggle("ver", !e.isIntersecting && e.boundingClientRect.top < 0);
-    }, { threshold: 0 }).observe(form);
+      paso = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; pintar();
+    }).observe(form);
+    var vigia = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { tapando[e.target.id] = e.isIntersecting; }); pintar();
+    }, { rootMargin: "-82% 0px 0px 0px" });
+    ["carta", "celebra", "visitanos", "pie"].forEach(function (id) { var el = document.getElementById(id); if (el) vigia.observe(el); });
   }
 
   if (!window.gsap || menosMovimiento) return;

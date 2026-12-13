@@ -112,7 +112,7 @@ html:not(.js) .carga, .sin-carga .carga { display: none; }
 .mapa { width: 100%; height: 340px; border: 0; border-radius: var(--r); }
 
 /* ---------- Pie ---------- */
-.pie { padding: 40px var(--gutter) 112px; font-size: 13px; color: #A8957C; display: grid; gap: 10px; }
+.pie { padding: 40px var(--gutter) 96px; font-size: 13px; color: #A8957C; display: grid; gap: 10px; }
 .pie p { margin: 0; max-width: 60ch; }
 .firma a { color: var(--ambar-2); }
 

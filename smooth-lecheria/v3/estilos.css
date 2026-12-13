@@ -54,7 +54,7 @@ html:not(.js) .carga, .sin-carga .carga { display: none; }
 .antojo { display: grid; gap: 18px; }
 .antojo figure { margin: 0; }
 .antojo img { width: 100%; aspect-ratio: 4 / 5; max-height: 58svh; object-fit: cover; border-radius: 22px; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .7); }
-.antojo h3 { font-size: clamp(46px, 13vw, 128px); line-height: .92; letter-spacing: -.045em; }
+.antojo h3 { font-size: clamp(44px, 11vw, 104px); overflow-wrap: anywhere; hyphens: manual; line-height: .92; letter-spacing: -.045em; }
 .antojo-texto p { margin: 10px 0 0; max-width: 34ch; font-size: 17px; }
 .antojo-precio { font-size: 26px !important; font-weight: 800; font-variant-numeric: tabular-nums; }
 .antojo-pedir {
@@ -69,7 +69,7 @@ html:not(.js) .carga, .sin-carga .carga { display: none; }
 .js .antojos-lista { display: grid; grid-template-areas: "a"; }
 .js .antojo { grid-area: a; opacity: 0; visibility: hidden; transition: opacity .45s var(--curva), visibility 0s .45s; }
 .js .antojo.activa { opacity: 1; visibility: visible; transition: opacity .45s var(--curva); }
-.js .antojos-control { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.js .antojos-control { display: flex; align-items: center; gap: 14px; margin-top: 32px; position: relative; z-index: 2; }
 .flecha { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
 .flecha:hover { background: rgba(255, 255, 255, .16); }
 .flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -91,7 +91,7 @@ html:not(.js) .carga, .sin-carga .carga { display: none; }
 .enlace { font-weight: 700; }
 
 /* ---------- Pie ---------- */
-.pie { background: var(--negro); color: #A7A49C; padding: 32px var(--gutter) 110px; font-size: 13px; border-top: 1px solid #2B2B2B; display: grid; gap: 8px; }
+.pie { background: var(--negro); color: #A7A49C; padding: 32px var(--gutter) 40px; font-size: 13px; border-top: 1px solid #2B2B2B; display: grid; gap: 8px; }
 .pie img { width: 48px; height: 48px; border-radius: 50%; }
 .pie p { margin: 0; max-width: 60ch; }
 .firma a { color: var(--manzana); font-weight: 700; }
@@ -138,7 +138,6 @@ html:not(.js) .carga, .sin-carga .carga { display: none; }
   .antojo figure { order: 2; }
   .antojo img { max-height: 68svh; }
   .antojo-texto p { font-size: 19px; }
-  .js .antojos-control { margin-top: -40px; position: relative; z-index: 2; }
 
   .menu { padding: 96px var(--gutter) 88px; }
   .menu > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
