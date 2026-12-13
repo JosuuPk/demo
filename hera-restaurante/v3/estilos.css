@@ -1,0 +1,207 @@
+/* Hera v3 · capa de diseño sobre base.css (fuentes, paleta, banda, formulario y carta de la v2).
+   Mundo: noche cálida en la Marina; piedra, ratán y el letrero que se enciende. Medidas en PLAN.md. */
+
+:root { --curva: cubic-bezier(.16, 1, .3, 1); --alto-aviso: 30px; }
+html { scroll-padding-top: 76px; }
+body { overflow-x: clip; }
+.escena, .noche, .carta, .celebra, .visita { overflow-x: clip; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* ---------- Pantalla de carga ---------- */
+.carga {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: radial-gradient(60% 50% at 50% 46%, #3A2A1E 0%, var(--noche) 70%);
+  animation: carga-abrir .8s var(--curva) 1.6s forwards;
+}
+html:not(.js) .carga, .sin-carga .carga { display: none; }
+.carga-letrero {
+  margin: 0; font-family: var(--display); font-size: clamp(88px, 24vw, 220px); line-height: 1;
+  letter-spacing: .08em; color: #3E2F24;
+}
+.carga-letrero span { display: inline-block; animation: encender .5s steps(1, end) forwards; }
+.carga-letrero span:nth-child(1) { animation-delay: .25s; }
+.carga-letrero span:nth-child(2) { animation-delay: .45s; }
+.carga-letrero span:nth-child(3) { animation-delay: .65s; }
+.carga-letrero span:nth-child(4) { animation-delay: .85s; }
+.carga-lugar { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--marfil-2); opacity: 0; animation: aparecer .6s var(--curva) 1.05s forwards; }
+@keyframes encender {
+  0%   { color: #3E2F24; text-shadow: none; }
+  20%  { color: var(--marfil); text-shadow: 0 0 22px rgba(242, 188, 110, .6); }
+  35%  { color: #5A4636; text-shadow: none; }
+  55%, 100% { color: var(--marfil); text-shadow: 0 0 2px #fff, 0 0 26px rgba(242, 188, 110, .55), 0 0 60px rgba(232, 165, 75, .25); }
+}
+@keyframes aparecer { to { opacity: 1; } }
+@keyframes carga-abrir { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+
+/* ---------- Barra ---------- */
+.barra {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 24px;
+  height: 60px; padding: 0 var(--gutter);
+  background: rgba(28, 20, 16, .94);
+  border-bottom: 1px solid rgba(217, 195, 160, .12);
+}
+.marca img, .pie > img { width: 86px; height: auto; filter: brightness(0) invert(92%) sepia(12%) saturate(300%) hue-rotate(330deg); }
+.barra nav { display: none; }
+.barra nav a { text-decoration: none; color: var(--marfil-2); font-size: 15px; transition: color .2s; }
+.barra nav a:hover { color: var(--marfil); }
+.barra-reservar {
+  margin-left: auto; padding: 9px 18px; border-radius: 999px;
+  border: 1px solid var(--ambar); color: var(--ambar-2); text-decoration: none; font-weight: 600; font-size: 14px;
+  transition: background .2s, color .2s;
+}
+.barra-reservar:hover { background: var(--ambar); color: var(--noche); }
+
+/* ---------- Escena (primer pantallazo) ---------- */
+.escena { position: relative; display: block; padding-bottom: 32px; }
+.ventanas { position: relative; height: 60svh; min-height: 380px; overflow: hidden; }
+.ventana { margin: 0; height: 100%; overflow: hidden; }
+.ventana img { width: 100%; height: 100%; object-fit: cover; }
+.ventana.v2, .ventana.v3 { display: none; }
+.ventanas::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, var(--noche) 0%, rgba(28, 20, 16, .72) 32%, rgba(28, 20, 16, 0) 62%);
+}
+.escena-copy { position: relative; z-index: 2; margin-top: -170px; padding: 0 var(--gutter); }
+.escena-copy h1 { font-size: clamp(38px, 10.4vw, 84px); line-height: 1.02; max-width: 13ch; }
+.escena-sub { margin: 12px 0 0; max-width: 38ch; font-size: 15px; color: var(--marfil-2); }
+
+.escena .banda { width: 112%; margin: 26px 0 0 -6%; padding: 10px 14%; transform: rotate(-4deg); }
+.reserva { padding: 22px var(--gutter) 0; }
+
+/* ---------- Una noche (yeso) ---------- */
+.noche { background: var(--yeso); color: var(--tinta); padding: 72px 0 56px; }
+.noche-cabeza { padding: 0 var(--gutter); }
+.noche-cabeza h2 { font-size: clamp(36px, 8.4vw, 72px); max-width: 15ch; }
+.noche-cabeza p { margin: 16px 0 0; max-width: 52ch; color: var(--tinta-2); }
+.noche-pista { margin-top: 36px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.noche-pista::-webkit-scrollbar { display: none; }
+.noche-fotos {
+  list-style: none; margin: 0; padding: 0 var(--gutter);
+  display: grid; grid-auto-flow: column; grid-auto-columns: 72vw; gap: 12px; width: max-content;
+}
+.noche-fotos li { scroll-snap-align: start; }
+.noche-fotos figure { margin: 0; }
+.noche-fotos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); box-shadow: 0 18px 34px -22px rgba(42, 29, 20, .8); }
+.noche-fotos figcaption { margin-top: 10px; font-size: 14px; color: var(--tinta-2); }
+.rasgos { list-style: none; margin: 32px 0 0; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 15px; color: var(--tinta); }
+.rasgos li:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--dorado-osc); }
+
+/* ---------- Carta ---------- */
+.carta-intro { margin: 14px 0 0; max-width: 60ch; color: var(--marfil-2); }
+
+/* ---------- Celebraciones (nogal) ---------- */
+.celebra { background: var(--nogal); padding: 72px var(--gutter); display: grid; gap: 40px; }
+.celebra-fotos { position: relative; height: 380px; max-width: 460px; }
+.celebra-fotos img { position: absolute; border-radius: 10px; object-fit: cover; box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .75); }
+.cf1 { left: 0; top: 0; width: 54%; aspect-ratio: 248 / 298; transform: rotate(-3deg); }
+.cf2 { right: 0; top: 14%; width: 50%; aspect-ratio: 248 / 229; transform: rotate(4deg); }
+.cf3 { left: 16%; bottom: 0; width: 52%; aspect-ratio: 248 / 229; transform: rotate(-1.5deg); }
+.celebra .banda-mini { position: absolute; left: -10%; right: -10%; top: 42%; width: auto; margin: 0; padding: 8px 14%; transform: rotate(-7deg); }
+.banda-mini .banda-texto { font-size: clamp(22px, 5.4vw, 40px); }
+.celebra-copy h2 { font-size: clamp(34px, 8vw, 64px); max-width: 14ch; }
+.celebra-copy p { margin: 16px 0 24px; max-width: 48ch; color: var(--marfil-2); }
+
+/* ---------- Visita (yeso) ---------- */
+.visita { background: var(--yeso); color: var(--tinta); padding: 72px var(--gutter); display: grid; gap: 32px; }
+.visita h2 { font-size: clamp(34px, 7.6vw, 60px); max-width: 16ch; }
+.visita dl { margin: 24px 0 28px; display: grid; gap: 4px; }
+.visita dt { margin-top: 12px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dorado-tinta); }
+.visita dd { margin: 0; }
+.mapa { width: 100%; height: 340px; border: 0; border-radius: var(--r); }
+
+/* ---------- Pie ---------- */
+.pie { padding: 40px var(--gutter) 112px; font-size: 13px; color: #A8957C; display: grid; gap: 10px; }
+.pie p { margin: 0; max-width: 60ch; }
+.firma a { color: var(--ambar-2); }
+
+/* ---------- Botón fijo (teléfono) ---------- */
+.fijo-reservar {
+  position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30;
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 999px;
+  background: var(--ambar); color: var(--noche); font-weight: 700; text-decoration: none;
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .8);
+  transform: translateY(140%); transition: transform .35s var(--curva);
+}
+.fijo-reservar svg { width: 20px; height: 20px; }
+.fijo-reservar.ver { transform: none; }
+.mesa:not([hidden]) ~ .fijo-reservar { display: none; }
+
+/* ---------- Tableta ---------- */
+@media (min-width: 700px) {
+  :root { --gutter: 32px; }
+  .noche-fotos { grid-auto-columns: 300px; }
+  .celebra-fotos { height: 440px; }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1000px) {
+  :root { --gutter: clamp(32px, 4.4vw, 72px); }
+  .barra { height: 68px; }
+  .barra nav { display: flex; gap: 28px; margin-left: auto; }
+  .barra-reservar { margin-left: 8px; }
+  .fijo-reservar { display: none; }
+
+  .escena {
+    min-height: max(720px, calc(100svh - 68px - var(--alto-aviso)));
+    display: grid; grid-template-columns: 1fr 430px; grid-template-rows: 1fr auto; column-gap: 48px;
+    align-items: end; padding: 0 var(--gutter) 40px;
+    overflow: hidden;
+  }
+  .ventanas { position: absolute; inset: 0; height: auto; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; }
+  .ventana.v2, .ventana.v3 { display: block; }
+  .ventana img { height: 116%; margin-top: -8%; }
+  .ventanas::after {
+    background:
+      linear-gradient(to top, rgba(28, 20, 16, .97) 0%, rgba(28, 20, 16, .62) 34%, rgba(28, 20, 16, .12) 66%),
+      linear-gradient(to right, rgba(28, 20, 16, .55) 0%, rgba(28, 20, 16, 0) 55%);
+  }
+  .escena-copy { grid-column: 1; grid-row: 2; margin: 0; padding: 0 0 6px; }
+  .escena-copy h1 { font-size: clamp(52px, 5vw, 80px); max-width: 15ch; }
+  .escena-sub { font-size: 17px; }
+
+  .escena .banda {
+    position: absolute; z-index: 2; left: -4%; right: -4%; top: 12%;
+    width: auto; margin: 0; padding: 14px 40% 14px 12%; transform: rotate(-4deg);
+  }
+  .reserva {
+    grid-column: 2; grid-row: 1 / span 2; align-self: end; position: relative; z-index: 3;
+    padding: 24px; border-radius: 16px;
+    background: var(--noche); border: 1px solid rgba(217, 195, 160, .16);
+    box-shadow: 0 34px 60px -30px rgba(0, 0, 0, .9);
+  }
+  .reserva .chips { flex-wrap: wrap; margin: 0; padding: 2px 0; overflow: visible; }
+
+  .noche { padding: 80px 0 52px; }
+  .noche-cabeza h2 { font-size: clamp(44px, 4.4vw, 64px); max-width: 20ch; }
+  .noche-cabeza { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
+  .noche-cabeza p { margin: 0; }
+  .noche-pista { margin-top: 44px; }
+  .noche-fotos { grid-auto-columns: clamp(230px, 19vw, 290px); gap: 20px; padding-right: 8vw; }
+  .noche-fotos img { aspect-ratio: 4 / 5; }
+  .noche-pista.fija { overflow: visible; }
+  .rasgos { margin-top: 36px; }
+
+  .carta { max-width: 1240px; margin: 0 auto; padding: 112px var(--gutter) 72px; }
+  .carta-cabeza { display: grid; grid-template-columns: auto 1fr; column-gap: 48px; align-items: end; }
+  .carta-cabeza h2 { grid-row: 1 / span 2; }
+  .carta-intro, .tasa { grid-column: 2; }
+  .cocina-tira { grid-auto-flow: row; grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr; overflow: visible; margin: 40px 0 36px; padding: 0; }
+  .cocina-tira img { height: 300px; }
+  .lista-cols .items { columns: 2; column-gap: 48px; }
+  .carta-lista .item { break-inside: avoid; }
+
+  .celebra { grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; padding: 120px var(--gutter); }
+  .celebra-fotos { height: 520px; max-width: 540px; justify-self: end; width: 100%; }
+
+  .visita { grid-template-columns: 1fr 1.2fr; align-items: center; gap: 64px; padding: 112px var(--gutter); }
+  .mapa { height: 440px; }
+  .pie { padding: 48px var(--gutter); grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .banda.brilla::after { animation: none; }
+  .fijo-reservar { transition: none; }
+}
