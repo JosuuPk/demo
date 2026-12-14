@@ -205,3 +205,73 @@ html:not(.js) .carga, .sin-carga .carga { display: none; }
   .banda.brilla::after { animation: none; }
   .fijo-reservar { transition: none; }
 }
+
+/* ---------- Botón ES / EN y botón del pedido (barra) ---------- */
+.barra { gap: 10px; }
+.idioma {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
+  min-height: 40px; padding: 0 12px; border: 1px solid rgba(217, 195, 160, .28); border-radius: 999px;
+  background: none; color: var(--marfil-2); font: 600 13px/1 var(--texto); letter-spacing: .06em; cursor: pointer;
+  transition: border-color .2s;
+}
+.idioma:hover { border-color: var(--ambar); }
+.idioma span { opacity: .5; transition: opacity .2s, color .2s; }
+.idioma span[aria-hidden] { opacity: .3; }
+.idioma .activo { opacity: 1; color: var(--ambar-2); }
+.barra-pedido {
+  position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 1px solid rgba(217, 195, 160, .28); border-radius: 50%; background: none; color: var(--marfil); cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.barra-pedido svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.barra-pedido:hover, .barra-pedido.con-pedido { border-color: var(--ambar); }
+.barra-pedido b {
+  position: absolute; top: -4px; right: -4px; display: grid; place-items: center; min-width: 19px; height: 19px; padding: 0 4px;
+  border-radius: 999px; background: var(--ambar); color: var(--noche); font: 700 11px/1 var(--texto);
+}
+.barra-pedido b[hidden] { display: none; }
+.barra-pedido b.salta { animation: salta .4s var(--curva); }
+@keyframes salta { 40% { transform: scale(1.35); } }
+.barra-reservar { margin-left: 0; padding: 9px 14px; }
+@media (max-width: 380px) { .barra .marca img { width: 70px; } .idioma { padding: 0 9px; } }
+@media (min-width: 1000px) {
+  .barra { gap: 14px; }
+  .barra nav { margin-right: 10px; }
+  .idioma { margin-left: 0; }
+  .barra-reservar { padding: 9px 18px; }
+}
+
+/* ---------- Carrito con pasos (colores de Hera) ---------- */
+:root {
+  --carrito-fondo: #F3EBDD;
+  --carrito-texto: #2A1D14;
+  --carrito-suave: rgba(42, 29, 20, .62);
+  --carrito-linea: rgba(42, 29, 20, .14);
+  --carrito-acento: #8E6526;
+  --carrito-acento-texto: #FFFFFF;
+  --carrito-resalte: #E8A54B;
+  --carrito-caja: #EADBC2;
+  --carrito-titulo: var(--display);
+  --carrito-letra: var(--texto);
+}
+.carrito-barra button { background: var(--ambar); color: var(--noche); }
+
+/* ---------- Reseñas en Google ---------- */
+.resenas {
+  display: grid; justify-items: center; text-align: center;
+  padding: clamp(64px, 10vw, 112px) var(--gutter);
+  background: radial-gradient(70% 60% at 50% 0%, rgba(232, 165, 75, .12), transparent 70%), var(--noche-2);
+  border-top: 1px solid rgba(217, 195, 160, .12);
+}
+.resenas-ante { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ambar-2); }
+.resenas h2 { margin: 0; font: 400 clamp(36px, 7vw, 64px)/1.02 var(--display); color: var(--marfil); }
+.resenas-texto { max-width: 34rem; margin: 16px 0 6px; color: var(--marfil-2); font-size: 17px; line-height: 1.55; }
+.resenas-estrellas { display: inline-flex; flex-direction: row-reverse; gap: 4px; margin: 18px 0 22px; }
+.resenas-estrellas a {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  color: rgba(217, 195, 160, .35); font-size: 38px; line-height: 1; text-decoration: none;
+  transition: color .2s, transform .2s var(--curva);
+}
+.resenas-estrellas a:hover, .resenas-estrellas a:hover ~ a, .resenas-estrellas a:focus-visible, .resenas-estrellas a:focus-visible ~ a { color: var(--ambar-2); }
+.resenas-estrellas a:hover { transform: scale(1.15); }
+.resenas-ayuda { margin: 14px 0 0; font-size: 13px; color: var(--marfil-2); opacity: .8; }

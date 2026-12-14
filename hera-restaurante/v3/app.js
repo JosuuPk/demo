@@ -27,10 +27,13 @@
   function track(evento, datos) { if (CONFIG.ga4) gtag("event", evento, datos || {}); }
 
   // ---------- Utilidades ----------
-  var tasa = null;
-  var fmt = new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function usd(n) { return "$" + fmt.format(n); }
-  function bs(n) { return "Bs " + fmt.format(n); }
+  // T("español", "english"): idioma.js decide cuál se ve (botón ES / EN)
+  function T(es, en) { return window.T ? window.T(es, en) : es; }
+  function loc() { return T("es-VE", "en-US"); }
+  var tasa = null, tasaFecha = null;
+  function num(n) { return Number(n).toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function usd(n) { return "$" + num(n); }
+  function bs(n) { return "Bs " + num(n); }
   function waLink(msg) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg); }
   function store(key, val) {
     try {
@@ -57,10 +60,11 @@
     var h = d.getHours() + d.getMinutes() / 60, dia = d.getDay();
     var hoy = H[dia], ayer = H[(dia + 6) % 7], manana = H[(dia + 1) % 7];
     var texto, abierto = false;
-    if (ayer[1] > 24 && h < ayer[1] - 24) { abierto = true; texto = "Abierto ahora, hasta las " + fmtHora(ayer[1]); }
-    else if (h >= hoy[0] && h < hoy[1]) { abierto = true; texto = "Abierto ahora, hasta las " + fmtHora(hoy[1]); }
-    else if (h < hoy[0]) texto = "Cerrado ahora. Abre hoy a las " + fmtHora(hoy[0]);
-    else texto = "Cerrado ahora. Abre mañana a las " + fmtHora(manana[0]);
+    if (ayer[1] > 24 && h < ayer[1] - 24) { abierto = true; texto = T("Abierto ahora, hasta las ", "Open now, until ") + fmtHora(ayer[1]); }
+    else if (h >= hoy[0] && h < hoy[1]) { abierto = true; texto = T("Abierto ahora, hasta las ", "Open now, until ") + fmtHora(hoy[1]); }
+    else if (h < hoy[0]) texto = T("Cerrado ahora. Abre hoy a las ", "Closed now. Opens today at ") + fmtHora(hoy[0]);
+    else texto = T("Cerrado ahora. Abre mañana a las ", "Closed now. Opens tomorrow at ") + fmtHora(manana[0]);
+    texto += T("", " (Venezuela time)");
     el.classList.toggle("abierto", abierto);
     el.textContent = texto;
   }
@@ -68,9 +72,10 @@
   // ---------- Tasa BCV ----------
   function pintarTasa(t, fecha) {
     var el = $("tasa");
-    if (!t) { el.textContent = "Precios en dólares. El monto en bolívares se calcula en el local a la tasa BCV del día."; return; }
-    var f = fecha ? new Date(fecha).toLocaleDateString("es-VE", { day: "numeric", month: "long" }) : "hoy";
-    el.textContent = "Tasa BCV del " + f + ": " + bs(t) + " por dólar";
+    tasaFecha = fecha;
+    if (!t) { el.textContent = T("Precios en dólares. El monto en bolívares se calcula en el local a la tasa BCV del día.", "Prices in US dollars. The amount in bolivars is worked out at the restaurant with the day's BCV rate."); return; }
+    var f = fecha ? new Date(fecha).toLocaleDateString(loc(), { day: "numeric", month: "long" }) : T("hoy", "today");
+    el.textContent = T("Tasa BCV del " + f + ": " + bs(t) + " por dólar", "BCV rate for " + f + ": " + bs(t) + " per dollar");
   }
   function cargarTasa() {
     var cache = store("hera_tasa");
@@ -107,18 +112,18 @@
 
   function textoBanda() {
     var n = nombre(), o = ocasion();
-    if (o === "Cumpleaños") return n ? "Feliz cumpleaños, " + n : "Feliz cumpleaños";
-    if (o === "Aniversario") return n ? "Feliz aniversario, " + n : "Feliz aniversario";
-    if (o === "Karaoke") return n ? "Noche de karaoke de " + n : "Noche de karaoke";
-    if (o === "Reunión de trabajo") return n ? "Mesa de trabajo de " + n : "Mesa de trabajo";
-    return n ? "Mesa de " + n : "Mesa para " + personas;
+    if (o === "Cumpleaños") return n ? T("Feliz cumpleaños, ", "Happy birthday, ") + n : T("Feliz cumpleaños", "Happy birthday");
+    if (o === "Aniversario") return n ? T("Feliz aniversario, ", "Happy anniversary, ") + n : T("Feliz aniversario", "Happy anniversary");
+    if (o === "Karaoke") return n ? T("Noche de karaoke de " + n, n + "'s karaoke night") : T("Noche de karaoke", "Karaoke night");
+    if (o === "Reunión de trabajo") return n ? T("Mesa de trabajo de " + n, n + "'s work table") : T("Mesa de trabajo", "Work table");
+    return n ? T("Mesa de " + n, n + "'s table") : T("Mesa para ", "Table for ") + personas;
   }
   function detalleBanda() {
     var partes = [];
     var f = fechaElegida();
-    if (f) partes.push(DIAS[f.getDay()] + " " + f.getDate() + " " + MESES[f.getMonth()]);
+    if (f) partes.push(T(DIAS[f.getDay()] + " " + f.getDate() + " " + MESES[f.getMonth()], f.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })));
     var h = $("hora").value; if (h) partes.push(fmtHora(+h));
-    partes.push(personas + (personas === 1 ? " persona" : " personas"));
+    partes.push(personas + (personas === 1 ? T(" persona", " person") : T(" personas", " people")));
     return partes.length ? partes.join(" · ") : "Hera · Lechería";
   }
   function pintarBanda(conBrillo) {
@@ -137,7 +142,7 @@
     }
     $("banda-detalle").textContent = detalleBanda();
     $("nombre-label").textContent = ocasion() === "Cumpleaños" || ocasion() === "Aniversario"
-      ? "¿A quién celebramos?" : "Nombre para la reserva";
+      ? T("¿A quién celebramos?", "Who are we celebrating?") : T("Nombre para la reserva", "Name for the booking");
   }
 
   // ---------- Horas disponibles ----------
@@ -154,10 +159,10 @@
     var html = "", hay = false;
     for (var h = r[0]; h <= r[1] - CONFIG.margenReserva; h += 0.5) {
       if (esHoy && h < hAhora + 0.5) continue;
-      html += '<option value="' + h + '">' + fmtHora(h) + (h >= 24 ? " (madrugada)" : "") + "</option>";
+      html += '<option value="' + h + '">' + fmtHora(h) + (h >= 24 ? T(" (madrugada)", " (after midnight)") : "") + "</option>";
       hay = true;
     }
-    sel.innerHTML = hay ? html : '<option value="">Sin horas hoy, elige otro día</option>';
+    sel.innerHTML = hay ? html : '<option value="">' + T("Sin horas hoy, elige otro día", "No times left today, pick another day") + "</option>";
     if (previo && sel.querySelector('option[value="' + previo + '"]')) sel.value = previo;
     if ((!previo || !esHoy) && sel.querySelector('option[value="20"]')) sel.value = "20";
   }
@@ -172,7 +177,11 @@
   var MENU = window.HERA_MENU || [];
   var secActual = MENU[0] ? MENU[0].id : null;
   var catActual = null;
-  var seleccion = store("hera_v2_seleccion") || {};
+  // Nombres repetidos en la carta (p. ej. el mismo vino por copa y en botella): se distinguen con el grupo
+  var vistos = {};
+  MENU.forEach(function (s) { s.categorias.forEach(function (c) { c.grupos.forEach(function (g) { g.items.forEach(function (it) { vistos[it.n] = (vistos[it.n] || 0) + 1; }); }); }); });
+  function nombrePedido(it, g, c) { return vistos[it.n] > 1 ? it.n + " (" + (g.titulo || c.nombre) + ")" : it.n; }
+  function enPedido(nombre) { return !!(window.Carrito && Carrito.items().some(function (i) { return i.nombre === nombre; })); }
 
   function seccion() { for (var i = 0; i < MENU.length; i++) if (MENU[i].id === secActual) return MENU[i]; return null; }
   function itemPorClave(k) {
@@ -190,7 +199,7 @@
   var ICON_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 
   function precioHTML(n) {
-    if (n == null) return '<span class="item-p">Consultar</span>';
+    if (n == null) return '<span class="item-p">' + T("Consultar", "Ask") + "</span>";
     return '<span class="item-p">' + usd(n) + (tasa ? "<small>" + bs(n * tasa) + "</small>" : "") + "</span>";
   }
   function pintarSecciones() {
@@ -243,11 +252,11 @@
         (g.nota ? '<p class="grupo-nota">' + esc(g.nota) + "</p>" : "") +
         '<ul class="items">' + g.items.map(function (it) {
           var key = c.id + "|" + gi + "|" + it.n;
-          var on = !!seleccion[key];
+          var on = enPedido(nombrePedido(it, g, c));
           return '<li class="item"><div><span class="item-n">' + esc(it.n) + "</span>" +
             (it.perfil ? '<span class="item-perfil">' + esc(it.perfil) + "</span>" : "") + "</div>" +
             precioHTML(it.usd) +
-            '<button type="button" class="add" data-key="' + esc(key) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Quitar " : "Sumar a la reserva: ") + esc(it.n) + '">' + (on ? ICON_OK : ICON_MAS) + "</button>" +
+            (it.usd == null ? "" : '<button type="button" class="add" translate="no" data-key="' + esc(key) + '" aria-pressed="' + on + '" aria-label="' + (on ? T("Quitar del pedido: ", "Remove from order: ") : T("Sumar al pedido: ", "Add to order: ")) + esc(it.n) + '">' + (on ? ICON_OK : ICON_MAS) + "</button>") +
             (it.desc ? '<p class="item-d">' + esc(it.desc) + "</p>" : "") + "</li>";
         }).join("") + "</ul></div>";
     }).join("");
@@ -273,33 +282,32 @@
   });
   $("lista").addEventListener("click", function (e) {
     var b = e.target.closest(".add"); if (!b) return;
-    var k = b.dataset.key;
-    if (seleccion[k]) delete seleccion[k]; else { seleccion[k] = 1; track("agregar_seleccion", { item: k.split("|")[2] }); }
-    store("hera_v2_seleccion", seleccion);
-    pintarLista(); pintarMesa();
+    if (!window.Carrito) return;
+    var p = b.dataset.key.split("|"), c = null;
+    MENU.forEach(function (s) { s.categorias.forEach(function (x) { if (x.id === p[0]) c = x; }); });
+    var g = c && c.grupos[+p[1]], it = itemPorClave(b.dataset.key);
+    if (!it || it.usd == null) return;
+    var nom = nombrePedido(it, g, c);
+    if (enPedido(nom)) Carrito.quitar(nom);
+    else { Carrito.sumar(nom, it.usd); track("agregar_pedido", { item: it.n }); }
   });
+  // Cuando el pedido cambia (aquí o dentro del carrito), se repinta la carta y el aviso de la reserva
+  document.addEventListener("carrito-cambio", function () { pintarLista(); pintarMesa(); });
 
   function lineasSeleccion() {
-    var total = 0, lineas = [], sinPrecio = false;
-    Object.keys(seleccion).forEach(function (k) {
-      var it = itemPorClave(k); if (!it) return;
-      lineas.push("• " + it.n + (it.usd != null ? " (" + usd(it.usd) + ")" : ""));
-      if (it.usd != null) total += it.usd; else sinPrecio = true;
+    var total = 0, lineas = [];
+    (window.Carrito ? Carrito.items() : []).forEach(function (i) {
+      lineas.push("• " + i.n + "x " + i.nombre + " (" + usd(i.precio * i.n) + ")");
+      total += i.precio * i.n;
     });
-    return { lineas: lineas, total: total, sinPrecio: sinPrecio };
-  }
-  var formVisible = true;
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (en) { formVisible = en[0].isIntersecting; pintarMesa(); }, { threshold: 0.15 }).observe(form);
+    return { lineas: lineas, total: total };
   }
   function pintarMesa() {
-    var s = lineasSeleccion(), n = s.lineas.length;
-    $("mesa").hidden = n === 0 || formVisible;
-    $("mesa-cuenta").textContent = n + (n === 1 ? " plato" : " platos");
-    $("mesa-total").textContent = n ? usd(s.total) + (tasa ? " · " + bs(s.total * tasa) : "") : "";
+    var items = window.Carrito ? Carrito.items() : [];
+    var n = items.reduce(function (s, i) { return s + i.n; }, 0);
     var aviso = $("seleccion-aviso");
     aviso.hidden = n === 0;
-    aviso.textContent = n ? "Va con " + n + (n === 1 ? " plato" : " platos") + " de la carta para tener listos." : "";
+    aviso.textContent = n ? T("Va con " + n + (n === 1 ? " plato" : " platos") + " de tu pedido para tener listos.", "Includes " + n + (n === 1 ? " dish" : " dishes") + " from your order, ready when you arrive.") : "";
   }
 
   // ---------- Envío ----------
@@ -307,21 +315,22 @@
     e.preventDefault();
     var err = $("error"), nom = $("nombre");
     nom.removeAttribute("aria-invalid");
-    if (!nombre()) { nom.setAttribute("aria-invalid", "true"); err.textContent = "Escribe un nombre para la reserva."; err.hidden = false; nom.focus(); return; }
-    if (!$("dia").value) { err.textContent = "Elige el día de tu reserva."; err.hidden = false; $("dia").focus(); return; }
-    if (!$("hora").value) { err.textContent = "Ese día ya no quedan horas. Elige otro día."; err.hidden = false; $("dia").focus(); return; }
+    if (!nombre()) { nom.setAttribute("aria-invalid", "true"); err.textContent = T("Escribe un nombre para la reserva.", "Please write a name for the booking."); err.hidden = false; nom.focus(); return; }
+    if (!$("dia").value) { err.textContent = T("Elige el día de tu reserva.", "Please pick the day of your booking."); err.hidden = false; $("dia").focus(); return; }
+    if (!$("hora").value) { err.textContent = T("Ese día ya no quedan horas. Elige otro día.", "No times left that day. Please pick another day."); err.hidden = false; $("dia").focus(); return; }
     err.hidden = true;
     var f = fechaElegida(), o = ocasion();
-    var msg = "Hola Hera, quiero reservar una mesa.\n" +
-      "Nombre: " + nombre() + "\n" +
-      "Día: " + f.toLocaleDateString("es-VE", { weekday: "long", day: "numeric", month: "long" }) + "\n" +
-      "Hora: " + fmtHora(+$("hora").value) + "\n" +
-      "Personas: " + personas + "\n" +
-      (o ? "Ocasión: " + o + "\n" : "") +
-      ($("mascota").checked ? "Vamos con nuestro perro.\n" : "");
+    var OCASION_EN = { "Cumpleaños": "Birthday", "Aniversario": "Anniversary", "Karaoke": "Karaoke", "Reunión de trabajo": "Work meeting" };
+    var msg = T("Hola Hera, quiero reservar una mesa.", "Hi Hera, I'd like to book a table. (Customer is writing in English · El cliente habla inglés)") + "\n" +
+      T("Nombre: ", "Name: ") + nombre() + "\n" +
+      T("Día: ", "Day: ") + f.toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }) + "\n" +
+      T("Hora: ", "Time: ") + fmtHora(+$("hora").value) + "\n" +
+      T("Personas: ", "People: ") + personas + "\n" +
+      (o ? T("Ocasión: " + o, "Occasion: " + (OCASION_EN[o] || o)) + "\n" : "") +
+      ($("mascota").checked ? T("Vamos con nuestro perro.", "We're bringing our dog.") + "\n" : "");
     var sel = lineasSeleccion();
     if (sel.lineas.length) {
-      msg += "\nNos gustaría pedir:\n" + sel.lineas.join("\n") + "\nTotal aprox.: " + usd(sel.total) + (sel.sinPrecio ? " + por confirmar" : "") + "\n";
+      msg += "\n" + T("Nos gustaría pedir:", "We'd like to order:") + "\n" + sel.lineas.join("\n") + "\n" + T("Total aprox.: ", "Approx. total: ") + usd(sel.total) + "\n";
     }
     track("reserva_enviada", { personas: personas, ocasion: o || "ninguna", platos: sel.lineas.length });
     window.open(waLink(msg.trim()), "_blank", "noopener");
@@ -366,4 +375,9 @@
   pintarHoras(); pintarPersonas(); pintarBanda(false);
   pintarCarta(); pintarMesa();
   cargarTasa().then(function () { pintarLista(); pintarMesa(); });
+
+  // ---------- Botón ES / EN: se vuelve a pintar lo que arma el código ----------
+  document.addEventListener("cambio-idioma", function () {
+    pintarEstado(); pintarTasa(tasa, tasaFecha); pintarHoras(); pintarBanda(false); pintarCarta(); pintarMesa();
+  });
 })();

@@ -29,10 +29,13 @@
   function track(evento, datos) { if (CONFIG.ga4) gtag("event", evento, datos || {}); }
 
   // ---------- Utilidades ----------
-  var tasa = null;
-  var fmt = new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function usd(n) { return "$" + fmt.format(n); }
-  function bs(n) { return "Bs " + fmt.format(n); }
+  // T("español", "english"): idioma.js decide cuál se ve (botón ES / EN)
+  function T(es, en) { return window.T ? window.T(es, en) : es; }
+  function loc() { return T("es-VE", "en-US"); }
+  var tasa = null, tasaFecha = null;
+  function num(n) { return Number(n).toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function usd(n) { return "$" + num(n); }
+  function bs(n) { return "Bs " + num(n); }
   function waLink(msg) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg); }
   function store(key, val) {
     try {
@@ -57,12 +60,13 @@
   function pintarEstado() {
     var el = $("estado"), H = CONFIG.horario, d = horaVenezuela();
     var h = d.getHours() + d.getMinutes() / 60, dia = d.getDay(), texto, abierto = false;
-    if (abreEse(dia) && h >= H.abre && h < H.cierra) { abierto = true; texto = "Abierto ahora, hasta las " + fmtHora(H.cierra); }
-    else if (abreEse(dia) && h < H.abre) texto = "Cerrado ahora. Abre hoy a las " + fmtHora(H.abre);
+    if (abreEse(dia) && h >= H.abre && h < H.cierra) { abierto = true; texto = T("Abierto ahora, hasta las ", "Open now, until ") + fmtHora(H.cierra); }
+    else if (abreEse(dia) && h < H.abre) texto = T("Cerrado ahora. Abre hoy a las ", "Closed now. Opens today at ") + fmtHora(H.abre);
     else {
       var n = 1; while (!abreEse((dia + n) % 7)) n++;
-      texto = "Cerrado ahora. Abre " + (n === 1 ? "mañana" : "el lunes") + " a las " + fmtHora(H.abre);
+      texto = T("Cerrado ahora. Abre " + (n === 1 ? "mañana" : "el lunes") + " a las ", "Closed now. Opens " + (n === 1 ? "tomorrow" : "on Monday") + " at ") + fmtHora(H.abre);
     }
+    texto += T("", " (Venezuela time)");
     el.classList.toggle("abierto", abierto);
     el.textContent = texto;
   }
@@ -70,9 +74,10 @@
   // ---------- Tasa BCV ----------
   function pintarTasa(t, fecha) {
     var el = $("tasa");
-    if (!t) { el.textContent = "Precios en dólares. El monto en bolívares se calcula en el local a la tasa BCV del día."; return; }
-    var f = fecha ? new Date(fecha).toLocaleDateString("es-VE", { day: "numeric", month: "long" }) : "hoy";
-    el.textContent = "Tasa BCV del " + f + ": " + bs(t) + " por dólar";
+    tasaFecha = fecha;
+    if (!t) { el.textContent = T("Precios en dólares. El monto en bolívares se calcula en el local a la tasa BCV del día.", "Prices in US dollars. The amount in bolivars is worked out in store with the day's BCV rate."); return; }
+    var f = fecha ? new Date(fecha).toLocaleDateString(loc(), { day: "numeric", month: "long" }) : T("hoy", "today");
+    el.textContent = T("Tasa BCV del " + f + ": " + bs(t) + " por dólar", "BCV rate for " + f + ": " + bs(t) + " per dollar");
   }
   function cargarTasa() {
     var cache = store("smooth_tasa");
@@ -137,7 +142,7 @@
       svg.appendChild(g);
     }
     previo = { mesas: mesas, sillas: n };
-    $("plano-cartel").textContent = n + (n === 1 ? " persona" : " personas") + " · " + mesas + (mesas === 1 ? " mesa" : " mesas");
+    $("plano-cartel").textContent = n + (n === 1 ? T(" persona", " person") : T(" personas", " people")) + " · " + mesas + (mesas === 1 ? T(" mesa", " table") : T(" mesas", " tables"));
   }
 
   // ---------- Formulario ----------
@@ -158,10 +163,10 @@
   function tipo() { var r = form.querySelector('input[name="tipo"]:checked'); return r ? r.value : ""; }
   function pintarBoton() {
     var comer = tipo() === "Mesa para comer";
-    $("boton-texto").textContent = comer ? "Reservar mi mesa por WhatsApp" : "Pedir mi evento por WhatsApp";
+    $("boton-texto").textContent = comer ? T("Reservar mi mesa por WhatsApp", "Book my table on WhatsApp") : T("Pedir mi evento por WhatsApp", "Plan my event on WhatsApp");
     form.querySelector(".nota").textContent = comer
-      ? "Smooth te confirma la mesa por WhatsApp."
-      : "Smooth te responde con opciones de menú y espacio para tu grupo.";
+      ? T("Smooth te confirma la mesa por WhatsApp.", "Smooth confirms your table on WhatsApp.")
+      : T("Smooth te responde con opciones de menú y espacio para tu grupo.", "Smooth replies with menu and space options for your group.");
   }
 
   function hoyISO() {
@@ -175,7 +180,7 @@
   function pintarHoras() {
     var sel = $("hora"), prev = sel.value, H = CONFIG.horario;
     var f = fechaElegida();
-    if (f && !abreEse(f.getDay())) { sel.innerHTML = '<option value="">Los domingos está cerrado</option>'; return; }
+    if (f && !abreEse(f.getDay())) { sel.innerHTML = '<option value="">' + T("Los domingos está cerrado", "Closed on Sundays") + "</option>"; return; }
     var esHoy = $("dia").value === hoyISO();
     var a = horaVenezuela(), ahora = a.getHours() + a.getMinutes() / 60;
     var html = "";
@@ -183,7 +188,7 @@
       if (esHoy && h < ahora + 0.5) continue;
       html += '<option value="' + h + '">' + fmtHora(h) + "</option>";
     }
-    sel.innerHTML = html || '<option value="">Sin horas hoy, elige otro día</option>';
+    sel.innerHTML = html || '<option value="">' + T("Sin horas hoy, elige otro día", "No times left today, pick another day") + "</option>";
     if (prev && esHoy && sel.querySelector('option[value="' + prev + '"]')) sel.value = prev;
     else if (sel.querySelector('option[value="12"]')) sel.value = "12";
   }
@@ -193,18 +198,22 @@
     var err = $("error"), nom = $("nombre");
     nom.removeAttribute("aria-invalid");
     var nombre = nom.value.trim();
-    if (!nombre) { nom.setAttribute("aria-invalid", "true"); err.textContent = "Escribe tu nombre o el de la empresa."; err.hidden = false; nom.focus(); return; }
-    if (!$("dia").value) { err.textContent = "Elige el día."; err.hidden = false; $("dia").focus(); return; }
-    if (!$("hora").value) { err.textContent = "Ese día no hay horas disponibles. Elige otro día."; err.hidden = false; $("dia").focus(); return; }
+    if (!nombre) { nom.setAttribute("aria-invalid", "true"); err.textContent = T("Escribe tu nombre o el de la empresa.", "Please write your name or your company's."); err.hidden = false; nom.focus(); return; }
+    if (!$("dia").value) { err.textContent = T("Elige el día.", "Please pick a day."); err.hidden = false; $("dia").focus(); return; }
+    if (!$("hora").value) { err.textContent = T("Ese día no hay horas disponibles. Elige otro día.", "No times available that day. Please pick another day."); err.hidden = false; $("dia").focus(); return; }
     err.hidden = true;
     var t = tipo(), n = personas(), f = fechaElegida();
-    var dia = f.toLocaleDateString("es-VE", { weekday: "long", day: "numeric", month: "long" });
+    var dia = f.toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
+    var TIPO_EN = { "Fiesta privada": "Private party", "Evento corporativo": "Corporate event", "Cena de empresa": "Company dinner", "Cumpleaños": "Birthday" };
+    var ingles = T("", "\n(Customer is writing in English · El cliente habla inglés)");
     var msg;
     if (t === "Mesa para comer") {
-      msg = "Hola Smooth, quiero reservar una mesa.\nNombre: " + nombre + "\nDía: " + dia + "\nHora: " + fmtHora(+$("hora").value) + "\nPersonas: " + n;
+      msg = T("Hola Smooth, quiero reservar una mesa.\nNombre: ", "Hi Smooth, I'd like to book a table." + ingles + "\nName: ") + nombre +
+        T("\nDía: ", "\nDay: ") + dia + T("\nHora: ", "\nTime: ") + fmtHora(+$("hora").value) + T("\nPersonas: ", "\nPeople: ") + n;
     } else {
-      msg = "Hola Smooth, quiero organizar un evento.\nTipo: " + t + "\nNombre o empresa: " + nombre + "\nDía: " + dia + "\nHora: " + fmtHora(+$("hora").value) + "\nPersonas: " + n +
-        "\n\n¿Qué opciones de menú y espacio tienen para nosotros?";
+      msg = T("Hola Smooth, quiero organizar un evento.\nTipo: " + t + "\nNombre o empresa: ", "Hi Smooth, I'd like to plan an event." + ingles + "\nType: " + (TIPO_EN[t] || t) + "\nName or company: ") + nombre +
+        T("\nDía: ", "\nDay: ") + dia + T("\nHora: ", "\nTime: ") + fmtHora(+$("hora").value) + T("\nPersonas: ", "\nPeople: ") + n +
+        T("\n\n¿Qué opciones de menú y espacio tienen para nosotros?", "\n\nWhat menu and space options do you have for us?");
     }
     track("reserva_enviada", { tipo: t, personas: n });
     window.open(waLink(msg), "_blank", "noopener");
@@ -222,13 +231,20 @@
   // ---------- Menú ----------
   var MENU = window.SMOOTH_MENU || [];
   var catActual = MENU[0] ? MENU[0].id : null;
+  // Nombres repetidos en el menú (p. ej. "Fresa" en jugos y en helados): se distinguen con el grupo
+  var vistos = {};
+  MENU.forEach(function (c) { c.grupos.forEach(function (g) { g.items.forEach(function (it) { vistos[it.n] = (vistos[it.n] || 0) + 1; }); }); });
+  function nombrePedido(it, g, c) { return vistos[it.n] > 1 ? it.n + " (" + (g.titulo || c.nombre) + ")" : it.n; }
+  function enPedido(nombre) { return !!(window.Carrito && Carrito.items().some(function (i) { return i.nombre === nombre; })); }
+  var ICON_MAS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>';
+  var ICON_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
   function pintarCats() {
     $("cats").innerHTML = MENU.map(function (c) {
       return '<button type="button" aria-pressed="' + (c.id === catActual) + '" data-cat="' + c.id + '">' + esc(c.nombre) + "</button>";
     }).join("");
   }
   function precio(n) {
-    if (n == null) return '<span class="item-p sin">En el local</span>';
+    if (n == null) return '<span class="item-p sin">' + T("En el local", "Ask in store") + "</span>";
     return '<span class="item-p">' + usd(n) + (tasa ? "<small>" + bs(n * tasa) + "</small>" : "") + "</span>";
   }
   var grupoActual = 0;
@@ -236,14 +252,17 @@
     var c = MENU.filter(function (x) { return x.id === catActual; })[0]; if (!c) return;
     if (grupoActual >= c.grupos.length) grupoActual = 0;
     var varios = c.grupos.length > 1;
-    var sub = varios ? '<div class="sub" aria-label="Tipo en ' + esc(c.nombre) + '">' + c.grupos.map(function (g, gi) {
+    var sub = varios ? '<div class="sub" aria-label="' + esc(T("Tipo en " + c.nombre, "Type in " + ((window.EN || {})[c.nombre] || c.nombre))) + '">' + c.grupos.map(function (g, gi) {
       return '<button type="button" aria-pressed="' + (gi === grupoActual) + '" data-grupo="' + gi + '">' + esc(g.titulo || c.nombre) + "</button>";
     }).join("") + "</div>" : "";
     $("lista").innerHTML = sub + c.grupos.map(function (g, gi) {
       if (varios && gi !== grupoActual) return "";
       return '<div class="grupo"><h3>' + esc(g.titulo || c.nombre) + '</h3><ul class="items">' +
-        g.items.map(function (it) {
+        g.items.map(function (it, ii) {
+          var nom = nombrePedido(it, g, c), on = it.usd != null && enPedido(nom);
           return '<li class="item"><span class="item-n">' + esc(it.n) + "</span>" + precio(it.usd) +
+            (it.usd == null ? "" : '<button type="button" class="sumar" translate="no" data-i="' + gi + "|" + ii + '" aria-pressed="' + on + '" aria-label="' +
+              (on ? T("Quitar del pedido: ", "Remove from order: ") : T("Sumar al pedido: ", "Add to order: ")) + esc(it.n) + '">' + (on ? ICON_OK : ICON_MAS) + "</button>") +
             (it.desc ? '<p class="item-d">' + esc(it.desc) + "</p>" : "") + "</li>";
         }).join("") + "</ul></div>";
     }).join("");
@@ -253,6 +272,16 @@
     catActual = b.dataset.cat; grupoActual = 0; pintarCats(); pintarLista(); alInicioDeLista();
     track("menu_categoria", { categoria: catActual });
   });
+  // El + suma el producto al pedido (carrito.js); si ya está, lo quita
+  $("lista").addEventListener("click", function (e) {
+    var b = e.target.closest(".sumar"); if (!b || !window.Carrito) return;
+    var c = MENU.filter(function (x) { return x.id === catActual; })[0], p = b.dataset.i.split("|");
+    var g = c.grupos[+p[0]], it = g && g.items[+p[1]]; if (!it || it.usd == null) return;
+    var nom = nombrePedido(it, g, c);
+    if (enPedido(nom)) Carrito.quitar(nom);
+    else { Carrito.sumar(nom, it.usd); track("agregar_pedido", { item: it.n }); }
+  });
+  document.addEventListener("carrito-cambio", pintarLista);
   $("lista").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-grupo]"); if (!b) return;
     grupoActual = +b.dataset.grupo; pintarLista(); alInicioDeLista();
@@ -269,9 +298,13 @@
   }
 
   // ---------- Enlaces ----------
-  document.querySelectorAll("[data-wa]").forEach(function (a) {
-    a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener";
-  });
+  // El mensaje sale en el idioma elegido (data-wa-en lleva el de inglés)
+  function pintarEnlaces() {
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = waLink(T(a.dataset.wa, a.dataset.waEn || a.dataset.wa)); a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+  pintarEnlaces();
   document.querySelectorAll("[data-track]").forEach(function (a) {
     a.addEventListener("click", function () { track(a.dataset.track); });
   });
@@ -284,4 +317,9 @@
   setPersonas(personas());
   pintarCats(); pintarLista();
   cargarTasa().then(pintarLista);
+
+  // ---------- Botón ES / EN: se vuelve a pintar lo que arma el código ----------
+  document.addEventListener("cambio-idioma", function () {
+    pintarEstado(); pintarTasa(tasa, tasaFecha); pintarHoras(); pintarBoton(); setPersonas(personas()); pintarCats(); pintarLista(); pintarEnlaces();
+  });
 })();
