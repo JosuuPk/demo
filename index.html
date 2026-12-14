@@ -3,32 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demos web para negocios de Anzoátegui</title>
+<title>Demos · Shaply · Páginas web para negocios</title>
+<meta name="description" content="Páginas de muestra hechas por Shaply para restaurantes y locales de Lechería y Barcelona, Venezuela.">
 <meta name="robots" content="noindex, nofollow">
 <style>
-  :root { --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --fg:#f2f2f2; --muted:#a0a0a0; --line:#2c2c2c; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 system-ui, sans-serif; }
-  main { max-width:680px; margin:0 auto; padding:48px 16px; }
-  h1 { font-size:32px; line-height:1.15; margin:0 0 8px; }
-  p { color:var(--muted); margin:0 0 28px; }
-  ul { list-style:none; padding:0; margin:0; }
-  li { border-top:1px solid var(--line); }
-  a { display:block; padding:18px 0; color:inherit; text-decoration:none; }
-  a strong { display:block; font-size:19px; }
-  a span { color:var(--muted); font-size:15px; }
-  a:hover strong { text-decoration:underline; }
+  :root{--bg:#0f0f10;--panel:#18181a;--fg:#f3f1ec;--muted:#a3a09a;--line:#2a2a2d;--acento:#e8b04a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:56px 20px 40px}
+  .marca{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--acento);margin:0 0 14px}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px;max-width:16ch}
+  .intro{color:var(--muted);max-width:56ch;margin:0 0 40px}
+  .lista{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .demo a{display:flex;flex-direction:column;height:100%;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+  .demo a:hover,.demo a:focus-visible{border-color:var(--acento);transform:translateY(-2px)}
+  .demo a:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+  .tipo{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .demo h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+  .demo p.txt{color:var(--muted);font-size:15px;margin:0 0 16px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+  .chips li{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:99px;color:var(--fg)}
+  .ver{font-size:15px;color:var(--acento);font-weight:600}
+  footer{max-width:1080px;margin:0 auto;padding:28px 20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+  footer a{color:var(--fg)}
+  @media (prefers-reduced-motion:reduce){.demo a{transition:none}.demo a:hover{transform:none}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Demos web</h1>
-  <p>Propuestas de páginas para negocios de Lechería, Puerto La Cruz y Barcelona.</p>
-  <ul>
-    <li><a href="smooth-lecheria/"><strong>Smooth Lechería: versión pedidos</strong><span>Menú completo con precios en $ y Bs. El cliente arma su pedido para retirar o comer allá y lo envía por WhatsApp.</span></a></li>
-    <li><a href="smooth-lecheria/local.html"><strong>Smooth Lechería: versión visitas y reservas</strong><span>El mismo menú, con reserva de mesa y aviso de "voy en camino" para tener el pedido listo al llegar.</span></a></li>
-    <li><a href="hera-restaurante/"><strong>Hera Restaurante</strong><span>Carta de cocina y bar con precios en $ y Bs, reserva de mesa por WhatsApp con ocasión especial y selección de platos, y sección de celebraciones y karaoke.</span></a></li>
+  <p class="marca">Shaply · Demos</p>
+  <h1>Páginas web que traen clientes por WhatsApp</h1>
+  <p class="intro">Muestras hechas para restaurantes y locales de Lechería y Barcelona, Venezuela. Cada una tiene menú con precios en dólares y bolívares, pedidos o reservas que llegan ordenados por WhatsApp, y botón de inglés. Son demostraciones: las fotos y los datos de pago son de ejemplo.</p>
+
+  <ul class="lista">
+    <li class="demo"><a href="el-gran-llanero/">
+      <p class="tipo">Comida criolla · Barcelona</p>
+      <h2>El Gran Llanero</h2>
+      <p class="txt">Dos sedes, menú completo en una comanda de papel y pedido en dos pasos: lo que quieres, y luego tus datos y el pago.</p>
+      <ul class="chips"><li>Pedidos con pago móvil</li><li>2 sedes</li><li>ES / EN</li></ul>
+      <span class="ver">Ver demo →</span></a></li>
+    <li class="demo"><a href="jalula/">
+      <p class="tipo">Gastrobar · Lechería</p>
+      <h2>Jalula</h2>
+      <p class="txt">Un recorrido por las ocho zonas del local con sus colores, la carta completa y reservas eligiendo dónde sentarse.</p>
+      <ul class="chips"><li>Recorrido por zonas</li><li>Reservas</li><li>Pedidos</li></ul>
+      <span class="ver">Ver demo →</span></a></li>
+    <li class="demo"><a href="babilonia/">
+      <p class="tipo">Lounge y sushi bar · Lechería</p>
+      <h2>Babilonia</h2>
+      <p class="txt">Mosaico dorado, terraza de noche y un menú de más de cien platos con buscador por palabra.</p>
+      <ul class="chips"><li>Buscador de menú</li><li>Reservas por zona</li><li>Pedidos</li></ul>
+      <span class="ver">Ver demo →</span></a></li>
+    <li class="demo"><a href="arkadia/">
+      <p class="tipo">Arcade y bar · Lechería</p>
+      <h2>Arkadia</h2>
+      <p class="txt">La página es un juego: monedas escondidas, un minijuego con récord y el menú como pantalla de selección.</p>
+      <ul class="chips"><li>Minijuego</li><li>Cumpleaños</li><li>ES / EN</li></ul>
+      <span class="ver">Ver demo →</span></a></li>
+    <li class="demo"><a href="tentaciones-y-pecados/">
+      <p class="tipo">Hamburguesas y sushi · Lechería</p>
+      <h2>Tentaciones y Pecados</h2>
+      <p class="txt">Una portada partida en dos que se mueve con el dedo. Todos los botones llevan al sistema de pedidos que el negocio ya usa.</p>
+      <ul class="chips"><li>Portada interactiva</li><li>Celebraciones</li><li>ES / EN</li></ul>
+      <span class="ver">Ver demo →</span></a></li>
+    <li class="demo"><a href="hera-restaurante/v3/">
+      <p class="tipo">Restaurante mediterráneo · Lechería</p>
+      <h2>Hera</h2>
+      <p class="txt">Frente al agua: la carta, cumpleaños con banda y corona, noches de karaoke y reserva de mesa en un minuto.</p>
+      <ul class="chips"><li>Reservas</li><li>Cumpleaños</li><li>Karaoke</li></ul>
+      <span class="ver">Ver demo →</span></a></li>
+    <li class="demo"><a href="smooth-lecheria/v3/">
+      <p class="tipo">Coffee bar y bistro · Lechería</p>
+      <h2>Smooth</h2>
+      <p class="txt">Un planificador de eventos que acomoda las mesas según las personas, y un menú en carrusel.</p>
+      <ul class="chips"><li>Arma tu evento</li><li>Menú</li><li>Cómo llegar</li></ul>
+      <span class="ver">Ver demo →</span></a></li>
   </ul>
 </main>
+<footer>
+  Hecho por <strong>Shaply</strong>. ¿Quieres una así para tu negocio? <a href="https://wa.me/584121881538?text=Hola%2C%20vi%20las%20demos%20de%20Shaply">Escríbeme por WhatsApp</a> · <a href="https://josuupk.github.io/">Ver portafolio</a>
+</footer>
 </body>
 </html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Babilonia · Lounge &amp; Sushi Bar en El Morro, Lechería</title>
+  <meta name="description" content="Comida asiática y mediterránea con vista a Lechería. Sushi, uramakis, futomakis, rolls sin arroz, risottos y cócteles en El Morro. Reserva por WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0806">
+  <meta property="og:title" content="Babilonia · Lounge &amp; Sushi Bar">
+  <meta property="og:description" content="Comida asiática y mediterránea en el lugar más exclusivo de la ciudad. El Morro, Lechería.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1761315414066-007d3ee09e5d?w=1200&q=75&auto=format&fit=crop">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Jost:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/carrito.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (sessionStorage.getItem("babilonia-carga") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("sin-carga");
+    } catch (e) {}
+  </script>
+  <style>html.cargando, html.cargando body { overflow: hidden; }</style>
+  <script>
+    /* Mientras se ve la pantalla de carga, la página no se mueve: arranca arriba y se suelta al terminar. */
+    (function (d) {
+      if (!d.classList.contains("js") || d.classList.contains("sin-carga")) return;
+      d.classList.add("cargando");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      function no(e) { if (d.classList.contains("cargando")) e.preventDefault(); }
+      addEventListener("wheel", no, { passive: false });
+      addEventListener("touchmove", no, { passive: false });
+      addEventListener("keydown", function (e) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) no(e); });
+      window.soltarCarga = function () { d.classList.remove("cargando"); };
+      setTimeout(function () { window.soltarCarga(); }, 3500);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Babilonia Lounge & Sushi Bar",
+    "description": "Comida asiática y mediterránea en El Morro, Lechería.",
+    "servesCuisine": ["Sushi", "Asiática", "Mediterránea"],
+    "telephone": "+58 414-8064119",
+    "address": { "@type": "PostalAddress", "streetAddress": "El Morro", "addressLocality": "Lechería", "addressRegion": "Anzoátegui", "addressCountry": "VE" },
+    "priceRange": "$$",
+    "acceptsReservations": true,
+    "sameAs": ["https://www.instagram.com/babilonialoungebar/"]
+  }
+  </script>
+</head>
+<body>
+
+  <div class="carga" id="carga" aria-hidden="true">
+    <p class="carga__logo">babilonia</p>
+    <span class="carga__linea"></span>
+    <p class="carga__sub">lounge &amp; sushi bar</p>
+  </div>
+
+  <header class="barra" id="barra">
+    <a class="barra__marca" href="#inicio">babilonia</a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#cocinas">Cocinas</a>
+      <a href="#terraza">Terraza</a>
+      <a href="#lounge">Lounge</a>
+      <a href="#menu">Menú</a>
+      <a href="#visitanos">Ubicación</a>
+    </nav>
+    <button class="idioma" type="button" data-idioma translate="no" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
+    <a class="boton boton--oro barra__cta" href="#reserva">Reservar</a>
+  </header>
+
+  <main>
+    <!-- PORTADA: mosaico dorado como el piso del lounge -->
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <canvas class="mosaico" id="mosaico" aria-hidden="true"></canvas>
+      <div class="portada__texto">
+        <p class="portada__lugar">El Morro · Lechería</p>
+        <h1 id="titulo" class="portada__titulo">babilonia</h1>
+        <p class="portada__tipo">Lounge &amp; Sushi Bar</p>
+        <p class="portada__bajada">Comida asiática y mediterránea en el lugar más exclusivo de la ciudad. Con la ciudad iluminada a tus pies.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--oro" href="#reserva">Reservar mesa</a>
+          <a class="boton boton--borde" href="#menu">Ver el menú</a>
+        </div>
+      </div>
+      <div class="portada__platos" aria-hidden="true">
+        <img class="plato plato--1" src="https://images.unsplash.com/photo-1761315414066-007d3ee09e5d?w=700&q=72&auto=format&fit=crop&h=860" alt="" fetchpriority="high">
+        <img class="plato plato--2" src="https://images.unsplash.com/photo-1615361200141-f45040f367be?w=600&q=72&auto=format&fit=crop&h=600" alt="">
+      </div>
+      <p class="portada__pista" aria-hidden="true">Mueve el cursor sobre el mosaico</p>
+    </section>
+
+    <!-- DOS COCINAS -->
+    <section class="cocinas" id="cocinas" aria-labelledby="cocinas-titulo">
+      <div class="seccion-cabeza">
+        <p class="antetitulo">Dos cocinas, una mesa</p>
+        <h2 id="cocinas-titulo" class="titulo">Asia y el Mediterráneo</h2>
+      </div>
+      <div class="cocinas__par">
+        <a class="cocina cocina--asia" href="#menu" data-abrir="uramakis">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1580821082847-c53037ecfe0a?w=1000&q=70&auto=format&fit=crop&h=1100" alt="Rolls de sushi con salmón y ajonjolí">
+          <span class="cocina__capa">
+            <span class="cocina__kanji" aria-hidden="true">寿司</span>
+            <span class="cocina__nombre">Asia</span>
+            <span class="cocina__texto">Más de 40 rolls: uramakis, futomakis tempurizados, sin arroz, sashimi y ceviches.</span>
+            <span class="cocina__ir">Ver los rolls →</span>
+          </span>
+        </a>
+        <a class="cocina cocina--medi" href="#menu" data-abrir="mediterraneo">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1633760040841-1f708ce95c56?w=1000&q=70&auto=format&fit=crop&h=1100" alt="Filete de pescado con vegetales y limón">
+          <span class="cocina__capa">
+            <span class="cocina__kanji" aria-hidden="true">✦</span>
+            <span class="cocina__nombre">Mediterráneo</span>
+            <span class="cocina__texto">Risottos, pescados a la marinera, lomito al vino tinto y parrillas para compartir.</span>
+            <span class="cocina__ir">Ver los platos →</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- LA TERRAZA: la vista nocturna desde El Morro -->
+    <section class="terraza" id="terraza" aria-labelledby="terraza-titulo">
+      <canvas class="ciudad" id="ciudad" aria-hidden="true"></canvas>
+      <div class="terraza__texto">
+        <p class="antetitulo">La terraza</p>
+        <h2 id="terraza-titulo" class="titulo">Lechería a tus pies</h2>
+        <p>Desde lo alto de El Morro, con brisa, piso de mosaico blanco y las luces de la ciudad de fondo. La mesa perfecta para un daiquirí de fresa y un barco de sushi.</p>
+        <a class="boton boton--borde" href="#reserva" data-zona="la terraza con vista">Quiero esta mesa</a>
+      </div>
+      <figure class="terraza__trago">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1630541010111-1bd604c9aba2?w=600&q=70&auto=format&fit=crop&h=760" alt="Daiquirí de fresa frappé">
+        <figcaption>Daiquirí de fresa · $5</figcaption>
+      </figure>
+    </section>
+
+    <!-- EL LOUNGE: dorado, humo de dragón -->
+    <section class="lounge" id="lounge" aria-labelledby="lounge-titulo">
+      <div class="humo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="lounge__texto">
+        <p class="antetitulo">El lounge</p>
+        <h2 id="lounge-titulo" class="titulo">Dorado por dentro</h2>
+        <p>Luz cálida, sillas de terciopelo dorado, piso de mosaico negro y oro y un dragón de humo en la pared. Para la cena larga, la celebración o la última copa.</p>
+        <a class="boton boton--oro" href="#reserva" data-zona="el lounge">Reservar en el lounge</a>
+      </div>
+      <ul class="lounge__datos">
+        <li><b>+40</b><span>rolls en la carta</span></li>
+        <li><b>0%</b><span>de servicio: no cobramos el 10%</span></li>
+        <li><b>2</b><span>ambientes: terraza y lounge</span></li>
+      </ul>
+    </section>
+
+    <!-- MENÚ -->
+    <section class="menu" id="menu" aria-labelledby="menu-titulo">
+      <div class="seccion-cabeza">
+        <p class="antetitulo">Por fin, el menú completo y fácil de leer</p>
+        <h2 id="menu-titulo" class="titulo">El menú</h2>
+      </div>
+      <div class="menu__herramientas">
+        <label class="buscador">
+          <span class="sr">Buscar en el menú</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="buscar" placeholder="Busca: salmón, atún, plátano, sin arroz…" autocomplete="off">
+        </label>
+        <p class="menu__sello">No cobramos 10% de servicio</p>
+      </div>
+      <div class="pestanas" id="pestanas" role="tablist" aria-label="Partes del menú"></div>
+      <p class="menu__nota" id="menu-nota" aria-live="polite"></p>
+      <ul class="platos" id="platos">
+        <!-- Se llena desde js/menu.js. Para buscadores, algunos platos de la casa: -->
+        <li><h3>Futomaki Babilonia</h3><p>Camarón y cangrejo empanizado, queso crema y cebollín, cubierto con plátano.</p><b>$15</b></li>
+        <li><h3>Salmón Smoke</h3><p>Cangrejo, salmón y queso crema con salmón ahumado y crema de albahaca.</p><b>$18</b></li>
+        <li><h3>Risotto frutos del mar</h3><p>Cocina mediterránea.</p><b>$19</b></li>
+      </ul>
+    </section>
+
+    <!-- RESERVA -->
+    <section class="reserva" id="reserva" aria-labelledby="reserva-titulo">
+      <div class="reserva__texto">
+        <p class="antetitulo">Reserva</p>
+        <h2 id="reserva-titulo" class="titulo">Tu mesa en Babilonia</h2>
+        <p>Elige el ambiente, el día y cuántos vienen. Te confirmamos por WhatsApp.</p>
+      </div>
+      <form class="formulario" id="formulario">
+        <fieldset class="ambientes">
+          <legend>¿Dónde te sentamos?</legend>
+          <label class="ambiente"><input type="radio" name="zona" value="la terraza con vista" checked><span><b>Terraza</b><small>Con la vista de la ciudad</small></span></label>
+          <label class="ambiente"><input type="radio" name="zona" value="el lounge"><span><b>Lounge</b><small>Luz dorada y música</small></span></label>
+          <label class="ambiente"><input type="radio" name="zona" value="la barra de sushi"><span><b>Barra</b><small>Para ir de a dos</small></span></label>
+        </fieldset>
+        <div class="formulario__fila">
+          <label>Fecha <input type="date" name="fecha" required></label>
+          <label>Hora
+            <select name="hora">
+              <option>12:00 m.</option><option>2:00 p.m.</option><option>5:00 p.m.</option><option>6:00 p.m.</option>
+              <option>7:00 p.m.</option><option selected>8:00 p.m.</option><option>9:00 p.m.</option><option>10:00 p.m.</option>
+            </select>
+          </label>
+          <label>Personas
+            <span class="contador">
+              <button type="button" data-paso="-1" aria-label="Una persona menos">−</button>
+              <input type="number" name="personas" min="1" max="40" value="2" required>
+              <button type="button" data-paso="1" aria-label="Una persona más">+</button>
+            </span>
+          </label>
+        </div>
+        <label class="formulario__ocasion">¿Alguna ocasión especial? <input type="text" name="ocasion" placeholder="Aniversario, cumpleaños, cita…" maxlength="60"></label>
+        <button class="boton boton--oro" type="submit">Reservar por WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="visita" id="visitanos" aria-labelledby="visita-titulo">
+      <div class="visita__datos">
+        <p class="antetitulo">Ubicación</p>
+        <h2 id="visita-titulo" class="titulo">Arriba, en El Morro</h2>
+        <dl>
+          <div><dt>Dónde</dt><dd>El Morro, Lechería, Anzoátegui</dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/584148064119" target="_blank" rel="noopener">+58 414-806 4119</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/babilonialoungebar/" target="_blank" rel="noopener">@babilonialoungebar</a></dd></div>
+        </dl>
+        <div class="visita__acciones">
+          <a class="boton boton--oro" href="https://www.google.com/maps/search/?api=1&query=Babilonia+Lounge+%26+Sushi+Bar+El+Morro+Lecheria" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="boton boton--borde" data-wa="Hola Babilonia! Vengo de su página web." href="https://wa.me/584148064119" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa de Babilonia en El Morro, Lechería" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Babilonia%20Lounge%20Sushi%20Bar%20El%20Morro%20Lecheria&z=15&output=embed"></iframe>
+      </div>
+    </section>
+    <!-- RESEÑAS EN GOOGLE -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <p class="antetitulo">Reseñas en Google</p>
+      <h2 id="resenas-titulo" class="titulo">¿Ya nos visitaste?</h2>
+      <p class="resenas__texto">Cuéntale a otros cómo te fue. Tu reseña en Google Maps nos ayuda muchísimo y ayuda a otros a encontrarnos.</p>
+      <div class="resenas__estrellas" role="group" aria-label="Califícanos en Google Maps">
+        <a href="https://search.google.com/local/writereview?placeid=ChIJHyMksrF0LYwRw58G5ZpSlwY" target="_blank" rel="noopener" aria-label="5 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJHyMksrF0LYwRw58G5ZpSlwY" target="_blank" rel="noopener" aria-label="4 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJHyMksrF0LYwRw58G5ZpSlwY" target="_blank" rel="noopener" aria-label="3 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJHyMksrF0LYwRw58G5ZpSlwY" target="_blank" rel="noopener" aria-label="2 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJHyMksrF0LYwRw58G5ZpSlwY" target="_blank" rel="noopener" aria-label="1 estrella">★</a>
+      </div>
+      <a class="boton boton--borde" href="https://search.google.com/local/writereview?placeid=ChIJHyMksrF0LYwRw58G5ZpSlwY" target="_blank" rel="noopener">Escribir una reseña</a>
+      <p class="resenas__ayuda">Se abre Google Maps. Solo necesitas tu cuenta de Google.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__marca">babilonia</p>
+    <p>Lounge &amp; Sushi Bar · El Morro, Lechería · RIF J-29927466-6</p>
+    <p>Precios en dólares (USD) · Hora de Venezuela</p>
+    <p class="pie__demo">Demo preparada por <a href="https://wa.me/584121881538" target="_blank" rel="noopener">Shaply</a>. Las fotos son de ejemplo (Unsplash, licencia libre) y se cambian por las del local. Precios del menú publicado en su Instagram.</p>
+  </footer>
+
+  <script src="js/en.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script>
+    /* Carrito con pasos: entregas y pagos */
+    window.CARRITO = {
+      negocio: "Babilonia Lounge & Sushi Bar",
+      clave: "babilonia-carrito",
+      sedes: [{ id: "unica", nombre: "El Morro, Lechería", whatsapp: "584148064119" }],
+      entregas: ["retiro", "local", "delivery"],
+      pagos: [
+        { id: "pagomovil", nombre: "Pago móvil (Bs, tasa BCV)", nombreEN: "Pago móvil (bolivars, BCV rate)", bs: true, ref: true,
+          datos: [["Banco", "Banco del negocio (0000)"], ["Teléfono", "0414-000 0000"], ["RIF", "J-00000000-0"]] },
+        { id: "efectivo", nombre: "Efectivo en dólares", nombreEN: "Cash in US dollars", vuelto: true },
+        { id: "zelle", nombre: "Zelle", ref: true, datos: [["Correo", "pagos@ejemplo.com"], ["Titular", "Nombre del titular"]] },
+        { id: "punto", nombre: "Tarjeta en punto de venta (al recibir)", nombreEN: "Card on delivery or at the counter" }
+      ],
+      tasaBCV: 939.32,
+      platos: { lista: "#platos li", nombre: "h3", precio: "b", contenedor: "#platos" },
+      resumen: "#menu",
+      menu: "#menu",
+      ejemplo: true
+    };
+  </script>
+  <script src="js/carrito.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

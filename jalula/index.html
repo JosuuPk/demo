@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jalula · Parrilla, hamburguesas, sushi y parque infantil en Lechería</title>
+  <meta name="description" content="Gastrobar en la Av. Principal de Lechería, frente al C.C. La Concha. Parrilla al carbón, hamburguesas, sushi, mariscos, terraza, café concert y parque infantil. De 12:00 m. a 11:30 p.m.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="Jalula · Gastrobar en Lechería">
+  <meta property="og:description" content="Un lugar, muchos mundos: salón, terraza, café concert, zona VIP y parque infantil.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1586058584825-c1e87ed735b4?w=1200&q=75&auto=format&fit=crop">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/carrito.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (sessionStorage.getItem("jalula-carga") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("sin-carga");
+    } catch (e) {}
+  </script>
+  <style>html.cargando, html.cargando body { overflow: hidden; }</style>
+  <script>
+    /* Mientras se ve la pantalla de carga, la página no se mueve: arranca arriba y se suelta al terminar. */
+    (function (d) {
+      if (!d.classList.contains("js") || d.classList.contains("sin-carga")) return;
+      d.classList.add("cargando");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      function no(e) { if (d.classList.contains("cargando")) e.preventDefault(); }
+      addEventListener("wheel", no, { passive: false });
+      addEventListener("touchmove", no, { passive: false });
+      addEventListener("keydown", function (e) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) no(e); });
+      window.soltarCarga = function () { d.classList.remove("cargando"); };
+      setTimeout(function () { window.soltarCarga(); }, 3500);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Jalula Fish & Burger",
+    "description": "Gastrobar con parrilla, hamburguesas, sushi, mariscos, terraza, café concert y parque infantil.",
+    "servesCuisine": ["Parrilla", "Hamburguesas", "Sushi", "Mariscos", "Pizzas"],
+    "telephone": "+58 412-8327942",
+    "address": { "@type": "PostalAddress", "streetAddress": "Av. Principal de Lechería, frente al C.C. La Concha", "addressLocality": "Lechería", "addressRegion": "Anzoátegui", "addressCountry": "VE" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 10.1826627, "longitude": -64.6900693 },
+    "openingHours": "Mo-Su 12:00-23:30",
+    "priceRange": "$$",
+    "acceptsReservations": true,
+    "sameAs": ["https://www.instagram.com/jalulalecheria/", "https://www.tiktok.com/@jalulalecheria2"]
+  }
+  </script>
+</head>
+<body>
+
+  <div class="carga" id="carga" aria-hidden="true">
+    <p class="neon neon--azul carga__neon">Jalula</p>
+    <p class="carga__sub">Lechería</p>
+  </div>
+
+  <header class="barra" id="barra">
+    <a class="barra__marca" href="#inicio">JALULA</a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#recorrido">El lugar</a>
+      <a href="#carta">La carta</a>
+      <a href="#reserva">Reservar</a>
+      <a href="#visitanos">Cómo llegar</a>
+    </nav>
+    <button class="idioma" type="button" data-idioma translate="no" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
+    <a class="boton boton--rojo barra__cta" data-wa="Hola Jalula! Vengo de su página web. Quiero hacer un pedido." href="https://wa.me/584128327942" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <div class="portada__texto">
+        <p class="estado" id="estado"><span class="estado__luz" aria-hidden="true"></span><span id="estado-texto">De 12:00 m. a 11:30 p.m.</span></p>
+        <h1 id="titulo" class="portada__titulo">
+          <span class="marquesina" aria-hidden="true">JALULA</span>
+          <span class="sr">Jalula, gastrobar en Lechería</span>
+          <span class="neon neon--oro portada__neon" aria-hidden="true">Jalulízate</span>
+        </h1>
+        <p class="portada__rubros">Parrilla · Hamburguesas · Sushi · Mariscos · Parque</p>
+        <p class="portada__bajada">Un gastrobar en la <strong>Av. Principal de Lechería</strong>, frente al C.C. La Concha, con salón, terraza, café concert, zona VIP y parque infantil. Un solo lugar con muchos mundos.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--rojo" href="#carta">Ver la carta</a>
+          <a class="boton boton--borde" href="#reserva">Reservar mesa</a>
+        </div>
+      </div>
+      <div class="portada__platos" id="platos" aria-hidden="true">
+        <img class="plato-foto plato-foto--1" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&q=72&auto=format&fit=crop&h=860" alt="" fetchpriority="high">
+        <img class="plato-foto plato-foto--2" src="https://images.unsplash.com/photo-1586058584825-c1e87ed735b4?w=700&q=72&auto=format&fit=crop&h=860" alt="">
+        <img class="plato-foto plato-foto--3" src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=700&q=72&auto=format&fit=crop&h=860" alt="">
+      </div>
+      <p class="portada__baja" aria-hidden="true">Baja y recorre el lugar ↓</p>
+    </section>
+
+    <!-- RECORRIDO POR LAS ZONAS -->
+    <section class="recorrido" id="recorrido" aria-labelledby="recorrido-titulo">
+      <h2 id="recorrido-titulo" class="sr">Recorre Jalula: las zonas del local</h2>
+      <div class="recorrido__fijo">
+        <div class="recorrido__pista" id="pista">
+
+          <article class="zona zona--entrada" data-zona="La entrada">
+            <div class="zona__texto">
+              <p class="zona__num">01 · La entrada</p>
+              <h3 class="zona__titulo">Sigue el letrero azul</h3>
+              <p>En plena Av. Principal de Lechería, frente al C.C. La Concha. Si ves el pez de neón, llegaste. Hay estacionamiento.</p>
+            </div>
+            <div class="zona__arte">
+              <div class="letrero">
+                <svg class="letrero__pez" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 30 C30 5, 75 5, 95 30 C75 55, 30 55, 10 30 Z M95 30 L115 12 L112 30 L115 48 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="26" r="3.5" fill="currentColor"/></svg>
+                <span class="neon neon--azul letrero__texto">Jalula</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="zona zona--salon" data-zona="El salón">
+            <div class="zona__texto">
+              <p class="zona__num">02 · El salón</p>
+              <h3 class="zona__titulo">Jardín por dentro</h3>
+              <p>Paredes verdes, grama bajo los pies y el nombre en letras de bombillos. Aquí se come, se ve el partido y se celebra.</p>
+            </div>
+            <figure class="zona__arte zona__foto">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1785914214685-0d4105c04a20?w=1000&q=70&auto=format&fit=crop&h=760" alt="Salón con pared verde y mesas de madera">
+              <span class="marquesina marquesina--mini" aria-hidden="true">JALULA</span>
+            </figure>
+          </article>
+
+          <article class="zona zona--murales" data-zona="Los murales">
+            <div class="zona__texto">
+              <p class="zona__num">03 · Los murales</p>
+              <h3 class="zona__titulo">Puro color</h3>
+              <p>Arte urbano de pared a pared. El rincón favorito para las fotos de grupo.</p>
+            </div>
+            <figure class="zona__arte zona__foto zona__foto--pop">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1601913463731-cfba9fd31ed3?w=1000&q=70&auto=format&fit=crop&h=760" alt="Mural de arte urbano con colores vivos">
+              <span class="calco calco--1" aria-hidden="true">WOW!</span>
+              <span class="calco calco--2" aria-hidden="true">10/10</span>
+            </figure>
+          </article>
+
+          <article class="zona zona--teatro" data-zona="Café concert">
+            <div class="zona__texto">
+              <p class="zona__num">04 · Café concert y micro teatro</p>
+              <h3 class="zona__titulo">Se abre el telón</h3>
+              <p>Un escenario de verdad, con telón rojo, para música en vivo, micro teatro y noches especiales.</p>
+            </div>
+            <div class="zona__arte escenario">
+              <p class="escenario__pizarra">CAFÉ<br>CONCERT</p>
+              <p class="escenario__luz">Esta noche: tú</p>
+              <span class="telon telon--izq" aria-hidden="true"></span>
+              <span class="telon telon--der" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article class="zona zona--vip" data-zona="Zona VIP">
+            <div class="zona__texto">
+              <p class="zona__num">05 · Zona VIP</p>
+              <h3 class="zona__titulo">Luz morada</h3>
+              <p>Un ambiente más reservado para grupos que quieren su propio espacio. Solo mayores de 18.</p>
+            </div>
+            <figure class="zona__arte zona__foto zona__foto--humo">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1783331889236-cc39450ea573?w=1000&q=70&auto=format&fit=crop&h=760" alt="Sofá de terciopelo morado con luz tenue">
+              <span class="humo humo--1" aria-hidden="true"></span><span class="humo humo--2" aria-hidden="true"></span>
+            </figure>
+          </article>
+
+          <article class="zona zona--terraza" data-zona="La terraza">
+            <div class="zona__texto">
+              <p class="zona__num">06 · La terraza</p>
+              <h3 class="zona__titulo">Al aire libre</h3>
+              <p>Brisa de Lechería, plantas y bombillos colgando. Para almorzar sin apuro o tomarse algo al caer la tarde.</p>
+            </div>
+            <figure class="zona__arte zona__foto">
+              <svg class="guirnalda" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q150 60 300 20 T600 12" fill="none" stroke="#2b2118" stroke-width="2"/></svg>
+              <span class="bombillos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1772645521066-fc021da69250?w=1000&q=70&auto=format&fit=crop&h=760" alt="Terraza de noche con luces colgantes y plantas">
+            </figure>
+          </article>
+
+          <article class="zona zona--parque" data-zona="El parque">
+            <div class="zona__texto">
+              <p class="zona__num">07 · Parque infantil</p>
+              <h3 class="zona__titulo zona__titulo--brinca"><span>¡</span><span>A</span> <span>b</span><span>r</span><span>i</span><span>n</span><span>c</span><span>a</span><span>r</span><span>!</span></h3>
+              <p>Los niños saltan en el inflable mientras los grandes comen tranquilos. Todos contentos.</p>
+            </div>
+            <figure class="zona__arte zona__foto zona__foto--parque">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1632765471084-9f2ab98365bf?w=1000&q=70&auto=format&fit=crop&h=760" alt="Inflable de colores para niños">
+            </figure>
+          </article>
+
+          <article class="zona zona--jalulizate" data-zona="Jalulízate">
+            <div class="zona__texto">
+              <p class="zona__num">08 · La foto obligada</p>
+              <h3 class="zona__titulo">Ponte las alas</h3>
+              <p>Párate entre las alas de neón, sonríe y etiquétanos en <a href="https://www.instagram.com/jalulalecheria/" target="_blank" rel="noopener">@jalulalecheria</a>.</p>
+            </div>
+            <div class="zona__arte alas">
+              <svg viewBox="0 0 400 300" aria-hidden="true">
+                <ellipse class="alas__aureola" cx="200" cy="78" rx="38" ry="9"/>
+                <g><path class="alas__trazo" d="M182 225 C178 160, 150 90, 95 55 C68 38, 38 48, 46 78 C26 92, 30 122, 58 126 C38 144, 48 170, 78 168 C64 190, 84 210, 112 200 C110 222, 140 234, 158 218 C166 228, 180 232, 182 225 Z"/><path class="alas__trazo alas__pluma" d="M168 200 C150 150, 122 108, 86 80 M148 210 C124 186, 96 164, 66 148"/></g>
+                <g transform="translate(400 0) scale(-1 1)"><path class="alas__trazo" d="M182 225 C178 160, 150 90, 95 55 C68 38, 38 48, 46 78 C26 92, 30 122, 58 126 C38 144, 48 170, 78 168 C64 190, 84 210, 112 200 C110 222, 140 234, 158 218 C166 228, 180 232, 182 225 Z"/><path class="alas__trazo alas__pluma" d="M168 200 C150 150, 122 108, 86 80 M148 210 C124 186, 96 164, 66 148"/></g>
+              </svg>
+              <span class="neon neon--oro alas__texto">Jalulízate</span>
+            </div>
+          </article>
+
+        </div>
+        <nav class="mapa-zonas" id="mapa-zonas" aria-label="Zonas del local"></nav>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section class="carta" id="carta" aria-labelledby="carta-titulo">
+      <div class="carta__cabeza">
+        <h2 id="carta-titulo" class="titulo">La carta</h2>
+        <ul class="carta__sellos">
+          <li>No cobramos 10% de servicio</li>
+          <li>Precios en $ a tasa del día</li>
+        </ul>
+      </div>
+      <div class="categorias" role="tablist" aria-label="Categorías de la carta">
+        <button role="tab" aria-selected="true" aria-controls="c-hamburguesas" id="b-hamburguesas">Hamburguesas</button>
+        <button role="tab" aria-selected="false" aria-controls="c-parrillas" id="b-parrillas" tabindex="-1">Parrillas</button>
+        <button role="tab" aria-selected="false" aria-controls="c-sushi" id="b-sushi" tabindex="-1">Sushi</button>
+        <button role="tab" aria-selected="false" aria-controls="c-mar" id="b-mar" tabindex="-1">Del mar</button>
+        <button role="tab" aria-selected="false" aria-controls="c-pizzas" id="b-pizzas" tabindex="-1">Pizzas</button>
+        <button role="tab" aria-selected="false" aria-controls="c-entradas" id="b-entradas" tabindex="-1">Entradas</button>
+        <button role="tab" aria-selected="false" aria-controls="c-postres" id="b-postres" tabindex="-1">Postres y cócteles</button>
+      </div>
+
+      <div class="categoria" id="c-hamburguesas" role="tabpanel" aria-labelledby="b-hamburguesas">
+        <figure class="categoria__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=70&auto=format&fit=crop&h=1000" alt="Hamburguesa doble con queso"></figure>
+        <ul class="platos">
+          <li><h3>Triple de carne</h3><b>$19,5</b><p>360 g de solomo molido en salsa BBQ, doble cheddar, cebolla caramelizada y tocineta.</p></li>
+          <li><h3>Pig Burger</h3><b>$17</b><p>Cerdo en salsa BBQ con mozzarella, 150 g de solomo, cheddar, cebolla caramelizada, coleslaw y salsa ranch.</p></li>
+          <li><h3>Cuarto de libra</h3><b>$14</b><p>Solomo molido con cheddar americano, cebolla, pepinillos y salsas de la casa.</p></li>
+          <li><h3>Choriburger</h3><b>$13</b><p>Solomo molido y chorizo ahumado con queso fundido.</p></li>
+          <li><h3>Cheese Burger</h3><b>$12</b><p>Solomo molido y cheddar. Doble carne, queso y tocineta: $18.</p></li>
+          <li><h3>Chicken Tex</h3><b>$12</b><p>150 g de pollo crispy en salsa BBQ, huevo, cheddar y topping de chorizo y maíz.</p></li>
+          <li><h3>Callejera</h3><b>$12</b><p>Con carne, pollo y chuleta ahumada: $16.</p></li>
+          <li><h3>Jalupollo</h3><b>$8</b><p>150 g de pollo crispy, tomate, lechuga y salsa César Jalula.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="c-parrillas" role="tabpanel" aria-labelledby="b-parrillas" hidden>
+        <figure class="categoria__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1586058584825-c1e87ed735b4?w=900&q=70&auto=format&fit=crop&h=1000" alt="Carne a la brasa en la parrilla"></figure>
+        <ul class="platos">
+          <li><h3>Parrilla Jalula</h3><b>$25,99 · $37,99</b><p>Lomito, pechuga, lomo de cochino en BBQ, chorizo ahumado, mojito de la casa, tostones, papas fritas, arepitas y salsa tártara. Para 1 o 2 personas.</p></li>
+          <li><h3>Parrilla mar y tierra</h3><b>$39 · $55</b><p>Langostinos, calamar, camarón, lomito, pechuga y chorizo con arepitas, papas, tostones y ensalada. Para 1 o 2 personas.</p></li>
+          <li><h3>Parrilla callejera</h3><b>$62</b><p>Pechuga, lomo de cochino, chorizos, chistorra, morcilla, chinchurria y más. Para 3 personas.</p></li>
+          <li><h3>Costillas BBQ</h3><b>$24</b><p>½ kg de costillas sin hueso bañadas en BBQ, con papas fritas y ensalada César.</p></li>
+          <li><h3>Plato de chinchurrias</h3><b>$16</b><p>350 g asadas al grill, con tostones, limón y mojito de la casa.</p></li>
+          <li><h3>Lomito al carbón</h3><b>$17</b><p>Lomito al grill con ensalada César y papas fritas.</p></li>
+          <li><h3>Strogonoff de lomito</h3><b>$22</b><p>Lomito en salsa blanca al vino con champiñones y parmesano.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="c-sushi" role="tabpanel" aria-labelledby="b-sushi" hidden>
+        <figure class="categoria__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=900&q=70&auto=format&fit=crop&h=1000" alt="Rolls de sushi de salmón y aguacate"></figure>
+        <ul class="platos">
+          <li><h3>Maki Roll</h3><b>$23</b><p>Langostino tempurizado, salmón, queso crema y topping de salmón spicy.</p></li>
+          <li><h3>Salmoka Roll</h3><b>$23</b><p>Tempurizado, con salmón y salsa de volcán.</p></li>
+          <li><h3>Protein Roll</h3><b>$22</b><p>Cangrejo, salmón, pez blanco, aguacate y cebollín.</p></li>
+          <li><h3>Tiger Roll</h3><b>$20</b><p>Tempurizado, con salmón fresco, queso crema y salsa spicy.</p></li>
+          <li><h3>Crazy</h3><b>$17</b><p>Tempurizado, con camarones, queso crema y salsa dragón.</p></li>
+          <li><h3>Tropical</h3><b>$16</b><p>Tempurizado, con plátano, camarones y salsa de anguila.</p></li>
+          <li><h3>Kraken Roll</h3><b>$15</b><p>Camarones tempurizados, cangrejo, pepino, queso crema y salsa anguila.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="c-mar" role="tabpanel" aria-labelledby="b-mar" hidden>
+        <figure class="categoria__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1572776082973-1cb8d1790872?w=900&q=70&auto=format&fit=crop&h=1000" alt="Bandeja de mariscos variados"></figure>
+        <ul class="platos">
+          <li><h3>Mero al gratén</h3><b>$34</b><p>Filet de mero con camarones y calamares en salsa blanca, gratinado.</p></li>
+          <li><h3>Pulpo al grill</h3><b>$32</b><p>Pulpo grillado sobre ensalada mixta con aguacate.</p></li>
+          <li><h3>Mariscos mix</h3><b>$29</b><p>Camarones y calamares crispy con tostones y papas.</p></li>
+          <li><h3>Salteado de mariscos</h3><b>$29</b><p>Langostinos, camarón y calamar salteados con vegetales.</p></li>
+          <li><h3>Paella de marisco</h3><b>$24</b><p>Camarón, calamar, langostinos, mejillones y pulpo.</p></li>
+          <li><h3>Cóctel Tucacas</h3><b>$20</b><p>Camarón y calamar en salsa cóctel con plátano chips.</p></li>
+          <li><h3>Camarones crispy</h3><b>$18</b><p>Sobre cama de lechuga, con papas fritas y salsa tártara.</p></li>
+          <li><h3>Pescado del día</h3><b>$16</b><p>Frito, con tostones, ensalada rayada y limón.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="c-pizzas" role="tabpanel" aria-labelledby="b-pizzas" hidden>
+        <figure class="categoria__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=900&q=70&auto=format&fit=crop&h=1000" alt="Pizza de pepperoni"></figure>
+        <ul class="platos">
+          <li><h3>Della Nonna</h3><b>$38</b><p>Napolitana, mozzarella, cebolla, champiñones, pepperoni, jamón, tocineta y más. Pizza de 35 cm.</p></li>
+          <li><h3>Jalulatería</h3><b>$25</b><p>La pizza de la casa, cargada de todo.</p></li>
+          <li><h3>Delifood</h3><b>$20</b><p>Napolitana, mozzarella, jamón, queso crema y maíz.</p></li>
+          <li><h3>Tropical</h3><b>$17</b><p>Napolitana, mozzarella, anchoas, tocineta y champiñones.</p></li>
+          <li><h3>Pepperoni, Americana o Milán</h3><b>$16</b><p>Las clásicas de siempre.</p></li>
+          <li><h3>Margarita</h3><b>$13</b><p>Salsa napolitana y queso mozzarella.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="c-entradas" role="tabpanel" aria-labelledby="b-entradas" hidden>
+        <figure class="categoria__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1765100479761-2359e22fbe16?w=900&q=70&auto=format&fit=crop&h=1000" alt="Entradas de mariscos para compartir"></figure>
+        <ul class="platos">
+          <li><h3>Copa de mariscos</h3><b>$27</b><p>Calamar, camarón y langostinos salteados con brandy en mantequilla de ajo.</p></li>
+          <li><h3>Carpaccio de lomito</h3><b>$18</b><p>Con salsa de albahaca, champiñones, parmesano y focaccia.</p></li>
+          <li><h3>Ceviche</h3><b>$17</b><p>Pesca blanca del día con cebolla morada, ají, cilantro y chips de plátano.</p></li>
+          <li><h3>Langostinos crispy</h3><b>$14</b><p>Con salsa tártara de la casa y salsa de anguila.</p></li>
+          <li><h3>Alitas BBQ</h3><b>$12</b><p>12 piezas bañadas en salsa BBQ.</p></li>
+          <li><h3>Gyozas</h3><b>$12</b><p>5 unidades al vapor con cerdo, salsa ponzu y dragón.</p></li>
+          <li><h3>Tequeños de queso</h3><b>$7,5</b><p>5 unidades con salsa tártara.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="c-postres" role="tabpanel" aria-labelledby="b-postres" hidden>
+        <figure class="categoria__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=900&q=70&auto=format&fit=crop&h=1000" alt="Merengada de galleta con crema"></figure>
+        <ul class="platos">
+          <li><h3>Milkshake</h3><b>$15</b><p>Helado de mantecado con borde de Nutella y maní, en el sabor que quieras.</p></li>
+          <li><h3>Dulce pizza</h3><b>$12</b><p>Pizza cubierta con Nutella, fresas y almendras fileteadas.</p></li>
+          <li><h3>Merengada</h3><b>$9</b><p>Oreo, cocosette, dulce de leche, flips, toddy o fresa.</p></li>
+          <li><h3>Quesillo</h3><b>$9</b><p>El de siempre.</p></li>
+          <li><h3>Cócteles de la casa</h3><b>desde $6</b><p>Mojito, gin tonic, daiquiri, piña colada, Jalula, Moscow mule y Aperol spritz.</p></li>
+          <li><h3>Long Island Ice Tea</h3><b>$11</b><p>Vodka, tequila, ginebra, ron, licor de naranja y limón.</p></li>
+        </ul>
+      </div>
+      <p class="carta__nota">Precios tomados del menú 2026 publicado en su Instagram. Pueden cambiar.</p>
+    </section>
+
+    <!-- RESERVA -->
+    <section class="reserva" id="reserva" aria-labelledby="reserva-titulo">
+      <div class="reserva__texto">
+        <h2 id="reserva-titulo" class="titulo">Elige tu mundo</h2>
+        <p>Dinos dónde quieres sentarte, cuándo y con cuántos vienes. Te confirmamos por WhatsApp.</p>
+      </div>
+      <form class="formulario" id="formulario">
+        <fieldset class="mundos">
+          <legend>¿Dónde te sientas?</legend>
+          <label class="mundo mundo--salon"><input type="radio" name="zona" value="el salón" checked><span>Salón</span></label>
+          <label class="mundo mundo--terraza"><input type="radio" name="zona" value="la terraza"><span>Terraza</span></label>
+          <label class="mundo mundo--parque"><input type="radio" name="zona" value="cerca del parque infantil"><span>Cerca del parque</span></label>
+          <label class="mundo mundo--teatro"><input type="radio" name="zona" value="el café concert"><span>Café concert</span></label>
+          <label class="mundo mundo--vip"><input type="radio" name="zona" value="la zona VIP"><span>Zona VIP +18</span></label>
+        </fieldset>
+        <div class="formulario__fila">
+          <label>Fecha <input type="date" name="fecha" required></label>
+          <label>Hora
+            <select name="hora">
+              <option>12:00 m.</option><option>1:00 p.m.</option><option>2:00 p.m.</option><option>4:00 p.m.</option>
+              <option>6:00 p.m.</option><option selected>7:00 p.m.</option><option>8:00 p.m.</option><option>9:00 p.m.</option><option>10:00 p.m.</option>
+            </select>
+          </label>
+          <label>Personas <input type="number" name="personas" min="1" max="80" value="4" required></label>
+        </div>
+        <label class="formulario__ocasion">¿Celebras algo? <input type="text" name="ocasion" placeholder="Cumpleaños, aniversario…" maxlength="60"></label>
+        <button class="boton boton--rojo" type="submit">Reservar por WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- VISÍTANOS -->
+    <section class="visita" id="visitanos" aria-labelledby="visita-titulo">
+      <div class="visita__datos">
+        <h2 id="visita-titulo" class="titulo">Te esperamos</h2>
+        <dl>
+          <div><dt>Dónde</dt><dd>Av. Principal de Lechería, frente al C.C. La Concha</dd></div>
+          <div><dt>Horario</dt><dd>De 12:00 m. a 11:30 p.m.</dd></div>
+          <div><dt>Teléfono</dt><dd><a href="tel:+584128327942">+58 412-832 7942</a></dd></div>
+        </dl>
+        <div class="visita__acciones">
+          <a class="boton boton--rojo" href="https://www.google.com/maps/dir/?api=1&destination=10.1826627,-64.6900693" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="boton boton--borde" href="https://www.instagram.com/jalulalecheria/" target="_blank" rel="noopener">Instagram</a>
+          <a class="boton boton--borde" href="https://www.tiktok.com/@jalulalecheria2" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa de Jalula en Lechería" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=10.1826627,-64.6900693&z=16&output=embed"></iframe>
+      </div>
+    </section>
+    <!-- RESEÑAS EN GOOGLE -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <p class="resenas__ante">Reseñas en Google</p>
+      <h2 id="resenas-titulo" class="titulo">¿Ya nos visitaste?</h2>
+      <p class="resenas__texto">Cuéntale a otros cómo te fue. Tu reseña en Google Maps nos ayuda muchísimo y ayuda a otros a encontrarnos.</p>
+      <div class="resenas__estrellas" role="group" aria-label="Califícanos en Google Maps">
+        <a href="https://search.google.com/local/writereview?placeid=ChIJu67LWfl1LYwRxIxtaH-laDI" target="_blank" rel="noopener" aria-label="5 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJu67LWfl1LYwRxIxtaH-laDI" target="_blank" rel="noopener" aria-label="4 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJu67LWfl1LYwRxIxtaH-laDI" target="_blank" rel="noopener" aria-label="3 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJu67LWfl1LYwRxIxtaH-laDI" target="_blank" rel="noopener" aria-label="2 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJu67LWfl1LYwRxIxtaH-laDI" target="_blank" rel="noopener" aria-label="1 estrella">★</a>
+      </div>
+      <a class="boton boton--borde" href="https://search.google.com/local/writereview?placeid=ChIJu67LWfl1LYwRxIxtaH-laDI" target="_blank" rel="noopener">Escribir una reseña</a>
+      <p class="resenas__ayuda">Se abre Google Maps. Solo necesitas tu cuenta de Google.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__marca">JALULA <span class="neon neon--oro">Fish &amp; Burger</span></p>
+    <p>Gastrobar en Lechería, Anzoátegui · RIF J-41303860-9</p>
+    <p>Precios en dólares (USD) · Hora de Venezuela</p>
+    <p class="pie__demo">Demo preparada por <a href="https://wa.me/584121881538" target="_blank" rel="noopener">Shaply</a>. Las fotos son de ejemplo (Unsplash, licencia libre) y se cambian por las del local. Precios del menú 2026.</p>
+  </footer>
+
+  <script src="js/en.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+  <script>
+    /* Carrito con pasos: entregas y pagos */
+    window.CARRITO = {
+      negocio: "Jalula",
+      clave: "jalula-carrito",
+      sedes: [{ id: "unica", nombre: "Lechería", whatsapp: "584128327942" }],
+      entregas: ["retiro", "local", "delivery"],
+      pagos: [
+        { id: "pagomovil", nombre: "Pago móvil (Bs, tasa BCV)", nombreEN: "Pago móvil (bolivars, BCV rate)", bs: true, ref: true,
+          datos: [["Banco", "Banco del negocio (0000)"], ["Teléfono", "0414-000 0000"], ["RIF", "J-00000000-0"]] },
+        { id: "efectivo", nombre: "Efectivo en dólares", nombreEN: "Cash in US dollars", vuelto: true },
+        { id: "zelle", nombre: "Zelle", ref: true, datos: [["Correo", "pagos@ejemplo.com"], ["Titular", "Nombre del titular"]] },
+        { id: "punto", nombre: "Tarjeta en punto de venta (al recibir)", nombreEN: "Card on delivery or at the counter" }
+      ],
+      tasaBCV: 939.32,
+      platos: { lista: "#carta .platos li", nombre: "h3", precio: "b", contenedor: "#carta" },
+      resumen: "#carta",
+      menu: "#carta",
+      ejemplo: true
+    };
+  </script>
+  <script src="js/carrito.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

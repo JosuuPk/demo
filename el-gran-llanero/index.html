@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Gran Llanero R&amp;F · Pollo asado, cochino y parrillas en Barcelona</title>
+  <meta name="description" content="Pollo asado, pollo broaster, cochino frito, parrillas, cachapas y pizzas en Barcelona, Anzoátegui. Dos sedes: Av. Fuerzas Armadas y Cumanagoto. Abierto todos los días de 10:00 a.m. a 10:00 p.m. Pide por WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b1b1d">
+  <meta property="og:title" content="El Gran Llanero R&amp;F · Del llano a la mesa">
+  <meta property="og:description" content="Pollo asado, cochino y parrillas en Barcelona. Dos sedes, todos los días de 10:00 a.m. a 10:00 p.m.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1769884401369-fe8dc4797440?w=1200&q=75&auto=format&fit=crop">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/carrito.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (sessionStorage.getItem("llanero-carga") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("sin-carga");
+    } catch (e) {}
+  </script>
+  <style>html.cargando, html.cargando body { overflow: hidden; }</style>
+  <script>
+    /* Mientras se ve la pantalla de carga, la página no se mueve: arranca arriba y se suelta al terminar. */
+    (function (d) {
+      if (!d.classList.contains("js") || d.classList.contains("sin-carga")) return;
+      d.classList.add("cargando");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      function no(e) { if (d.classList.contains("cargando")) e.preventDefault(); }
+      addEventListener("wheel", no, { passive: false });
+      addEventListener("touchmove", no, { passive: false });
+      addEventListener("keydown", function (e) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) no(e); });
+      window.soltarCarga = function () { d.classList.remove("cargando"); };
+      setTimeout(function () { window.soltarCarga(); }, 3500);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "El Gran Llanero R&F · Av. Fuerzas Armadas",
+      "description": "Pollo asado, cochino frito, parrillas y cachapas en Barcelona.",
+      "servesCuisine": ["Venezolana", "Parrilla", "Pollo asado"],
+      "telephone": "+58 424-8423937",
+      "address": { "@type": "PostalAddress", "streetAddress": "Av. Fuerzas Armadas", "addressLocality": "Barcelona", "addressRegion": "Anzoátegui", "addressCountry": "VE" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 10.1261347, "longitude": -64.6814134 },
+      "openingHours": "Mo-Su 10:00-22:00",
+      "priceRange": "$",
+      "sameAs": ["https://www.instagram.com/elgranllanerorf/"]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "El Gran Llanero Bistro R&F · Cumanagoto",
+      "description": "Pollo asado, cochino frito, parrillas y cachapas en Barcelona.",
+      "servesCuisine": ["Venezolana", "Parrilla", "Pollo asado"],
+      "telephone": "+58 412-0410991",
+      "address": { "@type": "PostalAddress", "streetAddress": "Cumanagoto", "addressLocality": "Barcelona", "addressRegion": "Anzoátegui", "addressCountry": "VE" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 10.142933, "longitude": -64.6978772 },
+      "openingHours": "Mo-Su 10:00-22:00",
+      "priceRange": "$",
+      "sameAs": ["https://www.instagram.com/elgranllanerorf/"]
+    }
+  ]
+  </script>
+</head>
+<body>
+
+  <!-- Pantalla de carga: se levanta la campana del plato -->
+  <div class="carga" id="carga" aria-hidden="true">
+    <svg class="carga__plato" viewBox="0 0 200 150">
+      <g class="carga__vapor" fill="none" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round">
+        <path d="M80 70c-8-10 8-16 0-28"/><path d="M100 66c-8-10 8-16 0-28"/><path d="M120 70c-8-10 8-16 0-28"/>
+      </g>
+      <ellipse cx="100" cy="118" rx="86" ry="12" fill="#f4f1ea"/>
+      <g class="carga__campana">
+        <path d="M24 112a76 70 0 0 1 152 0z" fill="#d7262d"/>
+        <path d="M44 100a58 54 0 0 1 40-46" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <circle cx="100" cy="36" r="9" fill="#f7c31c"/>
+      </g>
+    </svg>
+    <p class="carga__nombre">El Gran <span>Llanero</span></p>
+    <p class="carga__sub">del llano a la mesa</p>
+  </div>
+
+  <header class="barra" id="barra">
+    <a class="barra__marca" href="#inicio">El Gran <span>Llanero</span></a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#menu">Menú</a>
+      <a href="#mesa">La mesa</a>
+      <a href="#sedes">Sedes</a>
+    </nav>
+    <button class="idioma" type="button" data-idioma translate="no" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
+    <a class="boton boton--rojo barra__cta" href="#pedido"><span>Pedir</span> <b class="contador" id="contador" hidden>0</b></a>
+  </header>
+
+  <main>
+    <!-- PORTADA: pizarra con brasas -->
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <canvas class="brasas" id="brasas" aria-hidden="true"></canvas>
+      <div class="portada__texto">
+        <p class="estado" id="estado"><span class="estado__punto"></span><span id="estado-texto">Abierto todos los días · 10:00 a.m. a 10:00 p.m.</span></p>
+        <h1 id="titulo" class="portada__titulo">
+          <span class="portada__gran">El Gran</span>
+          <span class="portada__cinta">Llanero R&amp;F</span>
+          <span class="portada__script">Restaurant</span>
+        </h1>
+        <p class="portada__lema">Del llano a la mesa</p>
+        <p class="portada__bajada">Pollo asado, cochino frito, parrillas y cachapas en Barcelona. Dos sedes, de lunes a domingo.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--rojo" href="#menu">Ver el menú y pedir</a>
+          <a class="boton boton--tiza" href="#sedes">Nuestras sedes</a>
+        </div>
+        <p class="portada__google"><span class="estrellas-mini" aria-hidden="true">★★★★★</span> <b>4,5</b> y <b>4,7</b> en Google · más de 1.100 opiniones</p>
+      </div>
+      <div class="portada__platos">
+        <figure class="circulo circulo--grande">
+          <img src="https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?w=900&q=75&auto=format&fit=crop" alt="Pollo dorado girando en el asador" width="900" height="900" fetchpriority="high">
+        </figure>
+        <figure class="circulo circulo--chico">
+          <img src="https://images.unsplash.com/photo-1764018292116-003fd7d1a0ba?w=500&q=75&auto=format&fit=crop" alt="Pollo broaster crujiente" width="500" height="500">
+        </figure>
+        <p class="etiqueta etiqueta--portada"><small>1/4 de pollo en combo</small>$5,5</p>
+        <svg class="tiza-flecha" viewBox="0 0 160 90" aria-hidden="true"><path d="M8 20c40-18 90-12 118 30M126 50l-16-3M126 50l3-16" fill="none" stroke="#f4f1ea" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="tiza-nota">¡recién salido de la brasa!</p>
+      </div>
+    </section>
+
+    <!-- Cinta con los nombres del menú -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__pista">
+        <span>Pollo asado</span><i>★</i><span>Pollo broaster</span><i>★</i><span>Cochino frito</span><i>★</i><span>Parrillas</span><i>★</i><span>Cachapas</span><i>★</i><span>Chicharrón</span><i>★</i><span>Pizzas</span><i>★</i>
+        <span>Pollo asado</span><i>★</i><span>Pollo broaster</span><i>★</i><span>Cochino frito</span><i>★</i><span>Parrillas</span><i>★</i><span>Cachapas</span><i>★</i><span>Chicharrón</span><i>★</i><span>Pizzas</span><i>★</i>
+      </div>
+    </div>
+
+    <!-- MENÚ + PEDIDO -->
+    <section class="menu" id="menu" aria-labelledby="menu-titulo">
+      <div class="menu__cabeza">
+        <p class="antetitulo">El menú completo</p>
+        <h2 id="menu-titulo" class="titulo">Toca, suma y pide</h2>
+        <p class="menu__bajada">Todo el menú con sus precios. Toca <b class="mas-icono" aria-hidden="true">+</b> en lo que quieras y tu pedido se arma solo. Lo envías por WhatsApp a la sede que elijas.</p>
+      </div>
+
+      <div class="menu__cuerpo">
+        <div class="menu__carta">
+          <div class="pestanas" id="pestanas" role="tablist" aria-label="Partes del menú"></div>
+          <div class="seccion-menu" id="seccion-menu" role="tabpanel">
+            <div class="seccion-menu__cabeza">
+              <figure class="circulo circulo--menu" id="menu-foto" hidden><img src="" alt="" width="300" height="300" loading="lazy"></figure>
+              <div>
+                <h3 id="menu-nombre">Pollo asado</h3>
+                <p id="menu-nota">A la brasa, todos los días</p>
+              </div>
+            </div>
+            <ul class="platos" id="platos" aria-live="polite">
+              <li><span class="plato__nombre">Pollo solo</span><span class="etiqueta">$17</span></li>
+              <li><span class="plato__nombre">Pollo en combo</span><span class="etiqueta">$20</span></li>
+              <li><span class="plato__nombre">1/4 de pollo en combo</span><span class="etiqueta">$5,5</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- La comanda: el pedido de la persona -->
+        <aside class="comanda" id="pedido" aria-labelledby="pedido-titulo">
+          <div class="comanda__papel">
+            <p class="comanda__marca">El Gran Llanero R&amp;F</p>
+            <h3 id="pedido-titulo" class="comanda__titulo">Tu pedido</h3>
+            <p class="comanda__vacio" id="pedido-vacio">Todavía no hay nada. Toca <b>+</b> en el menú para agregar.</p>
+            <ul class="comanda__lista" id="pedido-lista"></ul>
+            <p class="comanda__total"><span>Total</span><b id="pedido-total">$0</b></p>
+            <div class="comanda__form">
+              <p class="comanda__pasos">Sigue: tus datos, retiro, delivery o comer allá, y el pago. Te mostramos los datos del pago móvil con la tasa BCV del día.</p>
+              <button class="boton boton--rojo comanda__enviar" type="button" id="pedido-seguir">Siguiente: datos y pago →</button>
+              <p class="comanda__nota" id="pedido-nota" role="status"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LA MESA: vista desde arriba de una mesa de granito -->
+    <section class="mesa" id="mesa" aria-labelledby="mesa-titulo">
+      <svg class="sillas" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <g id="silla">
+            <path d="M8 120V30C8 12 20 4 40 4s32 8 32 26v90h-8V44c0-10-10-16-24-16S16 34 16 44v76z"/>
+            <path d="M22 4c4-6 32-6 36 0 6 8-2 14-18 14S16 12 22 4z"/>
+            <rect x="26" y="40" width="5" height="80" rx="2"/><rect x="37.5" y="40" width="5" height="80" rx="2"/><rect x="49" y="40" width="5" height="80" rx="2"/>
+          </g>
+        </defs>
+        <use href="#silla" x="40"/><use href="#silla" x="190"/><use href="#silla" x="340"/><use href="#silla" x="490"/><use href="#silla" x="640"/><use href="#silla" x="790"/><use href="#silla" x="940"/><use href="#silla" x="1090"/>
+      </svg>
+      <div class="mesa__granito" id="granito">
+        <div class="mesa__texto">
+          <p class="antetitulo">Así se come aquí</p>
+          <h2 id="mesa-titulo" class="titulo">La mesa servida</h2>
+          <p>Mesas de granito, sillas de madera tallada y el pollo llegando caliente. Toca un plato de la mesa para sumarlo a tu pedido.</p>
+        </div>
+        <div class="mesa__platos">
+          <button class="plato-mesa plato-mesa--1" type="button" data-sumar="asado:1" aria-label="Sumar pollo en combo al pedido">
+            <img src="https://images.unsplash.com/photo-1630564510761-a560db92a09b?w=600&q=70&auto=format&fit=crop" alt="" width="600" height="600" loading="lazy">
+            <span class="plato-mesa__nombre">Pollo en combo · $20</span>
+          </button>
+          <button class="plato-mesa plato-mesa--2" type="button" data-sumar="cochino:2" aria-label="Sumar 1/2 ración de cochino en combo al pedido">
+            <img src="https://images.unsplash.com/photo-1679572471586-e32ee62e2eb1?w=500&q=70&auto=format&fit=crop" alt="" width="500" height="500" loading="lazy">
+            <span class="plato-mesa__nombre">1/2 ración de cochino en combo · $14,5</span>
+          </button>
+          <button class="plato-mesa plato-mesa--3" type="button" data-sumar="contornos:2" aria-label="Sumar ración de arepitas fritas al pedido">
+            <img src="https://images.unsplash.com/photo-1644753787071-8933b5daed2d?w=400&q=70&auto=format&fit=crop" alt="" width="400" height="400" loading="lazy">
+            <span class="plato-mesa__nombre">Arepitas fritas · $1,5</span>
+          </button>
+          <button class="plato-mesa plato-mesa--4" type="button" data-sumar="parrillas:0" aria-label="Sumar parrilla grande al pedido">
+            <img src="https://images.unsplash.com/photo-1678684279246-96e6afb970f2?w=600&q=70&auto=format&fit=crop" alt="" width="600" height="600" loading="lazy">
+            <span class="plato-mesa__nombre">Parrilla grande · $31</span>
+          </button>
+          <button class="plato-mesa plato-mesa--jarra" type="button" data-sumar="bebidas:5" aria-label="Sumar jarra de Nestea al pedido">
+            <span class="jarra" aria-hidden="true"></span>
+            <span class="plato-mesa__nombre">Jarra de Nestea · $5</span>
+          </button>
+        </div>
+      </div>
+      <ul class="mesa__datos">
+        <li><b>2</b><span>sedes en Barcelona</span></li>
+        <li><b>7</b><span>días a la semana, de 10 a.m. a 10 p.m.</span></li>
+        <li><b>+1.100</b><span>opiniones en Google</span></li>
+      </ul>
+    </section>
+
+    <!-- SEDES -->
+    <section class="sedes" id="sedes" aria-labelledby="sedes-titulo">
+      <div class="sedes__cabeza">
+        <p class="antetitulo">Dos sedes en Barcelona</p>
+        <h2 id="sedes-titulo" class="titulo">Elige la que te quede cerca</h2>
+      </div>
+      <div class="sedes__cuerpo">
+        <div class="sedes__lista" role="tablist" aria-label="Sedes">
+          <button class="sede" type="button" role="tab" id="sede-fa" aria-selected="true" aria-controls="sede-mapa" data-sede="fa">
+            <span class="sede__nombre">Av. Fuerzas Armadas</span>
+            <span class="sede__tipo">El Gran Llanero R&amp;F · Restaurante</span>
+            <span class="sede__google"><span aria-hidden="true">★</span> 4,5 en Google · 979 opiniones</span>
+          </button>
+          <button class="sede" type="button" role="tab" id="sede-cumanagoto" aria-selected="false" aria-controls="sede-mapa" data-sede="cumanagoto">
+            <span class="sede__nombre">Cumanagoto</span>
+            <span class="sede__tipo">El Gran Llanero Bistro R&amp;F</span>
+            <span class="sede__google"><span aria-hidden="true">★</span> 4,7 en Google · 161 opiniones</span>
+          </button>
+          <dl class="sede__datos" id="sede-datos">
+            <div><dt>Horario</dt><dd>Lunes a domingo, de 10:00 a.m. a 10:00 p.m.</dd></div>
+            <div><dt>Teléfono y WhatsApp</dt><dd><a id="sede-tel" href="tel:+584248423937">+58 424-842 3937</a></dd></div>
+          </dl>
+          <div class="sede__acciones">
+            <a class="boton boton--amarillo" id="sede-llegar" href="https://www.google.com/maps/search/?api=1&query=El+Gran+Llanero+R%26F&query_place_id=ChIJ-xcZE0BzLYwR1iWMgysYSAE" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="boton boton--tiza" id="sede-wa" href="https://wa.me/584248423937" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          </div>
+        </div>
+        <div class="mapa" id="sede-mapa" role="tabpanel">
+          <iframe id="sede-iframe" title="Mapa de la sede de El Gran Llanero en la Av. Fuerzas Armadas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=10.1261347,-64.6814134&z=16&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS EN GOOGLE -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <p class="antetitulo">Reseñas en Google</p>
+      <h2 id="resenas-titulo" class="titulo">¿Ya nos visitaste?</h2>
+      <p class="resenas__texto">Cuéntale a otros cómo te fue. Tu reseña en Google Maps nos ayuda muchísimo y ayuda a otros a encontrarnos.</p>
+      <div class="resenas__sedes" role="group" aria-label="¿En qué sede estuviste?">
+        <button type="button" class="chip" data-resena-sede="fa" aria-pressed="true">Fuerzas Armadas</button>
+        <button type="button" class="chip" data-resena-sede="cumanagoto" aria-pressed="false">Cumanagoto</button>
+      </div>
+      <div class="resenas__estrellas" role="group" aria-label="Califícanos en Google Maps">
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJ-xcZE0BzLYwR1iWMgysYSAE" target="_blank" rel="noopener" aria-label="5 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJ-xcZE0BzLYwR1iWMgysYSAE" target="_blank" rel="noopener" aria-label="4 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJ-xcZE0BzLYwR1iWMgysYSAE" target="_blank" rel="noopener" aria-label="3 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJ-xcZE0BzLYwR1iWMgysYSAE" target="_blank" rel="noopener" aria-label="2 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJ-xcZE0BzLYwR1iWMgysYSAE" target="_blank" rel="noopener" aria-label="1 estrella">★</a>
+      </div>
+      <a class="boton boton--rojo" data-resena href="https://search.google.com/local/writereview?placeid=ChIJ-xcZE0BzLYwR1iWMgysYSAE" target="_blank" rel="noopener">Escribir una reseña</a>
+      <p class="resenas__ayuda">Se abre Google Maps. Solo necesitas tu cuenta de Google.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__marca">El Gran <span>Llanero</span> R&amp;F</p>
+    <p class="pie__lema">Del llano a la mesa</p>
+    <p>Barcelona, Anzoátegui · Lunes a domingo, de 10:00 a.m. a 10:00 p.m.</p>
+    <p><a href="https://www.instagram.com/elgranllanerorf/" target="_blank" rel="noopener">@elgranllanerorf</a> · Síguenos también en <a href="https://www.instagram.com/laqueserarf/" target="_blank" rel="noopener">@laqueserarf</a>, nuestra quesera</p>
+    <p>Precios en dólares (USD) · Hora de Venezuela</p>
+    <p class="pie__rif">RIF J-50766262 · J-505028057</p>
+    <p class="pie__demo">Demo preparada por <a href="https://wa.me/584121881538" target="_blank" rel="noopener">Shaply</a>. Las fotos son de ejemplo (Unsplash, licencia libre) y se cambian por las del local. Precios del menú publicado en su Instagram. · <a href="politica-de-privacidad.html">Privacidad</a></p>
+  </footer>
+
+  <script src="js/en.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script>
+    /* Carrito con pasos: sedes, entregas y pagos */
+    window.CARRITO = {
+      negocio: "El Gran Llanero R&F",
+      clave: "llanero-carrito",
+      sedes: [
+        { id: "fa", nombre: "Av. Fuerzas Armadas", whatsapp: "584248423937" },
+        { id: "cumanagoto", nombre: "Cumanagoto", whatsapp: "584120410991" }
+      ],
+      entregas: ["retiro", "local", "delivery"],
+      pagos: [
+        { id: "pagomovil", nombre: "Pago móvil (Bs, tasa BCV)", nombreEN: "Pago móvil (bolivars, BCV rate)", bs: true, ref: true,
+          datos: [["Banco", "Banco del negocio (0000)"], ["Teléfono", "0424-000 0000"], ["RIF", "J-00000000-0"]] },
+        { id: "efectivo", nombre: "Efectivo en dólares", nombreEN: "Cash in US dollars", vuelto: true },
+        { id: "zelle", nombre: "Zelle", ref: true, datos: [["Correo", "pagos@ejemplo.com"], ["Titular", "Nombre del titular"]] },
+        { id: "punto", nombre: "Tarjeta en punto de venta (al recibir)", nombreEN: "Card on delivery or at the counter" }
+      ],
+      tasaBCV: 939.32,
+      abrir: "[data-carrito]",
+      contador: "#contador",
+      menu: "#menu",
+      ejemplo: true
+    };
+  </script>
+  <script src="js/carrito.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

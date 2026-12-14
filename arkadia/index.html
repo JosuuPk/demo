@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arkadia · Arcade, comida y bar para toda la familia en Lechería</title>
+  <meta name="description" content="Arcade con comida y bar en El Morro, Lechería. Juegos para toda la familia, pizzas, hamburguesas, milkshakes y cócteles. Abierto todos los días de 4:00 p.m. a 11:00 p.m.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#09080f">
+  <meta property="og:title" content="Arkadia · Arcade, comida y bar en Lechería">
+  <meta property="og:description" content="Juega, come y repite. Todos los días de 4:00 p.m. a 11:00 p.m. en El Morro, Lechería.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1558324190-c940eb141401?w=1200&q=75&auto=format&fit=crop">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('ark-carga')) document.documentElement.classList.add('sin-carga'); } catch (e) {}
+  </script>
+  <style>html.cargando, html.cargando body { overflow: hidden; }</style>
+  <script>
+    /* Mientras se ve la pantalla de carga, la página no se mueve: arranca arriba y se suelta al terminar. */
+    (function (d) {
+      if (!d.classList.contains("js") || d.classList.contains("sin-carga")) return;
+      d.classList.add("cargando");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      function no(e) { if (d.classList.contains("cargando")) e.preventDefault(); }
+      addEventListener("wheel", no, { passive: false });
+      addEventListener("touchmove", no, { passive: false });
+      addEventListener("keydown", function (e) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) no(e); });
+      window.soltarCarga = function () { d.classList.remove("cargando"); };
+      setTimeout(function () { window.soltarCarga(); }, 3500);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["EntertainmentBusiness", "Restaurant"],
+    "name": "Arkadia",
+    "description": "Arcade con comida y bar para toda la familia.",
+    "servesCuisine": ["Pizzas", "Hamburguesas", "Helados", "Cócteles"],
+    "address": { "@type": "PostalAddress", "streetAddress": "El Morro I", "addressLocality": "Lechería", "addressRegion": "Anzoátegui", "postalCode": "6016", "addressCountry": "VE" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 10.1922759, "longitude": -64.6910538 },
+    "openingHours": "Mo-Su 16:00-23:00",
+    "sameAs": ["https://www.instagram.com/arkadia.vzla/"]
+  }
+  </script>
+</head>
+<body>
+
+  <div class="carga" id="carga" aria-hidden="true">
+    <p class="carga__moneda">INSERT COIN</p>
+    <div class="carga__barra"><span id="carga-relleno"></span></div>
+    <p class="carga__num"><span id="carga-num">00</span>%</p>
+  </div>
+
+  <header class="barra" id="barra">
+    <a class="barra__marca" href="#inicio" aria-label="Arkadia, inicio">ARKADIA</a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#juego">Juega</a>
+      <a href="#menu">Menú</a>
+      <a href="#fiestas">Cumpleaños</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <div class="barra__lado">
+      <p class="hud" aria-live="polite"><span class="hud__moneda" aria-hidden="true"></span><span id="hud-monedas">0</span>/5</p>
+      <button class="idioma" type="button" data-idioma translate="no" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
+    <button class="sonido" id="sonido" type="button" aria-pressed="false" aria-label="Activar sonido">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2l3-3v10L3 8H1z" fill="currentColor"/><path class="sonido__onda" d="M8 3.5c1 .8 1.5 1.6 1.5 2.5S9 7.7 8 8.5M9.5 1.5c1.6 1.2 2.3 2.8 2.3 4.5s-.7 3.3-2.3 4.5" stroke="currentColor" fill="none" stroke-width="1.2"/><path class="sonido__x" d="M8 4l3.5 4M11.5 4L8 8" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <a class="boton boton--verde barra__cta" href="#fiestas">Reservar</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <canvas class="portada__puntos" id="puntos" aria-hidden="true"></canvas>
+      <div class="portada__contenido">
+        <p class="estado" id="estado"><span class="estado__luz" aria-hidden="true"></span><span id="estado-texto">Todos los días de 4:00 p.m. a 11:00 p.m.</span></p>
+        <h1 id="titulo" class="portada__titulo">
+          <span class="portada__marca" data-texto="ARKADIA">ARKADIA</span>
+          <span class="portada__lema">Juega. Come. Repite.</span>
+        </h1>
+        <p class="portada__bajada">Arcade, comida y bar para toda la familia en <strong>El Morro, Lechería</strong>. Máquinas para todas las edades, pizzas, hamburguesas, milkshakes y cócteles bajo el mismo techo.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--verde" href="#juego">Jugar ahora</a>
+          <a class="boton boton--borde" href="#menu">Ver el menú</a>
+        </div>
+        <p class="portada__pista">Hay <strong>5 monedas</strong> escondidas en esta página. ¿Las encuentras? <button class="moneda" data-moneda="1" type="button" aria-label="Moneda escondida 1"></button></p>
+      </div>
+    </section>
+
+    <!-- ELIGE TU MODO -->
+    <section class="modos" id="modos" aria-labelledby="modos-titulo">
+      <h2 id="modos-titulo" class="titulo">Elige tu modo</h2>
+      <p class="modos__ayuda" aria-hidden="true">Pasa el cursor o toca una tarjeta</p>
+      <ul class="modos__lista">
+        <li><a class="modo" href="#juego" data-color="cian">
+          <span class="modo__p1" aria-hidden="true">P1</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1558324190-c940eb141401?w=700&q=70&auto=format&fit=crop&h=900" alt="Pasillo de máquinas de arcade iluminadas con luces de neón">
+          <span class="modo__nombre">Juega</span>
+          <span class="modo__stats" aria-hidden="true"><span>Diversión</span><i style="--v:5"></i><span>Adrenalina</span><i style="--v:4"></i></span>
+        </a></li>
+        <li><a class="modo" href="#menu" data-tab="comida" data-color="verde">
+          <span class="modo__p1" aria-hidden="true">P1</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1777891257674-36c5532e6654?w=700&q=70&auto=format&fit=crop&h=900" alt="Pizza de pepperoni entera sobre fondo oscuro">
+          <span class="modo__nombre">Come</span>
+          <span class="modo__stats" aria-hidden="true"><span>Sabor</span><i style="--v:5"></i><span>Para compartir</span><i style="--v:5"></i></span>
+        </a></li>
+        <li><a class="modo" href="#menu" data-tab="dulce" data-color="rosa">
+          <span class="modo__p1" aria-hidden="true">P1</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700&q=70&auto=format&fit=crop&h=900" alt="Milkshake de galleta con crema y chocolate">
+          <span class="modo__nombre">Endulza</span>
+          <span class="modo__stats" aria-hidden="true"><span>Dulzura</span><i style="--v:5"></i><span>Antojo</span><i style="--v:5"></i></span>
+        </a></li>
+        <li><a class="modo" href="#menu" data-tab="bar" data-color="morado">
+          <span class="modo__p1" aria-hidden="true">P1</span>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1671118718666-54ef852a769a?w=700&q=70&auto=format&fit=crop&h=900" alt="Tres cócteles de colores en la barra">
+          <span class="modo__nombre">Brinda</span>
+          <span class="modo__stats" aria-hidden="true"><span>Noche</span><i style="--v:4"></i><span>Solo +18</span><i style="--v:5"></i></span>
+        </a></li>
+      </ul>
+    </section>
+
+    <!-- MINIJUEGO -->
+    <section class="juego" id="juego" aria-labelledby="juego-titulo">
+      <div class="juego__texto">
+        <h2 id="juego-titulo" class="titulo">Calienta los dedos</h2>
+        <p>Atrapa la comida que cae y esquiva a los fantasmas. Tienes 30 segundos y 3 vidas. Si te gusta esto, imagina la sala completa.</p>
+        <ul class="juego__reglas">
+          <li><span class="spr" data-spr="pizza" aria-hidden="true"></span> Comida: +10</li>
+          <li><span class="spr" data-spr="moneda" aria-hidden="true"></span> Moneda: +25</li>
+          <li><span class="spr" data-spr="fantasma" aria-hidden="true"></span> Fantasma: pierdes una vida</li>
+        </ul>
+        <p class="juego__controles">Mueve con el mouse, con el dedo o con las flechas ← →.</p>
+        <p class="juego__record">Tu récord: <strong id="record">0</strong></p>
+      </div>
+      <div class="pantalla" id="pantalla">
+        <canvas id="lienzo" width="480" height="600" aria-label="Minijuego: atrapa la comida que cae"></canvas>
+        <div class="pantalla__hud" aria-hidden="true"><span id="j-puntos">000</span><span id="j-vidas"></span><span id="j-tiempo">30</span></div>
+        <div class="pantalla__capa" id="capa">
+          <p class="pantalla__titulo" id="capa-titulo">ATRAPA EL COMBO</p>
+          <p class="pantalla__sub" id="capa-sub">¿Listo, jugador 1?</p>
+          <button class="boton boton--verde" id="jugar" type="button">PRESS START</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA SALA -->
+    <section class="sala" aria-labelledby="sala-titulo">
+      <div class="sala__cinta" aria-hidden="true">
+        <div class="sala__pista">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1700085663927-d223c604fb57?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1636070759654-5c93bbca2862?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1700085663931-a8886b1d4725?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1700085664099-f72e833d14b1?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1700085663927-d223c604fb57?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1636070759654-5c93bbca2862?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1700085663931-a8886b1d4725?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1700085664099-f72e833d14b1?w=800&q=68&auto=format&fit=crop&h=560" alt="">
+        </div>
+      </div>
+      <div class="sala__texto">
+        <h2 id="sala-titulo" class="titulo">Un arcade para toda la familia</h2>
+        <p>Retos entre amigos, premios para los más pequeños y un bar para los grandes. Ven a jugar después del colegio, del trabajo o un domingo en familia.</p>
+      </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section class="menu" id="menu" aria-labelledby="menu-titulo">
+      <div class="menu__cabeza">
+        <h2 id="menu-titulo" class="titulo">Selecciona tu nivel <button class="moneda" data-moneda="2" type="button" aria-label="Moneda escondida 2"></button></h2>
+        <p class="menu__nota">Precios del menú 2025 en dólares, con IVA incluido.</p>
+      </div>
+      <div class="niveles" role="tablist" aria-label="Partes del menú">
+        <button role="tab" id="t-comida" aria-controls="n-comida" aria-selected="true" data-tab="comida">Comida</button>
+        <button role="tab" id="t-dulce" aria-controls="n-dulce" aria-selected="false" tabindex="-1" data-tab="dulce">Helados y cafés</button>
+        <button role="tab" id="t-bebidas" aria-controls="n-bebidas" aria-selected="false" tabindex="-1" data-tab="bebidas">Bebidas</button>
+        <button role="tab" id="t-bar" aria-controls="n-bar" aria-selected="false" tabindex="-1" data-tab="bar">Bar +18</button>
+      </div>
+
+      <div class="nivel" id="n-comida" role="tabpanel" aria-labelledby="t-comida">
+        <figure class="nivel__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=900&q=70&auto=format&fit=crop&h=1100" alt="Alitas de pollo con salsa"></figure>
+        <div class="nivel__grupos">
+          <div class="grupo grupo--estrella">
+            <h3>Para el equipo</h3>
+            <ul>
+              <li><span>Arkadia Sampler</span><b>$28,99</b><small>Alitas BBQ, tenders, dedos de mozzarella, papas pork, aros de cebolla, nachos con queso, quesadilla, tequeños, mini ensalada César, cubos de carne con tocino, salchicha y tres salsas de la casa.</small></li>
+              <li><span>Fajitas mixtas</span><b>$15,07</b><small>Tortillas, carne y pollo salteados con vegetales, guacamole, pico de gallo, queso y crema agria.</small></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Hamburguesas <em>con papas</em></h3>
+            <ul>
+              <li><span>Cheese Burger</span><b>$9,27</b><small>150 g de carne, tocineta, salsa cheddar y mayocasa.</small></li>
+              <li><span>Crispy Chicken</span><b>$9,27</b><small>Pollo crispy, mayocasa, pepinillos y coleslaw.</small></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Pizzas <em>10" / 14"</em></h3>
+            <ul>
+              <li><span>Margarita</span><b>$6,95 / $9,27</b><small>Salsa pomodoro, mozzarella y albahaca fresca.</small></li>
+              <li><span>Pepperoni</span><b>$9,27 / $11,59</b><small>Salsa pomodoro, mozzarella y pepperoni.</small></li>
+              <li><span>Vegetariana</span><b>$8,69 / $11,59</b><small>Mozzarella, maíz, berenjena asada, calabacín, pimentón, cebolla y aceitunas negras.</small></li>
+              <li><span>Primavera</span><b>$9,27 / $11,59</b><small>Salsa pomodoro, mozzarella, maíz y tocineta.</small></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Para picar</h3>
+            <ul>
+              <li><span>Papas fritas</span><b>$4,05</b><small>Ración de 300 g.</small></li>
+              <li><span>Tequeños de mozzarella</span><b>$7,53</b><small>8 unidades.</small></li>
+              <li><span>Nachos queso + carne</span><b>$8,11</b><small>Queso fundido, carne, crema agria, jalapeño y guacamole.</small></li>
+              <li><span>Papas pork</span><b>$8,11</b><small>Queso fundido, pulled pork, cebollín, maíz y salsa BBQ.</small></li>
+              <li><span>Tenders de pollo</span><b>$8,11</b><small>Con papas fritas.</small></li>
+              <li><span>Alitas BBQ</span><b>$9,27</b><small>Con papas fritas.</small></li>
+              <li><span>Club house</span><b>$9,27</b><small>Sándwich triple con pollo a la plancha y papas fritas.</small></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Pastas, aves y ensaladas</h3>
+            <ul>
+              <li><span>Pesto, alfredo o boloña</span><b>$6,95</b><small>Penne o linguini.</small></li>
+              <li><span>Carbonara o amatriciana</span><b>$8,11</b><small>Penne o linguini.</small></li>
+              <li><span>Pechuga a la plancha</span><b>$9,27</b><small>Con dos contornos.</small></li>
+              <li><span>Milanesa a la parmigiana</span><b>$11,59</b><small>Con dos contornos.</small></li>
+              <li><span>Ensalada César clásica</span><b>$5,22</b></li>
+              <li><span>Ensalada César con pollo</span><b>$7,48</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="nivel" id="n-dulce" role="tabpanel" aria-labelledby="t-dulce" hidden>
+        <figure class="nivel__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1594488506255-a8bbfdeedbaf?w=900&q=70&auto=format&fit=crop&h=1100" alt="Milkshake de chocolate con galletas"></figure>
+        <div class="nivel__grupos">
+          <div class="grupo grupo--estrella">
+            <h3>Heladería</h3>
+            <ul>
+              <li><span>Milkshakes</span><b>$5,80</b><small>Chocolate, Oreo, brownie, pirulín, maní, flips, fresa, chocofresa, samba o mantecado.</small></li>
+              <li><span>Leg rolls</span><b>$4,64</b><small>El helado de tu preferencia con sirope y topping.</small></li>
+              <li><span>Transformer</span><b>$2,99</b><small>Helado de tu elección, topping y sirope favorito.</small></li>
+              <li><span>Bomber Man</span><b>$2,32</b><small>Barquilla rellena de sirope, helado, topping y sirope.</small></li>
+              <li><span>Contra fudge</span><b>$1,74</b><small>Barquilla cubierta de chocolate.</small></li>
+              <li><span>Barquilla contra</span><b>$0,99</b><small>Chocolate, mantecado o mixta.</small></li>
+              <li><span>Cotufas</span><b>$0,99</b></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Cafés</h3>
+            <ul>
+              <li><span>Espresso</span><b>$0,99</b></li>
+              <li><span>Americano o doppio</span><b>$1,50</b></li>
+              <li><span>Latte, capuccino o macchiato</span><b>$1,99</b></li>
+              <li><span>Afogatto o frapuccino</span><b>$2,50</b></li>
+              <li><span>Latte vainilla o mocaccino</span><b>$2,99</b></li>
+              <li><span>Caramelatte o nutelíssimo</span><b>$3,50</b></li>
+              <li><span>Ice coffee</span><b>$3,50</b><small>Chocolate, caramelo u Oreo.</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="nivel" id="n-bebidas" role="tabpanel" aria-labelledby="t-bebidas" hidden>
+        <figure class="nivel__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=900&q=70&auto=format&fit=crop&h=1100" alt="Batido de fresa en vaso"></figure>
+        <div class="nivel__grupos">
+          <div class="grupo grupo--estrella">
+            <h3>Tragos kids</h3>
+            <ul>
+              <li><span>Transformer</span><b>$2,32</b><small>Limón, granadina, azúcar azul y hierbabuena.</small></li>
+              <li><span>Aliens</span><b>$2,32</b><small>Jugo de parchita, azúcar azul y limón.</small></li>
+              <li><span>Peach Princess</span><b>$2,90</b><small>Durazno, leche condensada y zumo de parchita.</small></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Jugos y bebidas</h3>
+            <ul>
+              <li><span>Fresa, piña o parchita</span><b>$2,90</b></li>
+              <li><span>Parchita con hierbabuena</span><b>$3,30</b></li>
+              <li><span>Limonada con hierbabuena</span><b>$3,30</b></li>
+              <li><span>Refresco</span><b>$2,31</b></li>
+              <li><span>Nestea o agua</span><b>$1,74</b></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Infusiones</h3>
+            <ul>
+              <li><span>Calientes</span><b>$1,50</b><small>Té negro, verde, manzanilla, frutos rojos, canela cítrica, flor de Jamaica o frutos del bosque.</small></li>
+              <li><span>Frías</span><b>$3,00</b><small>Con doble té, para un sabor más concentrado.</small></li>
+              <li><span>Especiales</span><b>$4,50</b><small>Divine, Sunset, Moscow Tea o Nebulosa.</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="nivel" id="n-bar" role="tabpanel" aria-labelledby="t-bar" hidden>
+        <figure class="nivel__foto"><img loading="lazy" src="https://images.unsplash.com/photo-1749314374163-185677265d63?w=900&q=70&auto=format&fit=crop&h=1100" alt="Cóctel rojo en copa"></figure>
+        <div class="nivel__grupos">
+          <div class="grupo grupo--estrella">
+            <h3>Cócteles de la casa</h3>
+            <ul>
+              <li><span>Nebulosa explosiva</span><b>$4,50</b></li>
+              <li><span>Limonada eléctrica</span><b>$4,06</b><small>Ron blanco, azul de curaçao, parchita, limón y leche condensada.</small></li>
+              <li><span>Bombón</span><b>$4,64</b><small>Helado de mantecado, ron, licor de café, ponche crema y chocolate.</small></li>
+              <li><span>Dama de rosa</span><b>$4,06</b><small>Fresa, leche condensada, vodka, ponche crema y granadina.</small></li>
+              <li><span>Margarita del sol</span><b>$4,06</b><small>Vodka de mandarina, ron dorado, licor de coco, naranja y parchita.</small></li>
+              <li><span>Bob Marley</span><b>$4,06</b><small>Ron blanco, piña, curaçao, licor de coco y granadina.</small></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Clásicos</h3>
+            <ul>
+              <li><span>Cuba libre, margarita o mojito</span><b>$4,06</b></li>
+              <li><span>Sex on the beach o tequila sunrise</span><b>$4,06</b></li>
+              <li><span>Piña colada o cosmopolitan</span><b>$4,64</b></li>
+              <li><span>Aperol spritz</span><b>$5,80</b></li>
+              <li><span>Michelada</span><b>$2,09</b></li>
+            </ul>
+          </div>
+          <div class="grupo">
+            <h3>Cervezas y tragos</h3>
+            <ul>
+              <li><span>Polar Light o Pilsen</span><b>$0,99</b></li>
+              <li><span>Solera azul o verde</span><b>$1,73</b></li>
+              <li><span>Shot de tequila</span><b>$2,32</b></li>
+              <li><span>Ron o whisky (trago)</span><b>desde $4,64</b></li>
+            </ul>
+            <p class="grupo__nota">También hay botellas de ron, whisky, vino y espumantes. Pregunta en la barra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIESTAS -->
+    <section class="fiestas" id="fiestas" aria-labelledby="fiestas-titulo">
+      <div class="fiestas__texto">
+        <h2 id="fiestas-titulo" class="titulo">Cumpleaños en modo <span class="resalte">épico</span> <button class="moneda" data-moneda="3" type="button" aria-label="Moneda escondida 3"></button></h2>
+        <p>Juegos, comida y torta en un solo lugar. Cuéntanos qué quieres celebrar y te escribimos con las opciones.</p>
+        <form class="formulario" id="formulario">
+          <fieldset class="opciones">
+            <legend>¿Qué celebras?</legend>
+            <label><input type="radio" name="ocasion" value="Cumpleaños infantil" checked><span>Cumpleaños infantil</span></label>
+            <label><input type="radio" name="ocasion" value="Cumpleaños de adulto"><span>Cumpleaños de adulto</span></label>
+            <label><input type="radio" name="ocasion" value="Salida con amigos"><span>Salida con amigos</span></label>
+            <label><input type="radio" name="ocasion" value="Evento de empresa"><span>Evento de empresa</span></label>
+          </fieldset>
+          <div class="formulario__fila">
+            <label>Fecha <input type="date" name="fecha" required></label>
+            <label>Invitados
+              <span class="contador">
+                <button type="button" data-paso="-1" aria-label="Menos invitados">−</button>
+                <input type="number" name="invitados" min="1" max="200" value="10" inputmode="numeric">
+                <button type="button" data-paso="1" aria-label="Más invitados">+</button>
+              </span>
+            </label>
+          </div>
+          <button class="boton boton--verde formulario__enviar" type="submit">Enviar solicitud</button>
+          <p class="formulario__nota" id="formulario-nota" aria-live="polite"></p>
+        </form>
+      </div>
+      <figure class="fiestas__foto">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1585676264910-f3b939b562d0?w=1000&q=70&auto=format&fit=crop&h=1200" alt="Grupo de personas jugando en máquinas de arcade">
+      </figure>
+    </section>
+
+    <!-- VISÍTANOS -->
+    <section class="visita" id="visitanos" aria-labelledby="visita-titulo">
+      <h2 id="visita-titulo" class="titulo">Nivel final: <span class="resalte">ven a jugar</span> <button class="moneda" data-moneda="4" type="button" aria-label="Moneda escondida 4"></button></h2>
+      <div class="visita__rejilla">
+        <dl class="visita__datos">
+          <div><dt>Dónde</dt><dd>El Morro I, Lechería, Anzoátegui</dd></div>
+          <div><dt>Horario</dt><dd>Todos los días de 4:00 p.m. a 11:00 p.m.</dd></div>
+          <div><dt>Para quién</dt><dd>Toda la familia. El bar es solo para mayores de 18.</dd></div>
+          <div class="visita__acciones">
+            <a class="boton boton--verde" href="https://www.google.com/maps/dir/?api=1&destination=10.1922759,-64.6910538" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="boton boton--borde" href="https://www.instagram.com/arkadia.vzla/" target="_blank" rel="noopener">@arkadia.vzla</a>
+          </div>
+        </dl>
+        <div class="mapa">
+          <iframe title="Mapa de Arkadia en El Morro, Lechería" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=10.1922759,-64.6910538&z=16&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+    <!-- RESEÑAS EN GOOGLE -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <p class="resenas__ante">Reseñas en Google</p>
+      <h2 id="resenas-titulo" class="titulo">¿Ya nos visitaste?</h2>
+      <p class="resenas__texto">Cuéntale a otros cómo te fue. Tu reseña en Google Maps nos ayuda muchísimo y ayuda a otros a encontrarnos.</p>
+      <div class="resenas__estrellas" role="group" aria-label="Califícanos en Google Maps">
+        <a href="https://search.google.com/local/writereview?placeid=ChIJn5-YXspzLYwRI83HfiIyCJE" target="_blank" rel="noopener" aria-label="5 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJn5-YXspzLYwRI83HfiIyCJE" target="_blank" rel="noopener" aria-label="4 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJn5-YXspzLYwRI83HfiIyCJE" target="_blank" rel="noopener" aria-label="3 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJn5-YXspzLYwRI83HfiIyCJE" target="_blank" rel="noopener" aria-label="2 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJn5-YXspzLYwRI83HfiIyCJE" target="_blank" rel="noopener" aria-label="1 estrella">★</a>
+      </div>
+      <a class="boton boton--verde" href="https://search.google.com/local/writereview?placeid=ChIJn5-YXspzLYwRI83HfiIyCJE" target="_blank" rel="noopener">Escribir una reseña</a>
+      <p class="resenas__ayuda">Se abre Google Maps. Solo necesitas tu cuenta de Google.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__marca">ARKADIA</p>
+    <p>Arcade, comida y bar en El Morro, Lechería. <button class="moneda moneda--pie" data-moneda="5" type="button" aria-label="Moneda escondida 5"></button></p>
+    <p class="pie__demo">Demo preparada por <a href="https://wa.me/584121881538" target="_blank" rel="noopener">Shaply</a>. Las fotos son de ejemplo (Unsplash, licencia libre) y se cambian por las del local. Precios tomados del menú 2025.</p>
+  </footer>
+
+  <div class="logro" id="logro" role="status" hidden>
+    <p class="logro__titulo">¡LOGRO DESBLOQUEADO!</p>
+    <p>Encontraste las 5 monedas de Arkadia.</p>
+    <button class="boton boton--verde" id="logro-cerrar" type="button">Seguir jugando</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/en.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/juego.js" defer></script>
+</body>
+</html>

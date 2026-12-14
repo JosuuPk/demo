@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tentaciones y Pecados · Hamburguesas y sushi en Lechería</title>
+  <meta name="description" content="Hamburguesas y sushi en Lechería, Anzoátegui. Pide en línea con delivery o pasa a buscarlo, y celebra tu cumpleaños con nosotros.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f0b0a">
+  <meta property="og:title" content="Tentaciones y Pecados · Hamburguesas y sushi en Lechería">
+  <meta property="og:description" content="¿Tentación o pecado? Hamburguesas y sushi en Lechería, con pedidos en línea.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1200&q=75&auto=format&fit=crop">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('typ-carga')) document.documentElement.classList.add('sin-carga'); } catch (e) {}
+  </script>
+  <style>html.cargando, html.cargando body { overflow: hidden; }</style>
+  <script>
+    /* Mientras se ve la pantalla de carga, la página no se mueve: arranca arriba y se suelta al terminar. */
+    (function (d) {
+      if (!d.classList.contains("js") || d.classList.contains("sin-carga")) return;
+      d.classList.add("cargando");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      function no(e) { if (d.classList.contains("cargando")) e.preventDefault(); }
+      addEventListener("wheel", no, { passive: false });
+      addEventListener("touchmove", no, { passive: false });
+      addEventListener("keydown", function (e) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) no(e); });
+      window.soltarCarga = function () { d.classList.remove("cargando"); };
+      setTimeout(function () { window.soltarCarga(); }, 3500);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Tentaciones y Pecados",
+    "servesCuisine": ["Hamburguesas", "Sushi"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Lechería", "addressRegion": "Anzoátegui", "addressCountry": "VE" },
+    "sameAs": ["https://www.instagram.com/tentacionesypecadoslecheria/"],
+    "acceptsReservations": true
+  }
+  </script>
+</head>
+<body>
+
+  <div class="carga" id="carga" aria-hidden="true">
+    <p class="carga__marca">Tentaciones <span class="carga__y">y</span> Pecados</p>
+  </div>
+
+  <header class="barra" id="barra">
+    <a class="barra__marca" href="#inicio">Tentaciones <em>y</em> Pecados</a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#menu">Menú</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#celebra">Celebra</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <button class="idioma" type="button" data-idioma translate="no" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
+    <a class="boton boton--claro barra__pedir" data-pedir data-medir="pedir" data-seccion="barra" href="#menu">Pedir ahora</a>
+  </header>
+
+  <main>
+    <!-- PORTADA: dos mitades, la línea sigue al mouse (o se desliza con el dedo) -->
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <div class="portada__escena" id="escena" style="--corte:50%">
+        <figure class="mitad mitad--tentacion">
+          <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=75&auto=format&fit=crop"
+               srcset="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=75&auto=format&fit=crop 1600w"
+               sizes="100vw" alt="Hamburguesa doble con queso derretido sobre fondo oscuro" fetchpriority="high">
+        </figure>
+        <figure class="mitad mitad--pecado">
+          <img src="https://images.unsplash.com/photo-1761314025679-1bc4e2f6f7fe?w=1600&q=75&auto=format&fit=crop"
+               srcset="https://images.unsplash.com/photo-1761314025679-1bc4e2f6f7fe?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1761314025679-1bc4e2f6f7fe?w=1600&q=75&auto=format&fit=crop 1600w"
+               sizes="100vw" alt="Rolls de sushi flambeados con fuego" fetchpriority="high">
+        </figure>
+        <div class="portada__linea" aria-hidden="true"><span>↔</span></div>
+      </div>
+
+      <div class="portada__texto">
+        <h1 id="titulo" class="portada__titulo">
+          <span class="palabra palabra--t">Tentación</span>
+          <span class="portada__o">o</span>
+          <span class="palabra palabra--p">pecado</span>
+        </h1>
+        <p class="portada__bajada">Hamburguesas y sushi en <strong>Lechería</strong>. Pide en línea, pasa a buscarlo o ven a comer con nosotros.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--fuego" data-pedir data-medir="pedir" data-seccion="portada" href="#menu">Pedir ahora</a>
+          <a class="boton boton--borde" href="#menu">Ver el menú</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ: dos lados, cambia el color de la sección -->
+    <section class="menu" id="menu" data-lado="t" aria-labelledby="menu-titulo">
+      <div class="menu__cabeza">
+        <h2 id="menu-titulo" class="titulo-seccion">Lo que más se pide</h2>
+        <div class="selector" role="tablist" aria-label="Elige tu antojo">
+          <button role="tab" id="tab-t" aria-controls="panel-t" aria-selected="true" data-lado="t">Hamburguesas</button>
+          <button role="tab" id="tab-p" aria-controls="panel-p" aria-selected="false" data-lado="p" tabindex="-1">Sushi</button>
+          <span class="selector__fondo" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="menu__panel" id="panel-t" role="tabpanel" aria-labelledby="tab-t">
+        <article class="plato">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=900&q=72&auto=format&fit=crop&h=1100" alt="Hamburguesa con queso, lechuga y tomate sobre fondo negro">
+          <div class="plato__info">
+            <h3>La Tentación</h3>
+            <p>Doble carne, cheddar derretido y salsa de la casa en pan brioche.</p>
+            <a class="plato__pedir" data-pedir data-medir="pedir" data-seccion="menu" data-producto="La Tentación" href="#">Pedir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="plato">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=900&q=72&auto=format&fit=crop&h=1100" alt="Hamburguesa completa con vegetales frescos">
+          <div class="plato__info">
+            <h3>La Completa</h3>
+            <p>Carne a la parrilla, tocineta, cebolla morada y vegetales frescos.</p>
+            <a class="plato__pedir" data-pedir data-medir="pedir" data-seccion="menu" data-producto="La Completa" href="#">Pedir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="plato">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=900&q=72&auto=format&fit=crop&h=1100" alt="Hamburguesa con papas fritas">
+          <div class="plato__info">
+            <h3>Combo con papas</h3>
+            <p>Tu hamburguesa favorita con papas crujientes y bebida.</p>
+            <a class="plato__pedir" data-pedir data-medir="pedir" data-seccion="menu" data-producto="Combo con papas" href="#">Pedir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu__panel" id="panel-p" role="tabpanel" aria-labelledby="tab-p" hidden>
+        <article class="plato">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1761314026068-f07ec1ce6e2b?w=900&q=72&auto=format&fit=crop&h=1100" alt="Roll de sushi con aguacate y palillos sobre fondo oscuro">
+          <div class="plato__info">
+            <h3>El Pecado</h3>
+            <p>Roll flambeado con salmón, queso crema y salsa de la casa.</p>
+            <a class="plato__pedir" data-pedir data-medir="pedir" data-seccion="menu" data-producto="El Pecado" href="#">Pedir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="plato">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1730900737644-e146f78db8e7?w=900&q=72&auto=format&fit=crop&h=1100" alt="Roll de sushi tomado con palillos">
+          <div class="plato__info">
+            <h3>Roll de la casa</h3>
+            <p>Salmón, aguacate y pepino, envuelto en ajonjolí.</p>
+            <a class="plato__pedir" data-pedir data-medir="pedir" data-seccion="menu" data-producto="Roll de la casa" href="#">Pedir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="plato">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=900&q=72&auto=format&fit=crop&h=1100" alt="Variedad de sushi en plato negro">
+          <div class="plato__info">
+            <h3>Tabla para compartir</h3>
+            <p>Una selección de rolls y nigiris para dos o más.</p>
+            <a class="plato__pedir" data-pedir data-medir="pedir" data-seccion="menu" data-producto="Tabla para compartir" href="#">Pedir <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <p class="menu__nota">El menú completo, con precios en dólares y bolívares, está en nuestra tienda en línea.
+        <a data-pedir data-medir="pedir" data-seccion="menu-nota" href="#">Ver menú completo →</a></p>
+    </section>
+
+    <!-- CÓMO PEDIR -->
+    <section class="pasos" id="como-pedir" aria-labelledby="pasos-titulo">
+      <h2 id="pasos-titulo" class="titulo-seccion">Pedir es así de fácil</h2>
+      <ol class="pasos__lista">
+        <li><span class="pasos__num">1</span><h3>Elige tu antojo</h3><p>Hamburguesa, sushi o los dos. Aquí no se juzga.</p></li>
+        <li><span class="pasos__num">2</span><h3>Pide en línea</h3><p>Arma tu pedido en nuestro menú en línea y paga como prefieras.</p></li>
+        <li><span class="pasos__num">3</span><h3>Disfrútalo</h3><p>Te lo llevamos a tu casa en Lechería o pasas a buscarlo.</p></li>
+      </ol>
+      <a class="boton boton--fuego" data-pedir data-medir="pedir" data-seccion="pasos" href="#menu">Empezar mi pedido</a>
+    </section>
+
+    <!-- CELEBRA -->
+    <section class="celebra" id="celebra" aria-labelledby="celebra-titulo">
+      <figure class="celebra__foto">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=1400&q=72&auto=format&fit=crop" alt="Bandeja grande con variedad de sushi para compartir">
+      </figure>
+      <div class="celebra__texto">
+        <h2 id="celebra-titulo" class="titulo-seccion">Celebra con un <em>pecado</em></h2>
+        <p>Cumpleaños, reuniones con amigos o el almuerzo de la oficina. Cuéntanos qué tienes en mente y te armamos el pedido o te guardamos la mesa.</p>
+        <form class="reserva" id="reserva">
+          <label>Ocasión
+            <select name="ocasion">
+              <option>Cumpleaños</option>
+              <option>Reunión con amigos</option>
+              <option>Pedido para la oficina</option>
+              <option>Otra</option>
+            </select>
+          </label>
+          <label>Fecha <input type="date" name="fecha" required></label>
+          <label>Personas <input type="number" name="personas" min="1" max="60" value="4" required></label>
+          <button class="boton boton--fuego" type="submit" data-medir="reserva" data-seccion="celebra">Enviar solicitud</button>
+          <p class="reserva__nota" id="reserva-nota" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISÍTANOS -->
+    <section class="visita" id="visitanos" aria-labelledby="visita-titulo">
+      <h2 id="visita-titulo" class="titulo-seccion">Te esperamos en Lechería</h2>
+      <div class="visita__datos">
+        <div>
+          <h3>Dónde</h3>
+          <p data-direccion>Lechería, Anzoátegui</p>
+          <a class="enlace" data-mapa data-medir="mapa" href="https://www.google.com/maps/search/?api=1&query=Tentaciones+y+Pecados+Lecher%C3%ADa" target="_blank" rel="noopener">Cómo llegar →</a>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <p>Promos y antojos nuevos, primero en Instagram.</p>
+          <a class="enlace" data-instagram data-medir="instagram" href="https://www.instagram.com/tentacionesypecadoslecheria/" target="_blank" rel="noopener">@tentacionesypecadoslecheria →</a>
+        </div>
+        <div>
+          <h3>Pide en línea</h3>
+          <p>Delivery o retiro en el local.</p>
+          <a class="enlace" data-pedir data-medir="pedir" data-seccion="visita" href="#menu">Abrir el menú →</a>
+        </div>
+      </div>
+    </section>
+    <!-- RESEÑAS EN GOOGLE -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <p class="resenas__ante">Reseñas en Google</p>
+      <h2 id="resenas-titulo" class="titulo-seccion">¿Ya nos visitaste?</h2>
+      <p class="resenas__texto">Cuéntale a otros cómo te fue. Tu reseña en Google Maps nos ayuda muchísimo y ayuda a otros a encontrarnos.</p>
+      <div class="resenas__estrellas" role="group" aria-label="Califícanos en Google Maps">
+        <a href="https://search.google.com/local/writereview?placeid=ChIJyxbcJ2BzLYwRd7U8KDe6msk" target="_blank" rel="noopener" aria-label="5 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJyxbcJ2BzLYwRd7U8KDe6msk" target="_blank" rel="noopener" aria-label="4 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJyxbcJ2BzLYwRd7U8KDe6msk" target="_blank" rel="noopener" aria-label="3 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJyxbcJ2BzLYwRd7U8KDe6msk" target="_blank" rel="noopener" aria-label="2 estrellas">★</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJyxbcJ2BzLYwRd7U8KDe6msk" target="_blank" rel="noopener" aria-label="1 estrella">★</a>
+      </div>
+      <a class="boton boton--fuego" href="https://search.google.com/local/writereview?placeid=ChIJyxbcJ2BzLYwRd7U8KDe6msk" target="_blank" rel="noopener">Escribir una reseña</a>
+      <p class="resenas__ayuda">Se abre Google Maps. Solo necesitas tu cuenta de Google.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__marca">Tentaciones <em>y</em> Pecados</p>
+    <p>Hamburguesas y sushi en Lechería, Anzoátegui.</p>
+    <p class="pie__demo">Demo preparada por <a href="https://wa.me/584121881538" target="_blank" rel="noopener">Shaply</a>. Las fotos son de ejemplo (Unsplash, licencia libre) y se cambian por las del local. · <a href="politica-de-privacidad.html">Privacidad</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/en.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
