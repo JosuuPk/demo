@@ -309,6 +309,13 @@
         { id: "cumanagoto", nombre: "Cumanagoto", whatsapp: "584120410991" }
       ],
       entregas: ["retiro", "local", "delivery"],
+      zonas: [ /* Zonas y precios de ejemplo: se cambian por los reales del negocio */
+        { nombre: "Centro, Boyacá, Av. 5 de Julio", usd: 2 },
+        { nombre: "Nueva Barcelona, Mesones, Cumanagoto", usd: 2.5 },
+        { nombre: "El Viñedo, Colinas del Neverí, Av. Intercomunal", usd: 3 },
+        { nombre: "Lechería", usd: 4 },
+        { nombre: "Puerto La Cruz", usd: 5 }
+      ],
       pagos: [
         { id: "pagomovil", nombre: "Pago móvil (Bs, tasa BCV)", nombreEN: "Pago móvil (bolivars, BCV rate)", bs: true, ref: true,
           datos: [["Banco", "Banco del negocio (0000)"], ["Teléfono", "0424-000 0000"], ["RIF", "J-00000000-0"]] },
@@ -320,6 +327,16 @@
       abrir: "[data-carrito]",
       contador: "#contador",
       menu: "#menu",
+      tema: "comanda",
+      lateral: true,
+      adorno: '<span class="sello-comanda">Comanda</span>',
+      iconos: { productos: "", pago: "", info: "", retiro: "🥡", local: "🍽️", delivery: "🛵", zona: "" },
+      textos: {
+        titulo1: ["Tu comanda", "Your order ticket"], titulo2: ["¿A nombre de quién va?", "Who's it for?"], titulo3: ["¡Comanda lista!", "Order ready!"],
+        paso1: ["Comanda", "Order"], paso2: ["Datos", "Details"],
+        productos: ["Lo que pediste", "What you ordered"], entrega_retiro: ["Para llevar", "Takeaway"], entrega_local: ["Comer aquí", "Eat here"],
+        zona: ["¿Hasta dónde lo llevamos?", "Where do we deliver?"], enviar: ["Mandar la comanda", "Send the order"]
+      },
       ejemplo: true
     };
   </script>

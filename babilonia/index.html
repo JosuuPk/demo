@@ -266,6 +266,13 @@
       clave: "babilonia-carrito",
       sedes: [{ id: "unica", nombre: "El Morro, Lechería", whatsapp: "584148064119" }],
       entregas: ["retiro", "local", "delivery"],
+      zonas: [ /* Zonas y precios de ejemplo: se cambian por los reales del negocio */
+        { nombre: "Casco de Lechería, Av. Principal", usd: 2 },
+        { nombre: "Las Garzas, Av. Américo Vespucio", usd: 2.5 },
+        { nombre: "El Morro I y II, las marinas", usd: 3 },
+        { nombre: "Barcelona: Av. Intercomunal, El Viñedo", usd: 4 },
+        { nombre: "Puerto La Cruz", usd: 5 }
+      ],
       pagos: [
         { id: "pagomovil", nombre: "Pago móvil (Bs, tasa BCV)", nombreEN: "Pago móvil (bolivars, BCV rate)", bs: true, ref: true,
           datos: [["Banco", "Banco del negocio (0000)"], ["Teléfono", "0414-000 0000"], ["RIF", "J-00000000-0"]] },
@@ -277,6 +284,15 @@
       platos: { lista: "#platos li", nombre: "h3", precio: "b", contenedor: "#platos" },
       resumen: "#menu",
       menu: "#menu",
+      tema: "deco",
+      iconos: false,
+      adorno: '<svg viewBox="0 0 120 34" width="120" height="34"><path d="M60 2 74 16 60 30 46 16Z" fill="none" stroke="currentColor"/><path d="M60 9 67 16 60 23 53 16Z" fill="currentColor"/><path d="M2 16h40M78 16h40" stroke="currentColor"/><path d="M30 16 36 10M30 16 36 22M90 16 84 10M90 16 84 22" stroke="currentColor" fill="none"/></svg>',
+      textos: {
+        titulo1: ["Tu selección", "Your selection"], titulo2: ["Entrega y pago", "Delivery & payment"], titulo3: ["Pedido listo", "Order ready"],
+        paso1: ["Selección", "Selection"], paso2: ["Entrega", "Delivery"],
+        productos: ["Del menú", "From the menu"], nota: ["Indicaciones para el chef", "Notes for the chef"],
+        siguiente: ["Continuar", "Continue"], enviar: ["Enviar a Babilonia", "Send to Babilonia"]
+      },
       ejemplo: true
     };
   </script>

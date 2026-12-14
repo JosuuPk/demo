@@ -273,3 +273,45 @@ a { color: inherit; }
 .platos li.con-carrito { grid-template-columns: minmax(0, 1fr) auto auto; }
 .platos li.con-carrito p { grid-column: 1 / 3; }
 .platos li.con-carrito .carrito-sumar { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+
+/* ===== Carrito de Babilonia: negro y oro, marco art déco ===== */
+.carrito.carrito--deco { --carrito-radio: 0; background: radial-gradient(120% 50% at 50% 0%, rgba(217, 176, 76, .14), transparent 60%), #0d0b08; outline: 1px solid rgba(217, 176, 76, .55); outline-offset: -9px; box-shadow: 0 0 0 1px rgba(217, 176, 76, .4), 0 40px 90px rgba(0, 0, 0, .75); }
+.carrito.carrito--deco .carrito__cabeza { position: relative; flex-direction: column; gap: .5rem; padding: 1.9rem 3rem .9rem; text-align: center; color: var(--oro); }
+.carrito.carrito--deco .carrito__adorno { display: block; line-height: 0; }
+.carrito.carrito--deco .carrito__x { position: absolute; top: 1.1rem; right: 1.2rem; margin: 0; color: var(--oro); }
+.carrito.carrito--deco h2 { font: 500 clamp(1.15rem, 3vw, 1.45rem)/1.2 var(--titulo); letter-spacing: .24em; text-transform: uppercase; color: var(--oro-claro); }
+.carrito.carrito--deco .carrito__pasos { counter-reset: paso; max-width: 360px; margin: 0 auto; width: calc(100% - 2.6rem); }
+.carrito.carrito--deco .carrito__pasos li { flex-direction: column; justify-content: center; gap: .2rem; padding: 0; border: 0; font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; text-align: center; }
+.carrito.carrito--deco .carrito__pasos li::before { counter-increment: paso; content: counter(paso, upper-roman); font: 500 1rem/1 var(--titulo); color: rgba(243, 237, 225, .35); }
+.carrito.carrito--deco .carrito__pasos .hecho::before, .carrito.carrito--deco .carrito__pasos .actual::before { color: var(--oro); }
+.carrito.carrito--deco .carrito__pasos .actual { color: var(--oro-claro); }
+.carrito.carrito--deco .carrito__sub, .carrito.carrito--deco .carrito__grupo legend { font: 500 .75rem/1.3 var(--letra); letter-spacing: .22em; text-transform: uppercase; color: var(--oro); }
+.carrito.carrito--deco .carrito__lista li { border-bottom: 1px solid rgba(217, 176, 76, .18); }
+.carrito.carrito--deco .carrito__lista li b { font: 500 1.2rem/1.2 var(--cursiva); }
+.carrito.carrito--deco .carrito__cant { border: 1px solid rgba(217, 176, 76, .55); border-radius: 0; background: none; }
+.carrito.carrito--deco .carrito__cant button { background: none; color: var(--oro); }
+.carrito.carrito--deco .carrito__precio, .carrito.carrito--deco .carrito__zona-precio { color: var(--oro); font-weight: 500; }
+.carrito.carrito--deco .carrito__total { border-top: 1px solid rgba(217, 176, 76, .45); }
+.carrito.carrito--deco .carrito__total > span { font: 500 .9rem/1 var(--titulo); letter-spacing: .25em; text-transform: uppercase; }
+.carrito.carrito--deco .carrito__total b, .carrito.carrito--deco .carrito__resumen b { font-family: var(--titulo); color: var(--oro-claro); }
+.carrito.carrito--deco .carrito__resumen { border: 1px solid rgba(217, 176, 76, .35); background: rgba(217, 176, 76, .06); }
+.carrito.carrito--deco .carrito__opciones { border: 1px solid rgba(217, 176, 76, .45); border-radius: 0; }
+.carrito.carrito--deco .carrito__opciones label + label span { border-left: 1px solid rgba(217, 176, 76, .45); }
+.carrito.carrito--deco .carrito__opciones span { letter-spacing: .06em; }
+.carrito.carrito--deco .carrito__opciones input:checked + span { background: var(--oro); color: var(--negro); }
+.carrito.carrito--deco .carrito__zonas > div { border: 1px solid rgba(217, 176, 76, .35); border-radius: 0; }
+.carrito.carrito--deco .carrito__zonas label { border-radius: 0; }
+.carrito.carrito--deco .carrito__zonas label:has(input:checked) { background: rgba(217, 176, 76, .14); }
+.carrito.carrito--deco .carrito__campo input, .carrito.carrito--deco .carrito__campo textarea { border: 0; border-bottom: 1px solid rgba(217, 176, 76, .45); border-radius: 0; background: transparent; }
+.carrito.carrito--deco .carrito__select { border: 1px solid rgba(217, 176, 76, .55); background-color: #17130d; color: var(--oro-claro); }
+.carrito.carrito--deco .carrito__pago { border: 1px solid rgba(217, 176, 76, .5); background: #16120c; color: var(--crema); }
+.carrito.carrito--deco .carrito__pago-titulo { color: var(--oro); font-weight: 500; letter-spacing: .08em; }
+.carrito.carrito--deco .carrito__pago-titulo em { border-radius: 0; background: var(--oro); color: var(--negro); }
+.carrito.carrito--deco .carrito__pago dl div { border-top-color: rgba(243, 237, 225, .1); }
+.carrito.carrito--deco .carrito__pago dd button { border-color: rgba(217, 176, 76, .6); border-radius: 0; background: none; color: var(--oro); }
+.carrito.carrito--deco .carrito__pie { justify-content: center; border-top: 1px solid rgba(217, 176, 76, .25); }
+.carrito.carrito--deco .carrito__btn { border-radius: 0; font: 500 .8rem/1 var(--letra); letter-spacing: .18em; text-transform: uppercase; }
+.carrito.carrito--deco .carrito__btn--acento, .carrito.carrito--deco .carrito__btn--wa { background: linear-gradient(120deg, #b8923a, #f3dc8f 50%, #b8923a); color: var(--negro); }
+.carrito.carrito--deco .carrito__btn--gris, .carrito.carrito--deco .carrito__btn--borde { background: none; color: var(--oro); box-shadow: inset 0 0 0 1px rgba(217, 176, 76, .5); }
+.carrito.carrito--deco .carrito__fin-icono { border: 1px solid var(--oro); background: none; color: var(--oro); transform: rotate(45deg); border-radius: 0; }
+.carrito.carrito--deco .carrito__fin-icono::first-letter { display: inline-block; }

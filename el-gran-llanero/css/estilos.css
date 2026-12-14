@@ -304,3 +304,44 @@ a { color: inherit; }
   .js .sube { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== Carrito del Llanero: una comanda de papel con renglones ===== */
+.carrito.carrito--comanda { --carrito-radio: 4px; background: repeating-linear-gradient(transparent 0 33px, rgba(29, 90, 160, .12) 33px 34px) 0 92px / 100% 100% no-repeat, #fbf8f1; border-top: 10px solid var(--rojo); }
+.carrito.carrito--comanda .carrito__cabeza { position: relative; margin: 0 1.3rem; padding: 1.2rem 0 .8rem; border-bottom: 2px dashed rgba(27, 27, 29, .3); }
+.carrito.carrito--comanda h2 { color: var(--pizarra); font-size: clamp(1.7rem, 4vw, 2.1rem); }
+.carrito.carrito--comanda .carrito__adorno { display: block; order: 2; margin-left: auto; }
+.carrito.carrito--comanda .carrito__x { order: 3; }
+.sello-comanda { display: inline-block; padding: .2rem .55rem; border: 2.5px solid var(--rojo); border-radius: 4px; color: var(--rojo); font: 400 .8rem/1 var(--titulo); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-7deg); opacity: .85; }
+.carrito.carrito--comanda .carrito__pasos { margin-top: .9rem; }
+.carrito.carrito--comanda .carrito__pasos li { gap: .45rem; padding: 0; border: 0; font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.carrito.carrito--comanda .carrito__pasos li span { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 2px solid currentColor; border-radius: 50%; font: 400 .9rem/1 var(--titulo); }
+.carrito.carrito--comanda .carrito__pasos .hecho span { border-color: var(--rojo); background: var(--rojo); color: #fff; }
+.carrito.carrito--comanda .carrito__pasos .actual { color: var(--rojo); }
+.carrito.carrito--comanda .carrito__pasos .actual span { transform: rotate(-10deg); }
+.carrito.carrito--comanda .carrito__sub { font: 400 1.15rem/1.2 var(--titulo); }
+.carrito.carrito--comanda .carrito__lista li { border-bottom: 1.5px dotted rgba(27, 27, 29, .35); }
+.carrito.carrito--comanda .carrito__cant { background: #fff; border: 2px solid var(--pizarra); border-radius: 4px; }
+.carrito.carrito--comanda .carrito__cant button { background: none; color: var(--pizarra); }
+.carrito.carrito--comanda .carrito__precio, .carrito.carrito--comanda .carrito__zona-precio { color: var(--rojo); font-weight: 800; }
+.carrito.carrito--comanda .carrito__total { border-top: 2px solid var(--pizarra); }
+.carrito.carrito--comanda .carrito__total b { color: var(--rojo); text-decoration: underline 3px double; text-underline-offset: 6px; }
+.carrito.carrito--comanda .carrito__resumen { background: var(--amarillo); color: var(--pizarra); border-radius: 4px; }
+.carrito.carrito--comanda .carrito__resumen b { color: var(--pizarra); }
+.carrito.carrito--comanda .carrito__resumen small { color: rgba(27, 27, 29, .7); }
+.carrito.carrito--comanda .carrito__grupo legend { font: 400 1.1rem/1.2 var(--titulo); }
+.carrito.carrito--comanda .carrito__opciones { border: 2px solid var(--pizarra); border-radius: 4px; }
+.carrito.carrito--comanda .carrito__opciones label + label span { border-left: 2px solid var(--pizarra); }
+.carrito.carrito--comanda .carrito__opciones input:checked + span { background: var(--amarillo); color: var(--pizarra); }
+.carrito.carrito--comanda .carrito__zonas > div { border: 2px solid var(--pizarra); border-radius: 4px; background: #fff; }
+.carrito.carrito--comanda .carrito__zonas label { border-bottom: 1.5px dotted rgba(27, 27, 29, .25); border-radius: 0; }
+.carrito.carrito--comanda .carrito__zonas label:has(input:checked) { background: #fff3b0; }
+.carrito.carrito--comanda .carrito__campo input, .carrito.carrito--comanda .carrito__campo textarea { border: 0; border-bottom: 2px solid var(--pizarra); border-radius: 0; background: transparent; }
+.carrito.carrito--comanda .carrito__select { border-radius: 4px; background-color: var(--pizarra); }
+.carrito.carrito--comanda .carrito__pago { border: 0; border-radius: 2px; background: #fff3b0; transform: rotate(-.6deg); box-shadow: 0 10px 18px -10px rgba(0, 0, 0, .45); }
+.carrito.carrito--comanda .carrito__pago-titulo em { background: var(--rojo); }
+.carrito.carrito--comanda .carrito__pie { border-top: 2px dashed rgba(27, 27, 29, .3); background: #f3ecdc; }
+.carrito.carrito--comanda .carrito__btn { border-radius: 4px; }
+.carrito.carrito--comanda .carrito__btn--acento, .carrito.carrito--comanda .carrito__btn--wa { border: 2px solid var(--pizarra); background: var(--rojo); color: #fff; box-shadow: 3px 3px 0 var(--pizarra); font-family: var(--titulo); font-weight: 400; letter-spacing: .02em; }
+.carrito.carrito--comanda .carrito__btn--acento:hover, .carrito.carrito--comanda .carrito__btn--wa:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pizarra); }
+.carrito.carrito--comanda .carrito__btn--gris { background: none; text-decoration: underline; text-underline-offset: 4px; }
+.carrito.carrito--comanda .carrito__fin-icono { border: 3px solid var(--rojo); background: none; color: var(--rojo); transform: rotate(-8deg); }

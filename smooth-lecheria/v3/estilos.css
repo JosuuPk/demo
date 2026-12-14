@@ -225,3 +225,35 @@ html:not(.js) .carga, .sin-carga .carga { display: none; }
 .resenas .resenas-boton { width: auto; }
 .resenas-ayuda { margin: 14px 0 0; font-size: 13px; opacity: .7; }
 @media (min-width: 1000px) { .tira { gap: 24px; } .tira .idioma { margin-right: -12px; } }
+
+/* ===== Carrito de Smooth: las baldosas del local y la mesa blanca ===== */
+.carrito.carrito--baldosa { --carrito-radio: 14px; background: var(--mesa); }
+.carrito.carrito--baldosa .carrito__cabeza { padding: 1.3rem 1.3rem 1.1rem; background: var(--baldosas); background-color: var(--ladrillo); background-size: 46px; }
+.carrito.carrito--baldosa h2 { display: inline-block; padding: .45rem .9rem; border-radius: 10px; background: var(--mesa); color: var(--negro); font: 800 1.3rem/1.1 var(--letra); box-shadow: 0 6px 0 rgba(0, 0, 0, .18); }
+.carrito.carrito--baldosa .carrito__x { background: var(--mesa); color: var(--negro); width: 40px; height: 40px; margin: 0; }
+.carrito.carrito--baldosa .carrito__pasos { margin-top: 1rem; }
+.carrito.carrito--baldosa .carrito__pasos li { justify-content: center; gap: .35rem; padding: .4rem .3rem; border: 0; border-radius: 999px; background: var(--mesa-2); font-size: .76rem; font-weight: 700; }
+.carrito.carrito--baldosa .carrito__pasos li span { display: inline; }
+.carrito.carrito--baldosa .carrito__pasos .hecho { background: var(--manzana); color: var(--negro); }
+.carrito.carrito--baldosa .carrito__pasos .actual { background: var(--negro); color: #fff; }
+.carrito.carrito--baldosa .carrito__sub, .carrito.carrito--baldosa .carrito__grupo legend { font-weight: 800; }
+.carrito.carrito--baldosa .carrito__lista li { margin-bottom: .45rem; padding: .7rem .8rem; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 1px 0 var(--gris); }
+.carrito.carrito--baldosa .carrito__cant { background: var(--mesa-2); }
+.carrito.carrito--baldosa .carrito__cant button { background: var(--cereza); border-radius: 50%; }
+.carrito.carrito--baldosa .carrito__precio { color: var(--negro); font-weight: 800; }
+.carrito.carrito--baldosa .carrito__total b, .carrito.carrito--baldosa .carrito__resumen b { font: 800 2.1rem/1 var(--letra); color: var(--cereza); }
+.carrito.carrito--baldosa .carrito__resumen { background: #fff; box-shadow: 0 1px 0 var(--gris); }
+.carrito.carrito--baldosa .carrito__opciones { gap: .5rem; border: 0; overflow: visible; }
+.carrito.carrito--baldosa .carrito__opciones span { border: 1.5px solid var(--gris); border-radius: 999px; background: #fff; font-weight: 700; }
+.carrito.carrito--baldosa .carrito__opciones label + label span { border-left: 1.5px solid var(--gris); }
+.carrito.carrito--baldosa .carrito__opciones input:checked + span { border-color: var(--negro); background: var(--negro); color: #fff; }
+.carrito.carrito--baldosa .carrito__campo input, .carrito.carrito--baldosa .carrito__campo textarea { border-color: var(--gris); background: #fff; }
+.carrito.carrito--baldosa .carrito__select { border-radius: 999px; }
+.carrito.carrito--baldosa .carrito__pago { border: 0; border-top: 8px solid var(--manzana); background: #fff; box-shadow: 0 1px 0 var(--gris); color: var(--negro); }
+.carrito.carrito--baldosa .carrito__pago-titulo em { background: var(--manzana-osc); }
+.carrito.carrito--baldosa .carrito__pie { border-top: 0; background: var(--mesa-2); }
+.carrito.carrito--baldosa .carrito__btn { border-radius: 999px; font-weight: 800; }
+.carrito.carrito--baldosa .carrito__btn--acento { background: var(--cereza); }
+.carrito.carrito--baldosa .carrito__btn--wa { background: var(--manzana-osc); }
+.carrito.carrito--baldosa .carrito__btn--gris { background: #fff; }
+.carrito.carrito--baldosa .carrito__fin-icono { background: var(--manzana); color: var(--negro); }
