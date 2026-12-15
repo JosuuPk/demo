@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Smooth Lechería · Almuerzos, desayunos, café y postres en Lechería</title>
+  <meta name="description" content="Coffee bar y bistro en el C.C. La Cascada, Lechería: plato del día a $6,99, almuerzos, desayunos, café y postres. Mira la carta con fotos y pide por WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="Smooth Lechería · Coffee Bar &amp; Bistro">
+  <meta property="og:description" content="Plato del día a $6,99, almuerzos, café y postres en el C.C. La Cascada, Lechería.">
+  <meta property="og:image" content="img/pollo-frito.webp">
+  <meta property="og:locale" content="es_VE">
+  <link rel="icon" href="../img/logo.webp" type="image/webp">
+  <link rel="preload" href="../v2/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/plato-del-dia.webp" as="image">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="carrito.css">
+  <script>
+    (function (d) {
+      d.documentElement.classList.add("js");
+      try {
+        if (sessionStorage.getItem("smooth4-carga") || matchMedia("(prefers-reduced-motion: reduce)").matches) d.documentElement.classList.add("sin-carga");
+        sessionStorage.setItem("smooth4-carga", "1");
+      } catch (e) {}
+    })(document);
+  </script>
+  <style>html.cargando, html.cargando body { overflow: hidden; }</style>
+  <script>
+    /* Mientras se ve la portada de la carta, la página no se mueve: arranca arriba y se suelta al abrirse. */
+    (function (d) {
+      if (!d.classList.contains("js") || d.classList.contains("sin-carga")) return;
+      d.classList.add("cargando");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      function no(e) { if (d.classList.contains("cargando")) e.preventDefault(); }
+      addEventListener("wheel", no, { passive: false });
+      addEventListener("touchmove", no, { passive: false });
+      addEventListener("keydown", function (e) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) no(e); });
+      window.soltarCarga = function () { d.classList.remove("cargando"); };
+      setTimeout(function () { window.soltarCarga(); }, 3200);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Smooth Coffee Bar & Bistro",
+    "alternateName": "Smooth Lechería",
+    "image": "img/pollo-frito.webp",
+    "telephone": "+58 424-8688117",
+    "servesCuisine": ["Café", "Desayunos", "Almuerzos", "Postres"],
+    "priceRange": "$",
+    "acceptsReservations": true,
+    "menu": "#carta",
+    "address": {"@type": "PostalAddress", "streetAddress": "Av. Principal de Lechería, C.C. La Cascada", "addressLocality": "Lechería", "addressRegion": "Anzoátegui", "addressCountry": "VE"},
+    "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "20:00"}],
+    "sameAs": ["https://www.instagram.com/smooth_lecheria/"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Pantalla de carga: la portada negra de su carta (con espiral) se levanta como una página y abre el sitio. -->
+  <div class="carga" id="carga" aria-hidden="true">
+    <div class="carga__tapa">
+      <span class="espiral"></span>
+      <img src="../img/logo.webp" alt="" width="150" height="150">
+      <p class="carga__marca">Coffee Bar &amp; Bistro</p>
+      <span class="carga__menu">Menú</span>
+    </div>
+  </div>
+
+  <p class="aviso">Propuesta de demostración, no es el sitio oficial de Smooth. <a href="../v3/">Ver versión anterior</a></p>
+
+  <header class="barra" id="barra" data-cabecera>
+    <a class="barra__logo" href="#inicio" aria-label="Smooth, inicio"><img src="../img/logo.webp" alt="" width="42" height="42"></a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#favoritos">Lo que se pide</a>
+      <a href="#carta">La carta</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <div class="barra__lado">
+      <button class="idioma" type="button" data-idioma translate="no" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
+      <button class="barra__pedido" type="button" data-carrito aria-label="Ver tu pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.2 11H6.2L5 9Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg><b id="contador" hidden>0</b></button>
+      <a class="barra__wa" href="#" data-wa="Hola Smooth, quiero hacer un pedido." data-wa-en="Hi Smooth, I'd like to place an order." data-track="whatsapp_click"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg><span>Pedir por WhatsApp</span></a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ============ Portada: la carta negra + el plato del día en video ============ -->
+    <section class="portada" aria-labelledby="titulo">
+      <div class="portada__carta">
+        <span class="espiral" aria-hidden="true"></span>
+        <p class="estado" id="estado">Lunes a sábado, 8:00 am a 8:00 pm</p>
+        <h1 id="titulo">
+          <span class="portada__pre">¿Trabajas en Lechería?</span>
+          <span class="linea">Almuerza rico</span>
+          <span class="linea linea--roja">y a buen precio.</span>
+        </h1>
+        <p class="portada__bajada">Smooth es el coffee bar y bistro del <b>C.C. La Cascada</b>: desayunos, almuerzo ejecutivo, café de verdad y postres de vitrina. De lunes a sábado.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--rojo" href="#carta" data-track="ver_carta">Ver la carta con fotos</a>
+          <a class="boton boton--linea" href="#" data-wa="Hola Smooth, ¿cuál es el plato del día de hoy?" data-wa-en="Hi Smooth, what's today's lunch special?" data-track="whatsapp_click"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>¿Qué hay hoy?</a>
+        </div>
+      </div>
+
+      <div class="portada__plato">
+        <div class="baldosas" aria-hidden="true"></div>
+        <figure class="video-plato">
+          <video id="video-plato" src="img/plato-del-dia.mp4" poster="img/plato-del-dia.webp" muted loop playsinline preload="metadata" aria-label="Plato del día de Smooth: pollo frito, ensalada de repollo, arepitas y salsa de ajo"></video>
+          <figcaption>Pollo frito, ensalada de repollo, arepitas y su salsa verde</figcaption>
+        </figure>
+        <p class="sticker" aria-label="Plato del día a 6,99 dólares">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="aro" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><text><textPath href="#aro">PLATO DEL DÍA · CAMBIA CADA DÍA · PLATO DEL DÍA · </textPath></text></svg>
+          <b><small>$</small>6,99</b>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Lo que se pide: fotos reales de sus platos ============ -->
+    <section class="favoritos" id="favoritos" aria-labelledby="favoritos-titulo">
+      <div class="favoritos__fijo">
+        <div class="favoritos__cabeza">
+          <h2 id="favoritos-titulo">Lo que más se pide en Smooth</h2>
+          <p>Fotos de sus platos de verdad, en su local. Toca <b class="mas-icono" aria-hidden="true">+</b> para sumarlo a tu pedido.</p>
+        </div>
+        <ol class="pista" id="pista">
+          <!-- Se llena desde app.js (FAVORITOS). Para buscadores: -->
+          <li><h3>Plato del día</h3><p>Pollo frito, ensalada y arepitas. $6,99</p></li>
+          <li><h3>Pollo a la plancha</h3><p>Con papas y ensalada fresca. $10</p></li>
+          <li><h3>Pasta marinera</h3><p>Con camarones enteros. $16</p></li>
+        </ol>
+        <div class="pista__control" aria-hidden="true"><span class="pista__barra"><i id="pista-avance"></i></span></div>
+      </div>
+    </section>
+
+    <!-- ============ La carta: como su menú negro de espiral, con títulos en banda roja ============ -->
+    <section class="carta" id="carta" aria-labelledby="carta-titulo">
+      <div class="carta__cabeza">
+        <h2 id="carta-titulo">La carta completa</h2>
+        <p class="tasa" id="tasa">Consultando la tasa BCV…</p>
+        <label class="buscar">
+          <span class="sr">Buscar en la carta</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="search" id="buscar" placeholder="Busca: pasta, cheesecake, latte…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="carta__libro">
+        <nav class="cats" id="cats" aria-label="Categorías de la carta" data-fija="anclas"></nav>
+        <p class="carta__resultado" id="resultado" aria-live="polite" hidden></p>
+        <div class="paginas" id="paginas">
+          <noscript><p>Cafés, desayunos, almuerzo ejecutivo, entradas, pastas, ensaladas, hamburguesas, smoothies, jugos, postres y cócteles. Pregunta por WhatsApp al 0424-8688117.</p></noscript>
+        </div>
+      </div>
+      <p class="carta__nota">Precios en dólares; en bolívares a la tasa oficial del BCV del día. Lo que dice "en el local" se confirma al pedir. Toca + para armar tu pedido y retirarlo o comerlo en Smooth.</p>
+    </section>
+
+    <!-- ============ Eventos: el salón blanco y el plano de mesas ============ -->
+    <section class="eventos" id="eventos" aria-labelledby="eventos-titulo">
+      <div class="eventos__texto">
+        <h2 id="eventos-titulo">Reuniones de trabajo, cumpleaños y eventos</h2>
+        <p>El salón blanco de Smooth, con pantallas y el jardín vertical, recibe almuerzos de oficina, charlas y celebraciones. Dinos cuántos son y te armamos las mesas.</p>
+        <figure class="eventos__foto"><img src="img/salon.webp" alt="Salón de Smooth Lechería con mesas blancas y un grupo almorzando" width="720" height="840" loading="lazy"></figure>
+      </div>
+
+      <div class="eventos__plan">
+        <div class="piso" aria-hidden="true">
+          <svg id="plano" class="plano" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet"></svg>
+          <p class="plano-cartel" id="plano-cartel">12 personas · 3 mesas</p>
+        </div>
+
+        <form class="plan" id="plan" novalidate aria-label="Arma tu evento">
+          <fieldset class="tipos">
+            <legend>¿Qué vas a hacer?</legend>
+            <div class="chips">
+              <label><input type="radio" name="tipo" value="Evento corporativo" checked><span>Reunión de trabajo</span></label>
+              <label><input type="radio" name="tipo" value="Cumpleaños"><span>Cumpleaños</span></label>
+              <label><input type="radio" name="tipo" value="Fiesta privada"><span>Fiesta privada</span></label>
+              <label><input type="radio" name="tipo" value="Cena de empresa"><span>Cena de empresa</span></label>
+              <label><input type="radio" name="tipo" value="Mesa para comer"><span>Solo una mesa</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fila fila-gente">
+            <div class="campo">
+              <label for="nombre">Nombre o empresa</label>
+              <input id="nombre" name="nombre" autocomplete="organization" maxlength="40" placeholder="Ej.: Ana o Inversiones XYZ" required>
+            </div>
+            <div class="campo">
+              <span class="campo-label" id="personas-label">Personas</span>
+              <div class="stepper" role="group" aria-labelledby="personas-label">
+                <button type="button" id="menos" aria-label="Una persona menos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+                <input id="personas" type="number" inputmode="numeric" min="1" max="80" value="12" aria-labelledby="personas-label">
+                <button type="button" id="mas" aria-label="Una persona más"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="campo"><label for="dia">Día</label><input id="dia" name="dia" type="date" required></div>
+            <div class="campo"><label for="hora">Hora</label><select id="hora" name="hora" required></select></div>
+          </div>
+
+          <p class="error" id="error" role="alert" hidden></p>
+          <button class="boton boton--rojo boton--ancho" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg><span id="boton-texto">Pedir mi evento por WhatsApp</span></button>
+          <p class="nota">Smooth te responde con opciones de menú y espacio para tu grupo.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ Visítanos: la fachada con su piso de ladrillo ============ -->
+    <section class="visita" id="visitanos" aria-labelledby="visita-titulo">
+      <figure class="visita__foto"><img src="img/fachada-dia.webp" alt="Fachada de Smooth Coffee Bar &amp; Bistro en el C.C. La Cascada, Lechería, con su piso de ladrillo rojo" width="720" height="860" loading="lazy"></figure>
+      <div class="visita__info">
+        <h2 id="visita-titulo">En el C.C. La Cascada, Av. Principal de Lechería</h2>
+        <dl>
+          <dt>Horario</dt><dd>Lunes a sábado, 8:00 am a 8:00 pm</dd>
+          <dt>Dirección</dt><dd>Av. Principal de Lechería, C.C. La Cascada, Lechería, Anzoátegui</dd>
+          <dt>WhatsApp y llamadas</dt><dd><a href="tel:+584248688117">0424-8688117</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/smooth_lecheria/" target="_blank" rel="noopener" data-track="instagram_click">@smooth_lecheria</a></dd>
+        </dl>
+        <div class="visita__acciones">
+          <a class="boton boton--rojo" href="https://www.google.com/maps/search/?api=1&query=Smooth+Coffee+Bar+C.C.+La+Cascada+Lecher%C3%ADa" target="_blank" rel="noopener" data-track="como_llegar_click">Cómo llegar</a>
+          <a class="boton boton--linea" href="#" data-wa="Hola Smooth, quiero hacer una consulta." data-wa-en="Hi Smooth, I have a question." data-track="whatsapp_click">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reseñas en Google Maps (Place ID de Smooth Lechería: ChIJmeuc0RdzLYwRJZX1ZiNCf5w) -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <h2 id="resenas-titulo">¿Ya almorzaste en Smooth?</h2>
+      <p class="resenas__texto">Cuéntale a otros cómo te fue. Tu reseña en Google Maps ayuda a que más gente de Lechería los encuentre.</p>
+      <div class="resenas__estrellas" role="group" aria-label="Califícanos en Google Maps">
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJmeuc0RdzLYwRJZX1ZiNCf5w" target="_blank" rel="noopener" aria-label="5 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJmeuc0RdzLYwRJZX1ZiNCf5w" target="_blank" rel="noopener" aria-label="4 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJmeuc0RdzLYwRJZX1ZiNCf5w" target="_blank" rel="noopener" aria-label="3 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJmeuc0RdzLYwRJZX1ZiNCf5w" target="_blank" rel="noopener" aria-label="2 estrellas">★</a>
+        <a data-resena href="https://search.google.com/local/writereview?placeid=ChIJmeuc0RdzLYwRJZX1ZiNCf5w" target="_blank" rel="noopener" aria-label="1 estrella">★</a>
+      </div>
+      <a class="boton boton--negro" data-resena data-track="resena_click" href="https://search.google.com/local/writereview?placeid=ChIJmeuc0RdzLYwRJZX1ZiNCf5w" target="_blank" rel="noopener">Escribir una reseña</a>
+      <p class="resenas__ayuda">Se abre Google Maps. Solo necesitas tu cuenta de Google.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="../img/logo.webp" alt="Smooth" width="56" height="56" loading="lazy">
+    <p>Precios en dólares (USD) · Hora de Venezuela<br>Demo preparado para Smooth Lechería con fines de presentación. Fotos y video de su local y de su Instagram.</p>
+    <p class="firma">Diseñado por <a href="https://wa.me/584121881538?text=Hola%20Shaply%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio" data-track="shaply_click">Shaply</a></p>
+  </footer>
+
+  <!-- Teléfono: botón de WhatsApp siempre a mano -->
+  <a class="flotante" href="#" data-wa="Hola Smooth, quiero hacer un pedido." data-wa-en="Hi Smooth, I'd like to place an order." data-track="whatsapp_click"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg><span>Pedir por WhatsApp</span></a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.7 10.7 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.3Z"/></symbol>
+  </svg>
+
+  <!-- Idioma: en.js (diccionario) va antes de idioma.js -->
+  <script src="en.js"></script>
+  <script src="idioma.js"></script>
+  <script src="../menu.js?v=4"></script>
+  <script>
+    /* Carrito con pasos (carrito.js): pedido -> datos y pago -> WhatsApp. Smooth no tiene delivery confirmado. */
+    window.CARRITO = {
+      negocio: "Smooth Lechería",
+      clave: "smooth-carrito",
+      sedes: [{ id: "cascada", nombre: "C.C. La Cascada", whatsapp: "584248688117" }],
+      entregas: ["retiro", "local"],
+      pagos: [
+        { id: "pagomovil", nombre: "Pago móvil (Bs, tasa BCV)", nombreEN: "Pago móvil (bolivars, BCV rate)", bs: true, ref: true,
+          datos: [["Banco", "Banco del negocio (0000)"], ["Teléfono", "0424-000 0000"], ["RIF", "J-00000000-0"]] },
+        { id: "efectivo", nombre: "Efectivo en dólares", nombreEN: "Cash in US dollars", vuelto: true },
+        { id: "zelle", nombre: "Zelle", ref: true, datos: [["Correo", "pagos@ejemplo.com"], ["Titular", "Nombre del titular"]] },
+        { id: "punto", nombre: "Tarjeta en punto de venta (en el local)", nombreEN: "Card at the counter" }
+      ],
+      tasaBCV: 0,
+      abrir: "[data-carrito]",
+      contador: "#contador",
+      resumen: "#carta",
+      menu: "#carta",
+      tema: "carta",
+      lateral: true,
+      iconos: false,
+      adorno: '<span class="espiral" aria-hidden="true"></span>',
+      textos: {
+        titulo1: ["Tu pedido", "Your order"], titulo2: ["Tus datos", "Your details"], titulo3: ["¡Listo!", "All set!"],
+        paso2: ["Datos", "Details"], productos: ["Lo que pediste", "What you ordered"],
+        entrega_local: ["Comer en Smooth", "Eat at Smooth"], entrega_retiro: ["Pasar a buscar", "Pickup"],
+        nota: ["Una nota para la cocina", "A note for the kitchen"], enviar: ["Enviar a Smooth", "Send to Smooth"]
+      },
+      ejemplo: true
+    };
+  </script>
+  <script src="carrito.js"></script>
+  <script src="app.js"></script>
+  <script src="categorias-fijas.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script src="movimiento.js" defer></script>
+</body>
+</html>

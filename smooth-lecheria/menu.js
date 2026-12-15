@@ -3,6 +3,7 @@
   Cada categoría tiene grupos y cada grupo tiene productos.
   Para cambiar un precio, edita "usd". Sin precio confirmado: usd: null (se muestra "Precio en el local").
   Fuente: Instagram @smooth_lecheria (destacadas "Menú" y publicaciones), revisado en diciembre 2026.
+  Pollo a la plancha ($10) y pasta marinera ($16): precios dichos en su reel de Instagram.
   Los precios confirmados salen de la publicación "Conoce el menú de cafés" y de las promos.
 */
 window.SMOOTH_MENU = [
@@ -105,7 +106,7 @@ window.SMOOTH_MENU = [
         { n: "Parrilla de pollo", usd: null },
         { n: "Parrilla de carne", usd: null },
         { n: "Milanesas gratinadas", usd: null },
-        { n: "Pollo a la plancha", usd: null },
+        { n: "Pollo a la plancha", usd: 10, desc: "Con papas y ensalada fresca" },
         { n: "Filet de pescado", usd: null },
         { n: "Pabellón criollo", usd: null }
       ]},
@@ -124,6 +125,7 @@ window.SMOOTH_MENU = [
         { n: "Churrasco Bella Menier", usd: null }
       ]},
       { titulo: "Pastas y arroz", items: [
+        { n: "Pasta marinera", usd: 16, desc: "Con camarones enteros y salsa de la casa" },
         { n: "Lingüini al filetto Betina", usd: null, desc: "Salsa al filetto con tiras de lomito" },
         { n: "Vermicelli frutti di mare", usd: null, desc: "Calamares, camarones y pulpo en salsa blanca" },
         { n: "Vermicelli a la tailandesa", usd: null, desc: "Cebollín, calabacín y zanahoria salteados con pollo y lomito en salsa de soya" },

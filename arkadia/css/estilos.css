@@ -95,11 +95,6 @@ button { font: inherit; color: inherit; }
   .sonido { display: none; }
   .barra__cta { padding: 0 .6em; font-size: .74rem; letter-spacing: 0; }
 }
-  .barra__marca { font-size: .92rem; }
-  .hud { font-size: .78rem; }
-  .sonido { width: 28px; }
-  .barra__cta { padding: 0 .6em; font-size: .74rem; }
-}
 
 /* ---------- Portada ---------- */
 .portada { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; padding: 110px var(--margen) 70px; background: radial-gradient(ellipse at 50% 120%, rgba(123,18,224,.45), transparent 60%), var(--negro); }
@@ -341,3 +336,7 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   .sala__pista { overflow-x: auto; }
 }
+
+/* ---------- Categorías del menú: acompañan al bajar (categorias-fijas.js) ---------- */
+.niveles[data-fija] { position: sticky; top: var(--alto-barra, 64px); z-index: 30; transition: background-color .25s, box-shadow .25s; }
+.niveles[data-fija].fija--pegada { background: var(--negro-2); box-shadow: 0 3px 0 var(--morado), 0 14px 24px -12px #000; padding-block: 10px; }

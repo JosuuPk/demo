@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tentaciones y Pecados · La carta completa · Lechería</title>
+  <meta name="description" content="Toda la carta de Tentaciones y Pecados en Lechería: hamburguesas, sushi, parrillas, pastas y promos. Busca, arma tu pedido y envíalo por WhatsApp.">
+  <meta name="theme-color" content="#0f0b0a">
+  <meta property="og:title" content="Tentaciones y Pecados · La carta completa">
+  <meta property="og:description" content="Hamburguesas, sushi, parrillas y promos en Lechería. Arma tu pedido y envíalo por WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0b0a'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-style='italic' font-size='40' text-anchor='middle' fill='%23ec4a22'%3Ey%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/carrito.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#carta">Saltar a la carta</a>
+
+  <p class="aviso">Propuesta de demostración, no es el sitio oficial de Tentaciones y Pecados. <a href="../">Ver la versión 1</a></p>
+
+  <header class="barra" data-cabecera>
+    <a class="barra__marca" href="#inicio" aria-label="Tentaciones y Pecados, inicio">Tentaciones <em>y</em> Pecados</a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#destacados">Lo más pedido</a>
+      <a href="#carta">La carta</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <button class="barra__pedido" type="button" data-carrito aria-label="Ver mi pedido">
+      <span>Mi pedido</span><b id="contador" aria-live="polite">0</b>
+    </button>
+  </header>
+
+  <main>
+    <!-- PORTADA: el número de antojos y el Menú 10/10 en vivo -->
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <div class="portada__fondo" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=900&q=70&auto=format&fit=crop" alt="" class="portada__foto portada__foto--t" fetchpriority="high">
+        <img src="https://images.unsplash.com/photo-1761314025679-1bc4e2f6f7fe?w=900&q=70&auto=format&fit=crop" alt="" class="portada__foto portada__foto--p">
+      </div>
+      <div class="portada__texto">
+        <p class="portada__estado" id="estado">Abierto todos los días desde las 12 m</p>
+        <h1 id="titulo">Toda la carta.<br><span class="portada__cifra"><b id="cuenta">250</b> <em>antojos</em></span><br>en un solo lugar.</h1>
+        <p class="portada__bajada">Hamburguesas, sushi, parrillas, pastas y promos de <strong>Tentaciones y Pecados</strong>, en Lechería. Busca lo que quieres, toca <span class="mas-mini" aria-hidden="true">+</span> y envía tu pedido por WhatsApp.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--fuego" href="#carta">Ver la carta</a>
+          <a class="boton boton--borde" href="#s-diez" id="ir-diez">Menú 10/10</a>
+        </div>
+      </div>
+      <a class="diez" href="#s-diez" id="diez-tarjeta" aria-label="Menú 10/10: todo a 9,99 dólares con bebida, de 12 m a 5 pm">
+        <span class="diez__luz" id="diez-luz">De 12 m a 5 pm</span>
+        <span class="diez__num">10<i>/</i>10</span>
+        <span class="diez__txt">Almuerzo con bebida a <b>$9,99</b></span>
+      </a>
+    </section>
+
+    <!-- LO MÁS PEDIDO: los destacados que ellos mismos marcan en su menú -->
+    <section class="destacados" id="destacados" aria-labelledby="dest-titulo">
+      <div class="destacados__cabeza">
+        <h2 id="dest-titulo" class="titulo-seccion">Lo más <em>pedido</em></h2>
+        <p>Los que ellos mismos recomiendan. Desliza.</p>
+      </div>
+      <ol class="pista" id="pista"></ol>
+    </section>
+
+    <!-- LA CARTA: buscador y categorías que acompañan al bajar -->
+    <section class="carta" id="carta" aria-labelledby="carta-titulo">
+      <div class="carta__cabeza">
+        <h2 id="carta-titulo" class="titulo-seccion">La carta <em>completa</em></h2>
+        <p class="carta__nota">Precios en dólares (Ref). Al pagar en bolívares se usa la tasa BCV del día<span id="tasa"></span>.</p>
+      </div>
+
+      <div class="carta__control" data-fija="anclas" id="control">
+        <label class="buscar">
+          <span class="sr">Buscar en la carta</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="buscar" type="search" placeholder="Busca: tequeños, dinamita, pepito…" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="buscar__limpiar" id="limpiar" hidden aria-label="Borrar búsqueda">×</button>
+        </label>
+        <nav class="secciones" id="secciones" aria-label="Secciones de la carta"></nav>
+      </div>
+
+      <p class="resultado" id="resultado" aria-live="polite" hidden></p>
+      <div class="carta__cuerpo" id="cuerpo"></div>
+      <p class="carta__fin">¿No ves algo? Escríbeles y te dicen si hay. <a id="wa-pregunta" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a></p>
+    </section>
+
+    <!-- CÓMO PEDIR -->
+    <section class="pasos" aria-labelledby="pasos-titulo">
+      <h2 id="pasos-titulo" class="titulo-seccion">Pedir es <em>así</em></h2>
+      <ol class="pasos__lista">
+        <li><b>1</b><h3>Toca +</h3><p>En lo que se te antoje. Se guarda aunque cierres la página.</p></li>
+        <li><b>2</b><h3>Tus datos</h3><p>Retiro, comer allá o delivery, y cómo vas a pagar.</p></li>
+        <li><b>3</b><h3>WhatsApp</h3><p>Les llega el pedido ordenado, con el total en $ y en Bs.</p></li>
+      </ol>
+    </section>
+
+    <section class="visita" id="visitanos" aria-labelledby="visita-titulo">
+      <div>
+        <h2 id="visita-titulo" class="titulo-seccion">Te esperamos en <em>Lechería</em></h2>
+        <p>Abierto todos los días desde las 12 m. Ven a comer, pasa a buscar tu pedido o pídelo por delivery.</p>
+        <div class="visita__acciones">
+          <a class="boton boton--fuego" data-wa href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="boton boton--borde" href="https://www.google.com/maps/search/?api=1&query=Tentaciones+y+Pecados+Lecher%C3%ADa" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="boton boton--borde" href="https://www.instagram.com/tentacionesypecadoslecheria/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie__marca">Tentaciones <em>y</em> Pecados</p>
+    <p>Carta tomada de su menú de PideFácil el 15 de diciembre de 2026. Fotos de ejemplo (Unsplash) hasta tener las del local.</p>
+    <p>Demo preparada por <a href="https://wa.me/584121881538" target="_blank" rel="noopener">Shaply</a>.</p>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script>
+    window.CARRITO = {
+      negocio: "Tentaciones y Pecados",
+      clave: "typ2-carrito",
+      sedes: [{ id: "lecheria", nombre: "Lechería", whatsapp: "584121495836" }],
+      entregas: ["retiro", "local", "delivery"],
+      pagos: [
+        { id: "pagomovil", nombre: "Pago móvil (Bs, tasa BCV)", nombreEN: "Pago móvil (bolivars, BCV rate)", bs: true, ref: true,
+          datos: [["Banco", "Banco del negocio (0000)"], ["Teléfono", "0412-000 0000"], ["RIF", "J-00000000-0"]] },
+        { id: "efectivo", nombre: "Efectivo en dólares", nombreEN: "Cash in US dollars", vuelto: true },
+        { id: "zelle", nombre: "Zelle", ref: true, datos: [["Correo", "pagos@ejemplo.com"], ["Titular", "Nombre del titular"]] },
+        { id: "punto", nombre: "Tarjeta en punto de venta (en el local)", nombreEN: "Card at the counter" }
+      ],
+      tasaBCV: 0,
+      abrir: "[data-carrito]",
+      contador: "#contador",
+      resumen: "#carta",
+      menu: "#carta",
+      tema: "pecado",
+      lateral: true,
+      iconos: false,
+      adorno: '<em class="carrito__y" aria-hidden="true">y</em>',
+      textos: {
+        titulo1: ["Tu antojo", "Your order"], titulo2: ["Tus datos", "Your details"], titulo3: ["¡Listo!", "All set!"],
+        productos: ["Lo que pediste", "What you ordered"], entrega_local: ["Comer allá", "Eat in"], entrega_retiro: ["Pasar a buscar", "Pickup"],
+        nota: ["Algo para la cocina (sin cebolla, salsa aparte…)", "A note for the kitchen"], enviar: ["Enviar por WhatsApp", "Send on WhatsApp"]
+      },
+      ejemplo: true
+    };
+  </script>
+  <script src="js/carrito.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/categorias-fijas.js" defer></script>
+</body>
+</html>

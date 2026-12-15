@@ -315,3 +315,7 @@ a { color: inherit; }
 .carrito.carrito--deco .carrito__btn--gris, .carrito.carrito--deco .carrito__btn--borde { background: none; color: var(--oro); box-shadow: inset 0 0 0 1px rgba(217, 176, 76, .5); }
 .carrito.carrito--deco .carrito__fin-icono { border: 1px solid var(--oro); background: none; color: var(--oro); transform: rotate(45deg); border-radius: 0; }
 .carrito.carrito--deco .carrito__fin-icono::first-letter { display: inline-block; }
+
+/* ---------- Categorías del menú: acompañan al bajar (categorias-fijas.js) ---------- */
+.pestanas[data-fija] { position: sticky; top: var(--alto-barra, 64px); z-index: 30; transition: background-color .25s, box-shadow .25s; }
+.pestanas[data-fija].fija--pegada { background: var(--carbon); box-shadow: 0 10px 24px -12px rgba(0,0,0,.8), inset 0 -1px 0 rgba(217,176,76,.35); padding-top: .5rem; }

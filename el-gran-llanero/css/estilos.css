@@ -345,3 +345,7 @@ a { color: inherit; }
 .carrito.carrito--comanda .carrito__btn--acento:hover, .carrito.carrito--comanda .carrito__btn--wa:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pizarra); }
 .carrito.carrito--comanda .carrito__btn--gris { background: none; text-decoration: underline; text-underline-offset: 4px; }
 .carrito.carrito--comanda .carrito__fin-icono { border: 3px solid var(--rojo); background: none; color: var(--rojo); transform: rotate(-8deg); }
+
+/* ---------- Categorías del menú: acompañan al bajar (categorias-fijas.js) ---------- */
+.pestanas[data-fija] { position: sticky; top: var(--alto-barra, 64px); z-index: 30; transition: background-color .25s, box-shadow .25s; }
+.pestanas[data-fija].fija--pegada { background: var(--pizarra); box-shadow: 0 12px 20px -14px rgba(0,0,0,.9); padding-block: .6rem; margin-inline: -.6rem; padding-inline: .6rem; }
